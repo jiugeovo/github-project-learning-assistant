@@ -1,0 +1,23 @@
+[
+  {
+    "distribution": "packaging",
+    "version": "26.3",
+    "path": "packaging/utils.py",
+    "fixture": "packaging/utils.py.txt",
+    "sha256": "a13742cd9994eeca5adfb0249d126408c478026eb1f48cb97afbf2fe9f28ecc6"
+  },
+  {
+    "distribution": "python-dotenv",
+    "version": "1.2.3",
+    "path": "dotenv/main.py",
+    "fixture": "dotenv/main.py.txt",
+    "sha256": "697eb33eee75d78b73db61eaf96bf9a6547548c1811c93501b67e056e5470dea"
+  },
+  {
+    "distribution": "python-dotenv",
+    "version": "1.2.3",
+    "path": "dotenv/parser.py",
+    "fixture": "dotenv/parser.py.txt",
+    "sha256": "6052533a6cd4e0ad5052fe88e5936853059c28ed3fec0f098cd29a7cb376dca4"
+  }
+]

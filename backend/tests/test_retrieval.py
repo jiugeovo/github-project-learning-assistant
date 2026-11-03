@@ -1,5 +1,6 @@
 from app.fixtures import FIXTURES
 from app.retrieval import select_chunks
+from app.model import _bounded_chunks
 
 
 def schedule_files():
@@ -21,6 +22,61 @@ def test_symbol_retrieval_preserves_actual_source_lines():
 def test_followup_uses_recent_conversation():
     chunks = select_chunks(schedule_files(), "它是怎么实现的？", [{"role": "user", "content": "run_pending 的职责是什么？"}])
     assert any("def run_pending" in chunk["text"] for chunk in chunks)
+
+
+def test_explicit_method_retrieval_includes_definition():
+    chunks = select_chunks(schedule_files(), "Scheduler.every 的实现是什么？", [])
+    assert any("def every" in chunk["text"] for chunk in chunks)
+
+
+def test_periodic_task_question_retrieves_every_definition():
+    chunks = select_chunks(schedule_files(), "它如何创建一个周期任务？", [])
+    assert any("def every" in chunk["text"] for chunk in chunks)
+
+
+def test_qualified_definition_beats_same_named_methods_and_keyword_noise():
+    files = [{"path": "source.py", "content": "class Scheduler:\n    def every(self):\n        return 1\n" +
+              "\n".join(f"class Other{i}:\n    def every(self):\n        '''Scheduler every every'''\n        return 2\n" for i in range(30))}]
+    chunks = _bounded_chunks(files, select_chunks(files, "Scheduler.every是如何实现的", []))
+    assert chunks[0]["start_line"] == 2
+    assert "return 1" in chunks[0]["text"]
+
+
+def test_wrapper_retrieves_its_same_file_callee_even_without_query_name():
+    source = """class Worker:
+    def build(self):
+        return 42
+
+default_worker = Worker()
+
+def public_entry():
+    return default_worker.build()
+""" + "\n".join(f"def noise{i}():\n    '''public_entry public_entry public_entry'''\n    return 1\n" for i in range(25))
+    files = [{"path": "package.py", "content": source}]
+    chunks = _bounded_chunks(files, select_chunks(files, "public_entry 如何工作？", []))
+    assert any("return 42" in c["text"] for c in chunks)
+    assert len(chunks) <= 10
+    assert len({(c['path'], c['start_line'], c['end_line']) for c in chunks}) == len(chunks)
+
+
+def test_last_method_does_not_absorb_module_bindings():
+    files = [{"path": "package.py", "content": "class Worker:\n    def private(self):\n        return 1\n\ninstance = Worker()\n"}]
+    chunks = select_chunks(files, "Worker.private", [])
+    assert "instance =" not in chunks[0]["text"]
+
+
+def test_differently_cased_names_do_not_steal_exact_class_match():
+    files = [{"path": "a.py", "content": "def job():\n    return 1\n\nclass Job:\n    pass\n"}]
+    assert 'class Job:' in select_chunks(files, 'Job', [])[0]['text']
+
+
+def test_context_truncation_does_not_advertise_a_definition_it_cut():
+    source = '@decorator(\n' + '\n'.join('    "' + 'x' * 100 + '",' for _ in range(55)) + '\n)\ndef target():\n    return 1'
+    files = [{'path': 'long.py', 'content': source}]
+    chunks = _bounded_chunks(files, select_chunks(files, 'target', []))
+    for chunk in chunks:
+        if 'def target' not in chunk['text']:
+            assert 'target' not in chunk['symbols']
 
 
 def test_explicit_current_question_beats_older_history():

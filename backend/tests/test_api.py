@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from app.config import Settings
 from app.domain import AppError
 from app.main import create_app
+from app.model import AnswerEngine
 
 
 class StubGitHub:
@@ -112,6 +113,68 @@ def test_local_origin_guard_and_health(tmp_path):
         assert c.get('/api/health', headers={'Origin': 'http://testserver'}).status_code == 200
         assert c.get('/api/health', headers={'Host': 'bad.example'}).status_code == 400
         assert c.get('/api/does-not-exist').status_code == 404
+
+
+def test_model_settings_are_local_redacted_persistent_and_never_probe_provider(tmp_path):
+    config_path = tmp_path / 'shared' / 'model-settings.json'
+    settings = Settings(data_dir=tmp_path / 'offline', mode='offline', model_config_path=config_path)
+    with TestClient(create_app(settings, StubGitHub(), StubEngine())) as c:
+        initial = c.get('/api/settings/model')
+        assert initial.status_code == 200
+        assert initial.json() == {
+            'mode': 'offline', 'base_url': '', 'model': '', 'timeout': 45.0,
+            'api_key_configured': False,
+            'config_error': None, 'last_request': 'not_run',
+            'source_name': '自定义来源', 'models': [],
+        }
+        saved = c.put('/api/settings/model', json={
+            'base_url': 'http://127.0.0.1:11434/v1/', 'model': 'qwen2.5-coder',
+            'timeout': 60, 'api_key': 'local-secret',
+        })
+        assert saved.status_code == 200
+        assert saved.json() == {
+            'mode': 'offline', 'base_url': 'http://127.0.0.1:11434/v1',
+            'model': 'qwen2.5-coder', 'timeout': 60.0, 'api_key_configured': True,
+            'config_error': None, 'last_request': 'not_run',
+            'source_name': '127.0.0.1', 'models': ['qwen2.5-coder'],
+        }
+        assert 'local-secret' not in saved.text
+        assert 'api_key' not in saved.json()
+        assert c.get('/api/health').json()['mode'] == 'offline'
+        assert c.put('/api/settings/model', json={
+            'base_url': 'https://user:password@example.com/v1', 'model': 'x', 'timeout': 30,
+        }).status_code == 400
+        retained = c.put('/api/settings/model', json={
+            'base_url': 'http://127.0.0.1:11434/v1', 'model': 'qwen', 'timeout': 45,
+        })
+        assert retained.status_code == 200
+        assert retained.json()['api_key_configured'] is True
+        cleared = c.put('/api/settings/model', json={
+            'base_url': 'http://localhost:11434/v1', 'model': 'qwen', 'timeout': 45,
+            'clear_api_key': True,
+        })
+        assert cleared.status_code == 200
+        assert cleared.json()['api_key_configured'] is False
+
+    settings_reopened = Settings(data_dir=tmp_path / 'offline', mode='offline', model_config_path=config_path)
+    with TestClient(create_app(settings_reopened, StubGitHub(), StubEngine())) as reopened:
+        restored = reopened.get('/api/settings/model').json()
+        assert restored['model'] == 'qwen'
+        assert restored['api_key_configured'] is False
+
+
+def test_live_model_settings_apply_without_restart_and_invalidate_cached_client(tmp_path):
+    settings = Settings(data_dir=tmp_path, model_config_path=tmp_path / 'model-settings.json')
+    engine = AnswerEngine(settings, chat_model=object())
+    with TestClient(create_app(settings, StubGitHub(), engine)) as c:
+        saved = c.put('/api/settings/model', json={
+            'base_url': 'https://model.example/v1', 'model': 'custom-model', 'timeout': 30,
+        })
+        assert saved.status_code == 200
+        assert saved.json()['mode'] == 'live'
+        assert saved.json()['api_key_configured'] is False
+        assert settings.model_configured is True
+        assert engine._chat_model is None
 
 
 def test_failed_task_restored_after_restart(tmp_path):

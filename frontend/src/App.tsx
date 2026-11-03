@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import type { FormEvent, KeyboardEvent } from "react";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -14,7 +12,6 @@ import {
   Code2,
   ExternalLink,
   FileCode2,
-  FileText,
   FolderGit2,
   GitBranch,
   Github,
@@ -23,130 +20,136 @@ import {
   MessageSquare,
   Plus,
   RefreshCw,
-  Search,
   Sparkles,
   X,
 } from "lucide-react";
-import { api, errorMessage, safeExternalUrl } from "./api";
+import { api, apiPut, errorMessage, safeExternalUrl } from "./api";
 import type {
   Citation,
+  LearningState,
   Health,
+  Message,
+  ModelSettings,
   RepoPreview,
   SessionDetail,
   SessionSummary,
   Task,
 } from "./types";
 
-const MAX_FILES = 20;
-const MAX_BYTES = 1024 * 1024;
-const isPending = (task: Task | null) =>
-  task?.status === "queued" || task?.status === "running";
-const bytesLabel = (size: number) =>
-  size < 1024 ? `${size} B` : `${(size / 1024).toFixed(1)} KiB`;
-const readStored = (key: string) => {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
-const store = (key: string, value: string | null) => {
-  try {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
-  } catch {
-    /* Session remains usable without storage. */
-  }
-};
+import { ModelSettingsPanel } from "./components/ModelSettingsPanel";
+import { Markdown, Source, MessageCard, GenerationDetails } from "./components/Messages";
 
-function Markdown({ text }: { text: string }) {
-  return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      skipHtml
-      components={{
-        a: ({ href, children }) =>
-          safeExternalUrl(href) ? (
-            <a
-              href={safeExternalUrl(href)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {children}
-            </a>
-          ) : (
-            <span>{children}</span>
-          ),
-        img: ({ alt }) => (
-          <span className="omitted-image">
-            {alt ? `[图片：${alt}]` : "[图片]"}
-          </span>
-        ),
-      }}
-    >
-      {text}
-    </ReactMarkdown>
-  );
-}
-
-function Source({ citation }: { citation: Citation }) {
-  const href = safeExternalUrl(citation.url);
-  const content = (
-    <>
-      {citation.id && <strong>[{citation.id}]</strong>}
-      <FileCode2 size={13} />
-      <span>{citation.path}</span>
-      <small>
-        L{citation.start_line}
-        {citation.end_line !== citation.start_line
-          ? `–${citation.end_line}`
-          : ""}
-      </small>
-      {href && <ExternalLink size={11} />}
-    </>
-  );
-  return href ? (
-    <a
-      className="source-link"
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {content}
-    </a>
-  ) : (
-    <span className="source-link">{content}</span>
-  );
-}
+import { HistoryPanel } from "./components/HistoryPanel";
+import { FilePanel } from "./components/FilePanel";
+import { Composer } from "./components/Composer";
+import { ModelSelector } from "./components/ModelSelector";
+import { SourceReader } from "./components/SourceReader";
+import { LearningPanel } from "./components/LearningPanel";
+import "./workbench.css";
+import { isPending, store } from './sessionStorage';
+import { useSessionRestore } from './hooks/useSessionRestore';
+import { useTaskPolling } from './hooks/useTaskPolling';
+import { MAX_FILES, MAX_FILE_BYTES, MAX_BYTES } from './limits';
 
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null);
   const [healthError, setHealthError] = useState(false);
+  const [modelSettings, setModelSettings] = useState<ModelSettings | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [modelChanging, setModelChanging] = useState(false);
+  const [modelError, setModelError] = useState('');
   const [history, setHistory] = useState<SessionSummary[]>([]);
+  const [historySearch, setHistorySearch] = useState("");
   const [session, setSession] = useState<SessionDetail | null>(null);
   const [preview, setPreview] = useState<RepoPreview | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [task, setTask] = useState<Task | null>(null);
-  const [pollError, setPollError] = useState("");
-  const [pollVersion, setPollVersion] = useState(0);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [syncing, setSyncing] = useState(false);
   const requestLock = useRef(false);
   const serviceMode = useRef("live");
   const [url, setUrl] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [filter, setFilter] = useState("");
+  const [fileScope, setFileScope] = useState<"all" | "loaded" | "recommended">("all");
   const [visibleFiles, setVisibleFiles] = useState(120);
   const [question, setQuestion] = useState("");
   const [mobilePanel, setMobilePanel] = useState<
     "history" | "workspace" | "chat"
   >("workspace");
-  const [workspaceTab, setWorkspaceTab] = useState<"files" | "guide">("files");
+  const [workspaceTab, setWorkspaceTab] = useState<"files" | "guide" | "source">("files");
+  const [sourceTarget, setSourceTarget] = useState<Citation | null>(null);
+  const [showArchived, setShowArchived] = useState(false);
+  const [historyCollapsed, setHistoryCollapsed] = useState(false);
+  const archiveFilter = useRef(false);
+  archiveFilter.current = showArchived;
+  const historyRequest = useRef(0);
+  const activeSessionId = useRef<string | null>(null);
+  const learningQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const learningRevision = useRef(0);
+  activeSessionId.current = session?.id ?? null;
+  const mainContent = useRef<HTMLElement>(null);
+  const historySearchInput = useRef<HTMLInputElement>(null);
+  const fileSearchInput = useRef<HTMLInputElement>(null);
   const messagesEnd = useRef<HTMLDivElement>(null);
+  const messagesContainer = useRef<HTMLDivElement>(null);
+  const previousConversation = useRef<{ id?: string; count: number }>({ count: 0 });
   const questionInput = useRef<HTMLTextAreaElement>(null);
-  const busy = submitting || syncing || isPending(task);
+  const { pollError, syncing, retryPolling } = useTaskPolling(task, setTask, serviceMode, async (next, isCurrent) => {
+    if (next.result?.tree && next.result.full_name) {
+      const result = next.result as RepoPreview;
+      setSession(null);
+      rememberSession(null);
+      setPreview(result);
+      setPreviewId(next.id);
+      setSelected(
+        result.recommended_paths
+          .filter((path) =>
+            result.tree.some(
+              (file) =>
+                file.path === path && file.supported && file.size <= MAX_FILE_BYTES,
+            ),
+          )
+          .slice(0, MAX_FILES),
+      );
+      setWorkspaceTab("files");
+      setMobilePanel("workspace");
+      setFilter("");
+      setFileScope("all");
+      setNotice("目录已载入。读取整个仓库后即可开始学习。");
+    } else {
+      const sessionId = next.result?.session_id ?? next.session_id;
+      if (sessionId) {
+        const detail = await api<SessionDetail>(
+          `/sessions/${encodeURIComponent(sessionId)}`,
+        );
+        if (!isCurrent()) return;
+        acceptSession(detail);
+        if (next.kind.includes("guide")) {
+          setWorkspaceTab("guide");
+          setNotice("阅读路径已生成并保存。");
+        }
+        if (next.kind.includes("message") || next.kind.includes("answer")) {
+          setQuestion("");
+          setMobilePanel("chat");
+        } else if (next.kind === "regenerate") {
+          setMobilePanel("chat");
+          setNotice("新回答已保存，旧版本仍可查看。");
+        } else if (!next.kind.includes("guide"))
+          setNotice(detail.repo.import_summary ? `整仓读取完成：${detail.files.length.toLocaleString()} 个文件已保存到本地，问答按需检索相关片段。` : "已保存到本机会话。");
+      }
+      await refreshHistory();
+    }
+  });
+
+  const busy = submitting || syncing || modelChanging || isPending(task);
+  useEffect(() => {
+    let cancelled = false;
+    void api<ModelSettings>('/settings/model').then(saved => {if (!cancelled) setModelSettings(saved);})
+      .catch(() => {if (!cancelled) setModelError('无法读取模型配置，请在设置中重试。');});
+    return () => {cancelled = true;};
+  }, []);
   const modelAvailable =
     !!health && (health.mode === "offline" || health.model_configured);
   const repo = session?.repo ?? preview;
@@ -160,13 +163,17 @@ export default function App() {
     selectedFiles.reduce((sum, file) => sum + file.size, 0);
   const limitExceeded = totalCount > MAX_FILES || totalBytes > MAX_BYTES;
   const tree = (repo?.tree ?? []).filter((file) =>
-    file.path.toLowerCase().includes(filter.toLowerCase()),
+    file.path.toLowerCase().includes(filter.toLowerCase()) &&
+    (fileScope === "all" || (fileScope === "loaded" ? loadedPaths.has(file.path) : file.recommended)),
   );
+  const filteredHistory = history.filter((item) => `${item.title ?? ""} ${item.full_name}`.toLowerCase().includes(historySearch.trim().toLowerCase()));
 
   const refreshHistory = useCallback(async () => {
-    const response = await api<{ sessions: SessionSummary[] }>("/sessions");
-    setHistory(response.sessions);
+    const request = ++historyRequest.current;
+    const response = await api<{ sessions: SessionSummary[] }>(`/sessions${archiveFilter.current ? "?archived=true" : ""}`);
+    if (request === historyRequest.current) setHistory(response.sessions);
   }, []);
+  useEffect(() => { void refreshHistory().catch(cause => setError(errorMessage(cause))); }, [showArchived, refreshHistory]);
 
   const rememberSession = (id: string | null) => {
     store(`yuema.${serviceMode.current}.session`, id);
@@ -178,163 +185,39 @@ export default function App() {
 
   const acceptSession = useCallback((next: SessionDetail) => {
     setSession(next);
+    setSourceTarget(null);
     setPreview(null);
     setPreviewId(null);
     setSelected([]);
     setFilter("");
+    setFileScope("all");
     rememberSession(next.id);
   }, []);
 
   const trackTask = useCallback((next: Task) => {
     setTask(next);
-    setPollError("");
     setNotice("");
     if (isPending(next))
       store(`yuema.${serviceMode.current}.pending-task`, next.id);
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    async function initialize() {
-      const healthResult = await api<Health>("/health").catch(() => null);
-      if (cancelled) return;
-      setHealth(healthResult);
-      setHealthError(!healthResult);
-      serviceMode.current = healthResult?.mode ?? "live";
-      const previousMode = readStored("yuema.last-mode");
-      if (previousMode && previousMode !== serviceMode.current) {
-        const address = new URL(window.location.href);
-        address.searchParams.delete("session");
-        window.history.replaceState(null, "", address);
-      }
-      store("yuema.last-mode", serviceMode.current);
-      try {
-        await refreshHistory();
-        const id =
-          new URL(window.location.href).searchParams.get("session") ||
-          readStored(`yuema.${serviceMode.current}.session`);
-        if (id) {
-          const saved = await api<SessionDetail>(
-            `/sessions/${encodeURIComponent(id)}`,
-          );
-          if (cancelled) return;
-          acceptSession(saved);
-          setWorkspaceTab(saved.guide ? "guide" : "files");
-          if (saved.active_task) {
-            const active =
-              typeof saved.active_task === "string"
-                ? await api<Task>(
-                    `/tasks/${encodeURIComponent(saved.active_task)}`,
-                  )
-                : saved.active_task;
-            if (!cancelled) trackTask(active);
-          } else if (
-            saved.last_task?.status === "failed" ||
-            saved.last_task?.status === "interrupted"
-          ) {
-            trackTask(saved.last_task);
-          }
-        }
-        const pending = readStored(`yuema.${serviceMode.current}.pending-task`);
-        if (pending && !cancelled) {
-          try {
-            const restored = await api<Task>(
-              `/tasks/${encodeURIComponent(pending)}`,
-            );
-            if (!cancelled) trackTask(restored);
-          } catch {
-            store(`yuema.${serviceMode.current}.pending-task`, null);
-          }
-        }
-      } catch (cause) {
-        if (!cancelled) setError(errorMessage(cause));
-      }
-    }
-    void initialize();
-    return () => {
-      cancelled = true;
-    };
-  }, [acceptSession, refreshHistory, trackTask]);
+  useSessionRestore({ serviceMode, setHealth, setHealthError, setError, setWorkspaceTab, refreshHistory, acceptSession, trackTask });
+
 
   useEffect(() => {
-    if (!task) return;
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const id = task.id;
-    async function poll() {
-      try {
-        const next = await api<Task>(`/tasks/${encodeURIComponent(id)}`);
-        if (cancelled) return;
-        if (next.status === "succeeded") setSyncing(true);
-        setTask(next);
-        setPollError("");
-        if (isPending(next)) {
-          timer = setTimeout(() => void poll(), 1000);
-          return;
-        }
-        store(`yuema.${serviceMode.current}.pending-task`, null);
-        if (next.status !== "succeeded") return;
-        if (next.result?.tree && next.result.full_name) {
-          const result = next.result as RepoPreview;
-          setSession(null);
-          rememberSession(null);
-          setPreview(result);
-          setPreviewId(next.id);
-          setSelected(
-            result.recommended_paths
-              .filter((path) =>
-                result.tree.some(
-                  (file) =>
-                    file.path === path && file.supported && file.size <= 262144,
-                ),
-              )
-              .slice(0, MAX_FILES),
-          );
-          setWorkspaceTab("files");
-          setMobilePanel("workspace");
-          setFilter("");
-          setNotice("目录已载入。调整要读取的文件，然后创建学习会话。");
-        } else {
-          const sessionId = next.result?.session_id ?? next.session_id;
-          if (sessionId) {
-            const detail = await api<SessionDetail>(
-              `/sessions/${encodeURIComponent(sessionId)}`,
-            );
-            if (cancelled) return;
-            acceptSession(detail);
-            if (next.kind.includes("guide")) {
-              setWorkspaceTab("guide");
-              setNotice("阅读路径已生成并保存。");
-            }
-            if (next.kind.includes("message") || next.kind.includes("answer")) {
-              setQuestion("");
-              setMobilePanel("chat");
-            } else if (!next.kind.includes("guide"))
-              setNotice("已保存到本机会话。");
-          }
-          await refreshHistory();
-        }
-      } catch (cause) {
-        if (!cancelled) setPollError(errorMessage(cause));
-      } finally {
-        if (!cancelled) setSyncing(false);
-      }
+    // Restore a saved conversation at its beginning; scroll only after a new
+    // answer in the current conversation, never while reading an old one.
+    const count = session?.messages.length ?? 0;
+    if (previousConversation.current.id !== session?.id) {
+      messagesContainer.current?.scrollTo({ top: 0, behavior: "instant" });
+    } else if (count > previousConversation.current.count && task?.status === "succeeded" && task.kind === "message") {
+      messagesEnd.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "nearest",
+      });
     }
-    void poll();
-    return () => {
-      cancelled = true;
-      if (timer) clearTimeout(timer);
-    };
-    // Task id identifies one immutable operation; status changes must not restart polling.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [task?.id, pollVersion, acceptSession, refreshHistory]);
-
-  useEffect(() => {
-    messagesEnd.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-    });
-  }, [session?.messages.length]);
+    previousConversation.current = { id: session?.id, count };
+  }, [session?.id, session?.messages.length, task?.status, task?.kind]);
 
   async function action(operation: () => Promise<void>) {
     if (requestLock.current || syncing || isPending(task)) return;
@@ -369,13 +252,13 @@ export default function App() {
       setQuestion("");
       setTask(null);
       setMobilePanel("workspace");
-      setWorkspaceTab(detail.guide ? "guide" : "files");
+      setWorkspaceTab(detail.learning?.current_path ? "source" : detail.guide ? "guide" : "files");
       if (detail.active_task)
         trackTask(
           typeof detail.active_task === "string"
             ? await api<Task>(
-                `/tasks/${encodeURIComponent(detail.active_task)}`,
-              )
+              `/tasks/${encodeURIComponent(detail.active_task)}`,
+            )
             : detail.active_task,
         );
       else if (
@@ -388,6 +271,10 @@ export default function App() {
 
   function newSession() {
     if (busy) return;
+    resetWorkspace();
+  }
+
+  function resetWorkspace() {
     setSession(null);
     setPreview(null);
     setPreviewId(null);
@@ -398,23 +285,25 @@ export default function App() {
     setNotice("");
     setUrl("");
     setFilter("");
+    setFileScope("all");
     setWorkspaceTab("files");
     setMobilePanel("workspace");
     rememberSession(null);
   }
 
-  function readFiles() {
-    if (!selectedFiles.length || limitExceeded) return;
+  function readFiles(allFiles = true) {
+    if (!repo || (!allFiles && (!selectedFiles.length || limitExceeded))) return;
+    const scope = allFiles ? { all_files: true } : { paths: selectedFiles.map(file => file.path) };
     void action(async () =>
       trackTask(
         await api<Task>(
           session ? `/sessions/${session.id}/files` : "/sessions",
           session
-            ? { paths: selectedFiles.map((file) => file.path) }
+            ? scope
             : {
-                preview_id: previewId,
-                paths: selectedFiles.map((file) => file.path),
-              },
+              preview_id: previewId,
+              ...scope,
+            },
         ),
       ),
     );
@@ -439,6 +328,14 @@ export default function App() {
     );
   }
 
+  function regenerateAnswer(message: Message) {
+    if (!session || !modelAvailable) return;
+    void action(async () => trackTask(await api<Task>(
+      `/sessions/${session.id}/messages/${encodeURIComponent(message.id)}/regenerate`,
+      { expected_version: message.version ?? 1 },
+    )));
+  }
+
   function recommend() {
     let count = loadedPaths.size;
     let size = session?.files.reduce((sum, file) => sum + file.size, 0) ?? 0;
@@ -449,7 +346,7 @@ export default function App() {
         file &&
         file.supported &&
         !loadedPaths.has(path) &&
-        file.size <= 262144 &&
+        file.size <= MAX_FILE_BYTES &&
         count < MAX_FILES &&
         size + file.size <= MAX_BYTES
       ) {
@@ -461,11 +358,72 @@ export default function App() {
     setSelected(paths);
   }
 
+  function openSource(citation: Citation) {
+    if (!session) return;
+    setSourceTarget({ ...citation }); setWorkspaceTab("source"); setMobilePanel("workspace");
+  }
+  async function saveLearning(update: Partial<LearningState>) {
+    if (!session) return;
+    const id = session.id;
+    const revision = ++learningRevision.current;
+    const previous = session.learning;
+    if (previous) setSession(current => current?.id === id ? { ...current, learning: { ...current.learning!, ...update } } : current);
+    const pending = learningQueue.current.then(() => apiPut<LearningState>(`/sessions/${encodeURIComponent(id)}/learning`, update));
+    learningQueue.current = pending.catch(() => { });
+    let learning: LearningState;
+    try { learning = await pending; }
+    catch (cause) {
+      if (revision === learningRevision.current) setSession(current => current?.id === id ? { ...current, learning: previous } : current);
+      throw cause;
+    }
+    if (activeSessionId.current === id && revision === learningRevision.current) setSession(current => current?.id === id ? { ...current, learning } : current);
+    if ('current_path' in update && activeSessionId.current === id) setSourceTarget(null);
+    if ('title' in update || 'archived' in update) await refreshHistory();
+  }
+  async function deleteSession(id: string) {
+    const response = await fetch(`/api/sessions/${encodeURIComponent(id)}`, { method: "DELETE" });
+    if (!response.ok) throw new Error("删除失败，请重试。");
+    if (activeSessionId.current === id) resetWorkspace();
+    await refreshHistory();
+  }
+  function askFromSource(text: string) {
+    const draft = question ? `${question}\n\n${text}` : text;
+    if (draft.length > 4000) { setError("加入代码后问题超过 4000 字符，请先缩短草稿或选中范围。"); return; }
+    setQuestion(draft);
+    setMobilePanel("chat"); setTimeout(() => questionInput.current?.focus(), 0);
+  }
+
+  async function selectModel(model: string) {
+    if (!modelSettings || model === modelSettings.model || busy || requestLock.current) return;
+    requestLock.current = true; setModelChanging(true); setModelError('');
+    try {
+      const saved = await apiPut<ModelSettings>('/settings/model', {
+        base_url: modelSettings.base_url, model, timeout: modelSettings.timeout,
+      });
+      setModelSettings(saved);
+    } catch (cause) {setModelError(errorMessage(cause));}
+    finally {requestLock.current = false; setModelChanging(false);}
+  }
+
   const failedTask =
     task?.status === "failed" || task?.status === "interrupted";
+
+  function changeWorkspaceTab(event: KeyboardEvent<HTMLButtonElement>) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = session ? ["files", "source", "guide"] as const : ["files", "guide"] as const;
+    const index = tabs.findIndex(tab => tab === workspaceTab);
+    const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[tabs.length - 1] : tabs[(index + (event.key === "ArrowLeft" ? tabs.length - 1 : 1)) % tabs.length];
+    setWorkspaceTab(next);
+    document.getElementById(`${next}-tab`)?.focus();
+  }
+
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={() => {
+        setMobilePanel("workspace");
+        requestAnimationFrame(() => mainContent.current?.focus());
+      }}>
         跳转到工作区
       </a>
       <header className="topbar">
@@ -476,15 +434,22 @@ export default function App() {
           <span>阅码</span>
           <span className="brand-subtitle">开源项目学习助手</span>
         </a>
-        <div
-          className={`service-pill ${health?.mode === "offline" ? "offline" : healthError ? "disconnected" : ""}`}
-        >
-          <span className="status-dot" />
-          {healthError
-            ? "服务未连接"
-            : health?.mode === "offline"
-              ? "离线样例"
-              : "本机工作区"}
+        <div className="topbar-context"><span>工作台</span>{repo && <><ChevronRight size={13} /><strong>{repo.full_name}</strong></>}</div>
+        <div className="topbar-actions">
+          <div
+            className={`service-pill ${health?.mode === "offline" ? "offline" : healthError ? "disconnected" : ""}`}
+          >
+            <span className="status-dot" />
+            {healthError
+              ? "服务未连接"
+              : health?.mode === "offline"
+                ? "离线样例"
+                : "本机工作区"}
+          </div>
+          <button type="button" className="history-toggle" aria-label={historyCollapsed ? "展开历史" : "收起历史"} onClick={() => setHistoryCollapsed(value => !value)}><History size={17} /></button>
+          <ModelSettingsPanel busy={busy} onHealth={setHealth} settingsOpen={settingsOpen} setSettingsOpen={setSettingsOpen}
+            onSettings={saved => {setModelSettings(saved); setModelError('');}} />
+          <button type="button" className="icon-button" aria-label="新建学习会话" title="新建学习会话" disabled={busy} onClick={newSession}><Plus size={19} /></button>
         </div>
       </header>
 
@@ -508,73 +473,22 @@ export default function App() {
         ))}
       </nav>
 
-      <div className="app-grid">
-        <aside
-          className={`history-panel ${mobilePanel === "history" ? "mobile-visible" : ""}`}
-          aria-label="学习历史"
-        >
-          <button className="new-session" onClick={newSession} disabled={busy}>
-            <Plus size={18} />
-            新的学习会话
-          </button>
-          <div className="panel-eyebrow">
-            <span>学习历史</span>
-            <span>
-              {history.length ? String(history.length).padStart(2, "0") : ""}
-            </span>
-          </div>
-          <div className="history-list">
-            {!history.length ? (
-              <div className="history-empty">
-                <History size={22} />
-                <p>从一个仓库开始</p>
-                <span>学习记录会保存在这里</span>
-              </div>
-            ) : (
-              history.map((item) => (
-                <button
-                  key={item.id}
-                  className={`history-item ${session?.id === item.id ? "active" : ""}`}
-                  disabled={busy}
-                  onClick={() => openSession(item.id)}
-                >
-                  <FolderGit2 size={17} />
-                  <span>
-                    <strong>{item.full_name.split("/").pop()}</strong>
-                    <small>
-                      {item.full_name.split("/")[0]} · {item.file_count} 个文件
-                    </small>
-                    <time dateTime={item.updated_at}>
-                      {new Date(item.updated_at).toLocaleDateString("zh-CN", {
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </time>
-                  </span>
-                  {session?.id === item.id && <span className="current-dot" />}
-                </button>
-              ))
-            )}
-          </div>
-          <div className="sidebar-bottom">
-            <span className="local-icon">
-              <GitBranch size={17} />
-            </span>
-            <div>
-              <strong>本机保存</strong>
-            </div>
-          </div>
-        </aside>
+      <div className={`app-grid ${session ? "has-session" : ""} ${historyCollapsed ? "history-collapsed" : ""}`}>
+        <HistoryPanel {...{ history, filteredHistory, session, busy, mobilePanel, newSession, historySearchInput, historySearch, setHistorySearch, showArchived, setShowArchived, openSession }} onDelete={id => void action(() => deleteSession(id))} />
 
         <main
+          ref={mainContent}
+          tabIndex={-1}
           id="main-content"
           className={`workspace-panel ${mobilePanel === "workspace" ? "mobile-visible" : ""}`}
         >
           <div className="workspace-heading">
             <div>
-              <h1>{repo ? "仓库工作区" : "从读懂一个项目开始"}</h1>
+              <span className="eyebrow">REPOSITORY</span>
+              <h1>{repo ? "项目资料" : "开始一次探索"}</h1>
+              <p className="workspace-subtitle">{repo ? "选好上下文，让每个回答有据可查。" : "从一个仓库，读懂一种实现。"}</p>
             </div>
-            <BookOpen className="heading-icon" size={25} />
+            {repo && <span className="workspace-state"><span className="status-dot" />{session ? "已载入" : "待创建"}</span>}
           </div>
           <div className="status-region" aria-live="polite">
             {healthError && (
@@ -608,8 +522,9 @@ export default function App() {
                 <div className="banner warning">
                   <CircleAlert size={16} />
                   <span>
-                    聊天模型尚未配置。现在可以载入仓库和选择文件；本地配置完成并重启服务后，刷新页面即可提问。
+                    聊天模型尚未配置。可以先载入仓库和选择文件，再配置本机模型后提问。
                   </span>
+                  <span>请使用右上角模型设置。</span>
                 </div>
               )}
             {error && (
@@ -646,8 +561,7 @@ export default function App() {
                 {pollError ? (
                   <button
                     onClick={() => {
-                      setPollError("");
-                      setPollVersion((value) => value + 1);
+                      retryPolling();
                     }}
                   >
                     恢复查询
@@ -683,9 +597,7 @@ export default function App() {
               </div>
               <h2>把源码变成你的学习路径。</h2>
               <p>
-                选择一个公开 Python 仓库，找到入口，
-                <br className="desktop-break" />
-                再带着问题深入代码。
+                输入公开代码仓库，整仓读取后，从入口一路读到实现。
               </p>
             </div>
           )}
@@ -715,11 +627,12 @@ export default function App() {
                   ) : (
                     <ArrowRight size={19} />
                   )}
+                  <span className="compact-label">载入</span>
                 </button>
               </div>
               {!repo && (
                 <div className="try-example">
-                  <span>从小项目试起</span>
+                  <span>试试</span>
                   <button
                     type="button"
                     disabled={busy}
@@ -727,14 +640,18 @@ export default function App() {
                   >
                     dbader/schedule <ArrowUp size={12} />
                   </button>
+                  <button type="button" disabled={busy} onClick={() => setUrl("https://github.com/pypa/sampleproject")}>
+                    pypa/sampleproject <ArrowUp size={12} />
+                  </button>
                 </div>
               )}
             </form>
           )}
 
+          {session && <LearningPanel key={session.id} session={session} busy={busy} onSave={saveLearning} onDelete={() => deleteSession(session.id)} />}
           {repo ? (
             <>
-              <section className="repo-card" aria-label="仓库信息">
+              <section className={`repo-card ${workspaceTab === "source" ? "reader-repo" : ""}`} aria-label="仓库信息">
                 <div className="repo-card-title">
                   <FolderGit2 size={19} />
                   <h2>{repo.full_name}</h2>
@@ -756,6 +673,11 @@ export default function App() {
                   <span title={repo.commit}>{repo.commit.slice(0, 8)}</span>
                   <span>{repo.tree.length} 个目录条目</span>
                 </div>
+                <div className="repo-stats">
+                  <div><strong>{session?.files.length ?? selectedFiles.length}</strong><span>{session ? "已读取文件" : "已选文件"}</span></div>
+                  <div><strong>{session?.guide?.steps.length ?? "—"}</strong><span>阅读步骤</span></div>
+                  <div><strong>{session ? Math.floor(session.messages.length / 2) : 0}</strong><span>问答轮次</span></div>
+                </div>
               </section>
               <div
                 className="workspace-tabs"
@@ -764,6 +686,8 @@ export default function App() {
               >
                 <button
                   role="tab"
+                  tabIndex={workspaceTab === "files" ? 0 : -1}
+                  onKeyDown={changeWorkspaceTab}
                   aria-selected={workspaceTab === "files"}
                   aria-controls="files-panel"
                   id="files-tab"
@@ -772,8 +696,11 @@ export default function App() {
                   <FileCode2 size={16} />
                   文件<span>{session?.files.length ?? 0}</span>
                 </button>
+                {session && <button role="tab" id="source-tab" aria-controls="source-panel" tabIndex={workspaceTab === "source" ? 0 : -1} aria-selected={workspaceTab === "source"} onKeyDown={changeWorkspaceTab} onClick={() => setWorkspaceTab("source")}><Code2 size={16} />源码阅读</button>}
                 <button
                   role="tab"
+                  tabIndex={workspaceTab === "guide" ? 0 : -1}
+                  onKeyDown={changeWorkspaceTab}
                   aria-selected={workspaceTab === "guide"}
                   aria-controls="guide-panel"
                   id="guide-tab"
@@ -783,128 +710,8 @@ export default function App() {
                   阅读路径
                 </button>
               </div>
-              {workspaceTab === "files" ? (
-                <section
-                  id="files-panel"
-                  role="tabpanel"
-                  aria-labelledby="files-tab"
-                  className="files-panel"
-                >
-                  <div className="section-description">
-                    <p>
-                      {session
-                        ? "已读取文件保持不变，可继续补充同一版本的资料。"
-                        : "已推荐入口与文档，你也可以自行选择。"}
-                    </p>
-                    <button
-                      className="text-button"
-                      onClick={recommend}
-                      disabled={busy}
-                    >
-                      恢复推荐
-                    </button>
-                  </div>
-                  <div className="file-search">
-                    <Search size={15} />
-                    <input
-                      aria-label="筛选文件路径"
-                      placeholder="筛选文件路径…"
-                      value={filter}
-                      onChange={(event) => {
-                        setFilter(event.target.value);
-                        setVisibleFiles(120);
-                      }}
-                    />
-                    <span>{tree.length}</span>
-                  </div>
-                  <div className="file-list">
-                    {tree.slice(0, visibleFiles).map((file) => {
-                      const loaded = loadedPaths.has(file.path);
-                      const disabled =
-                        busy || loaded || !file.supported || file.size > 262144;
-                      return (
-                        <label
-                          key={file.path}
-                          className={`file-row ${loaded ? "loaded" : ""} ${!file.supported || file.size > 262144 ? "unsupported" : ""}`}
-                          title={file.reason || file.path}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={loaded || selected.includes(file.path)}
-                            disabled={disabled}
-                            onChange={(event) =>
-                              setSelected((previous) =>
-                                event.target.checked
-                                  ? [...previous, file.path]
-                                  : previous.filter(
-                                      (path) => path !== file.path,
-                                    ),
-                              )
-                            }
-                          />
-                          <span className="file-checkbox">
-                            <Check size={11} />
-                          </span>
-                          {file.path.endsWith(".py") ? (
-                            <FileCode2 size={16} />
-                          ) : (
-                            <FileText size={16} />
-                          )}
-                          <span className="file-name">
-                            {file.path}
-                            <small>
-                              {loaded
-                                ? "已读取"
-                                : file.size > 262144
-                                  ? "超过 256 KiB"
-                                  : !file.supported
-                                    ? "暂不支持"
-                                    : file.recommended
-                                      ? file.reason || "推荐阅读"
-                                      : bytesLabel(file.size)}
-                            </small>
-                          </span>
-                          {file.recommended && !loaded && (
-                            <span
-                              className="recommended-dot"
-                              title="推荐文件"
-                            />
-                          )}
-                        </label>
-                      );
-                    })}
-                    {!tree.length && (
-                      <div className="inline-empty">没有匹配的文件</div>
-                    )}
-                    {tree.length > visibleFiles && (
-                      <button
-                        className="show-more"
-                        onClick={() => setVisibleFiles((value) => value + 120)}
-                      >
-                        继续显示文件（剩余 {tree.length - visibleFiles}）
-                      </button>
-                    )}
-                  </div>
-                  <div className="file-selection-footer">
-                    <div className={limitExceeded ? "limit-exceeded" : ""}>
-                      <strong>{totalCount} / 20 个文件</strong>
-                      <span>{bytesLabel(totalBytes)} / 1 MiB</span>
-                    </div>
-                    <button
-                      className="primary-button"
-                      onClick={readFiles}
-                      disabled={busy || !selectedFiles.length || limitExceeded}
-                    >
-                      {session ? "补充读取" : "开始学习"}
-                      <ArrowRight size={16} />
-                    </button>
-                  </div>
-                  {limitExceeded && (
-                    <p className="field-error" role="alert">
-                      已超出读取上限，请减少所选文件。
-                    </p>
-                  )}
-                </section>
+              {workspaceTab === "source" && session ? <div id="source-panel" role="tabpanel" aria-labelledby="source-tab"><SourceReader key={session.id} session={session} target={sourceTarget} busy={busy} onPosition={(path, line) => saveLearning({ current_path: path, current_line: line })} onAsk={askFromSource} /></div> : workspaceTab === "files" ? (
+                <FilePanel {...{ session, repo, busy, recommend, fileSearchInput, filter, setFilter, setVisibleFiles, tree, fileScope, setFileScope, loadedPaths, visibleFiles, selected, setSelected, totalCount, totalBytes, readFiles, selectedFiles, limitExceeded, openSource }} />
               ) : (
                 <section
                   id="guide-panel"
@@ -935,12 +742,13 @@ export default function App() {
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <div>
+                            <label className="step-complete"><input type="checkbox" aria-label={`标记完成步骤 ${index + 1}`} checked={session.learning?.completed.includes(index) ?? false} disabled={busy} onChange={event => { const completed = session.learning?.completed ?? []; void saveLearning({ completed: event.target.checked ? [...completed, index] : completed.filter(item => item !== index) }).catch(cause => setError(errorMessage(cause))); }} />已读</label>
                             <h3>{step.title}</h3>
                             <div className="markdown guide-reason">
                               <Markdown text={step.reason} />
                             </div>
                             {step.citation && (
-                              <Source citation={step.citation} />
+                              <Source citation={step.citation} onOpen={openSource} />
                             )}
                           </div>
                         </li>
@@ -977,6 +785,7 @@ export default function App() {
                       </span>
                     </div>
                   )}
+                  <GenerationDetails data={session?.guide?.generation} />
                 </section>
               )}
             </>
@@ -1016,7 +825,7 @@ export default function App() {
               <span className="chat-heading-icon">
                 <MessageSquare size={18} />
               </span>
-              <h2>源码问答</h2>
+              <div className="chat-title-copy"><h2>源码问答</h2><small>{repo ? repo.full_name : "从理解开始，而不只是得到答案"}</small></div>
               {session && (
                 <span className="chat-count">
                   {Math.floor(session.messages.length / 2)} 轮
@@ -1032,12 +841,13 @@ export default function App() {
                 aria-label="导出 Markdown 学习记录"
               >
                 <ArrowDownToLine size={17} />
+                <span>导出</span>
               </a>
             )}
           </div>
           <div className="chat-context">
             <span className={session ? "status-dot" : "status-dot muted"} />
-            <span>
+            <span className="context-pill">
               {session
                 ? `${session.files.length} 个已读取文件 · ${session.repo.commit.slice(0, 8)}`
                 : "载入仓库后开始对话"}
@@ -1046,7 +856,7 @@ export default function App() {
               <span className="offline-label">离线样例</span>
             )}
           </div>
-          <div className="messages">
+          <div className="messages" ref={messagesContainer}>
             {!session?.messages.length ? (
               <div className="chat-empty">
                 <div className="conversation-art">
@@ -1058,7 +868,8 @@ export default function App() {
                   </span>
                   <span className="art-spark">✦</span>
                 </div>
-                <h3>不懂的地方，问下去。</h3>
+                <span className="empty-kicker">你的源码阅读搭档</span>
+                <h3>好问题，是读懂代码的开始。</h3>
                 <p>
                   从整体结构到一个函数的细节，
                   <br />
@@ -1078,48 +889,24 @@ export default function App() {
                         questionInput.current?.focus();
                       }}
                     >
-                      {text}
+                      <span>{text}</span>
                       <ChevronRight size={14} />
                     </button>
                   ))}
                 </div>
               </div>
             ) : (
-              session.messages.map((message) => (
-                <article
+              session.messages.map((message, index) => (
+                <MessageCard
                   key={message.id}
-                  className={`message ${message.role === "user" ? "user-message" : "assistant-message"}`}
-                >
-                  <div className="message-label">
-                    {message.role === "user" ? (
-                      <>
-                        <span className="user-avatar">我</span>你
-                      </>
-                    ) : (
-                      <>
-                        <span className="assistant-avatar">
-                          <Code2 size={14} />
-                        </span>
-                        阅码
-                        {session.mode === "offline" && <small>离线样例</small>}
-                      </>
-                    )}
-                  </div>
-                  <div className="markdown">
-                    <Markdown text={message.content} />
-                  </div>
-                  {message.citations?.length > 0 && (
-                    <div className="message-sources">
-                      <span className="sources-label">源码出处</span>
-                      {message.citations.map((citation, index) => (
-                        <Source
-                          key={`${citation.path}-${citation.start_line}-${index}`}
-                          citation={citation}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </article>
+                  message={message}
+                  offline={session.mode === "offline"}
+                  canRegenerate={message.role === "assistant" && index === session.messages.length - 1 && modelAvailable}
+                  busy={busy}
+                  regenerating={busy && task?.kind === "regenerate" && index === session.messages.length - 1}
+                  onRegenerate={() => regenerateAnswer(message)}
+                  onSource={openSource}
+                />
               ))
             )}
             {busy && session && (
@@ -1155,72 +942,15 @@ export default function App() {
               </button>
             </div>
           )}
-          <form className="composer" onSubmit={ask}>
-            <label className="sr-only" htmlFor="question">
-              向当前仓库提问
-            </label>
-            <textarea
-              ref={questionInput}
-              id="question"
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              placeholder={
-                !session
-                  ? "先载入一个仓库…"
-                  : !modelAvailable
-                    ? "配置聊天模型后开始提问…"
-                    : "关于这段源码，你想了解什么？"
-              }
-              disabled={!session || busy || !modelAvailable}
-              rows={3}
-              maxLength={4000}
-              onKeyDown={(event) => {
-                if (
-                  event.key === "Enter" &&
-                  !event.shiftKey &&
-                  !event.nativeEvent.isComposing
-                ) {
-                  event.preventDefault();
-                  if (!busy && question.trim() && session && modelAvailable)
-                    ask(event);
-                }
-              }}
-            />
-            <div className="composer-bottom">
-              <span>
-                <CornerHint />
-                Enter 发送 · Shift + Enter 换行
-              </span>
-              <button
-                className="send-button"
-                type="submit"
-                disabled={
-                  !session || busy || !modelAvailable || !question.trim()
-                }
-                aria-label="发送问题"
-              >
-                {busy ? (
-                  <LoaderCircle size={17} className="spin" />
-                ) : (
-                  <ArrowUp size={19} />
-                )}
-              </button>
-            </div>
-          </form>
+          <Composer {...{ question, setQuestion, questionInput, session, busy, modelAvailable, ask }}
+            modelSelector={<ModelSelector settings={modelSettings} busy={busy} error={modelError} onSelect={selectModel} onManage={() => setSettingsOpen(true)} />} />
           <div className="chat-footnote">
             <Clock3 size={11} />
             问答自动保存在本机
           </div>
         </section>
       </div>
-    </div>
-  );
-}
 
-function CornerHint() {
-  return (
-    <span aria-hidden="true" className="keyboard-hint">
-      ↵
-    </span>
+    </div>
   );
 }

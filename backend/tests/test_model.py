@@ -32,6 +32,7 @@ async def test_answer_citations_are_server_bound_to_commit():
     assert citation["path"] == "sample.py"
     assert f"/blob/{REPO['commit']}/sample.py#L" in citation["url"]
     assert 1 <= citation["start_line"] <= citation["end_line"] <= 6
+    assert engine.settings.model_last_request == 'succeeded'
 
 
 @pytest.mark.asyncio
@@ -61,7 +62,17 @@ async def test_missing_live_configuration_reports_names_only():
     assert caught.value.code == "model_not_configured"
     assert "OPENAI_BASE_URL" in caught.value.message
     assert "OPENAI_MODEL" in caught.value.message
-    assert "OPENAI_API_KEY" in caught.value.message
+    assert "OPENAI_API_KEY" not in caught.value.message
+
+
+@pytest.mark.asyncio
+async def test_request_state_does_not_claim_network_for_offline_or_empty_retrieval():
+    settings = Settings(mode='offline')
+    await AnswerEngine(settings).answer(REPO, FILES, 'Scheduler', [])
+    assert settings.model_last_request == 'not_run'
+    settings = Settings()
+    await AnswerEngine(settings).reading_guide(REPO, [])
+    assert settings.model_last_request == 'not_run'
 
 
 @pytest.mark.asyncio
@@ -70,6 +81,22 @@ async def test_base_url_required_even_when_key_and_model_exist():
         await AnswerEngine(Settings(openai_api_key="test-secret", openai_model="test-model")).answer(REPO, FILES, "Scheduler", [])
     assert caught.value.code == "model_not_configured"
     assert "test-secret" not in caught.value.message
+
+
+def test_local_compatible_endpoint_uses_placeholder_key_without_user_secret(monkeypatch):
+    from app import model as module
+
+    captured = {}
+
+    class ModelStub:
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+
+    monkeypatch.setattr(module, "ChatOpenAI", ModelStub)
+    engine = AnswerEngine(Settings(openai_base_url="http://127.0.0.1:11434/v1", openai_model="qwen"))
+    assert engine._live_model() is engine._live_model()
+    assert captured["api_key"] == "ollama"
+    assert captured["base_url"] == "http://127.0.0.1:11434/v1"
 
 
 @pytest.mark.asyncio
@@ -83,14 +110,32 @@ async def test_history_rewrites_query_and_retrieves_again(monkeypatch):
         return real_select(files, question, history)
 
     monkeypatch.setattr(module, "select_chunks", capture)
+    chunks = module._bounded_chunks(FILES, real_select(FILES, "它具体怎么运行？\nScheduler run_pending", []))
+    chunk_id = next(c["id"] for c in chunks if "def run_pending" in c["text"])
     engine = engine_with({"query": "Scheduler run_pending"},
-                         {"content": "查看 run_pending [C1]", "citation_ids": ["C1"]})
+                         {"content": f"查看 run_pending [{chunk_id}]", "citation_ids": [chunk_id]})
     history = [{"role": "user", "content": "介绍 Scheduler"},
                {"role": "assistant", "content": "它有 run_pending 方法。"}]
     result = await engine.answer(REPO, FILES, "它具体怎么运行？", history)
-    assert calls[0][0] == "Scheduler run_pending"
+    assert calls[0][0] == "它具体怎么运行？\nScheduler run_pending"
     assert calls[0][1] == history
     assert result["citations"][0]["path"] == "sample.py"
+
+
+@pytest.mark.asyncio
+async def test_explicit_user_method_skips_rewrite(monkeypatch):
+    from app import model as module
+    captured = []
+    select = module.select_chunks
+    def capture(files, question, history):
+        captured.append(question)
+        return select(files, question, history)
+    monkeypatch.setattr(module, "select_chunks", capture)
+    engine = engine_with({"content": "资料不足，请补充文件。", "citation_ids": [], "insufficient": True})
+    result = await engine.answer(REPO, FILES, "Scheduler.run_pending 是什么？", [{"role": "user", "content": "Job"}])
+    assert len(result['generation']['calls']) == 1
+    assert result['generation']['strategy'] == 'direct'
+    assert "Scheduler.run_pending" in captured[0]
 
 
 @pytest.mark.asyncio
@@ -156,6 +201,7 @@ async def test_timeout_does_not_retry():
     with pytest.raises(AppError) as caught:
         await engine.answer(REPO, FILES, "Scheduler", [])
     assert caught.value.code == "model_timeout"
+    assert engine.settings.model_last_request == 'failed'
 
 
 @pytest.mark.asyncio

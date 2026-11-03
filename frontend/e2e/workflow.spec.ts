@@ -8,8 +8,11 @@ test('仓库、阅读建议、连续问答、刷新与导出', async ({ page }) 
   await page.getByLabel('GitHub 仓库地址').fill('https://github.com/dbader/schedule');
   await page.getByRole('button', { name: '载入仓库', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'dbader/schedule', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: '开始学习', exact: true }).click();
+  const reading = page.waitForRequest(request => request.method() === 'POST' && request.url().endsWith('/api/sessions'));
+  await page.getByRole('button', { name: '读取整个仓库', exact: true }).click();
+  expect((await reading).postDataJSON().all_files).toBe(true);
   await expect(page.getByLabel('向当前仓库提问')).toBeEnabled();
+  await expect(page.getByRole('button', { name: '整仓已读取', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: '新的学习会话' })).toBeEnabled();
   await page.getByRole('tab', { name: '阅读路径', exact: true }).click();
   await page.getByRole('button', { name: '生成阅读路径', exact: true }).click();
@@ -22,8 +25,16 @@ test('仓库、阅读建议、连续问答、刷新与导出', async ({ page }) 
     await expect(page.getByLabel('向当前仓库提问')).toHaveValue('');
   }
   await expect(page.locator('.assistant-message')).toHaveCount(2);
+  const usage = page.locator('.assistant-message .generation-details');
+  await expect(usage).toHaveCount(2);
+  await usage.first().locator('summary').click();
+  await expect(usage.first()).toContainText('1 次调用');
+  await expect(usage.first()).toContainText('输入 未返回');
+  await usage.last().locator('summary').click();
+  await expect(usage.last()).toContainText('2 次调用');
   await page.reload();
   await expect(page.locator('.assistant-message')).toHaveCount(2);
+  await expect(page.locator('.assistant-message .generation-details')).toHaveCount(2);
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('link', { name: '导出 Markdown 学习记录' }).click();
   const download = await downloadPromise;
@@ -48,7 +59,7 @@ test('错误显示和会话之间互不混入', async ({ page }) => {
   await page.getByLabel('GitHub 仓库地址').fill('https://github.com/pypa/sampleproject');
   await page.getByRole('button', { name: '载入仓库', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'pypa/sampleproject', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: '开始学习', exact: true }).click();
+  await page.getByRole('button', { name: '读取整个仓库', exact: true }).click();
   await expect(page.getByLabel('向当前仓库提问')).toBeEnabled();
   await expect(page.locator('.assistant-message')).toHaveCount(0);
   await page.getByLabel('向当前仓库提问').fill('main 入口在哪里？');
@@ -57,8 +68,8 @@ test('错误显示和会话之间互不混入', async ({ page }) => {
   expect(await page.locator('.assistant-message').innerText()).not.toContain('Scheduler');
 });
 
-test('历史恢复失败任务与手动重试', async ({ page, playwright }) => {
-  const apiClient = await playwright.request.newContext({ baseURL: 'http://127.0.0.1:8000' });
+test('历史恢复失败任务与手动重试', async ({ page, playwright, baseURL }) => {
+  const apiClient = await playwright.request.newContext({ baseURL });
   // Use the actual backend's invalid additional file request to produce a saved failure.
   const previewResponse = await apiClient.post('/api/previews', { data: { url: 'https://github.com/pypa/sampleproject' } });
   const previewTask = await previewResponse.json();

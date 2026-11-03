@@ -6,7 +6,10 @@ import base64
 import binascii
 import hashlib
 import re
+import tempfile
 import tomllib
+import zipfile
+import asyncio
 from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import quote, urlsplit
@@ -20,8 +23,8 @@ from .fixtures import FIXTURES, blob_sha, fixture_commit
 API_ROOT = "https://api.github.com"
 _SHA = re.compile(r"^[a-fA-F0-9]{40}$")
 _REPO_PART = re.compile(r"^[A-Za-z0-9_.-]+$")
-_TEXT_EXTENSIONS = {".py", ".pyi", ".md", ".rst", ".txt", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".json"}
-_TEXT_NAMES = {"pipfile", "pipfile.lock", "poetry.lock", "uv.lock", "license", "copying", "readme", "requirements", "makefile", "dockerfile"}
+_TEXT_EXTENSIONS = {".py", ".pyi", ".md", ".rst", ".txt", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".json", ".jsonl", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".scss", ".html", ".vue", ".svelte", ".sh", ".bash", ".rs", ".go", ".c", ".h", ".cpp", ".hpp", ".java", ".kt", ".sql", ".xml"}
+_TEXT_NAMES = {"pipfile", "pipfile.lock", "poetry.lock", "uv.lock", "license", "copying", "readme", "requirements", "makefile", "dockerfile", ".gitignore", ".gitattributes", ".editorconfig", ".npmrc", ".nvmrc"}
 _SKIP_PARTS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".mypy_cache", ".pytest_cache", "dist", "build"}
 
 
@@ -85,7 +88,7 @@ def _priority(path: str) -> tuple[int, str]:
         return 73 - depth * 2, "测试用例与行为约定"
     if "examples" in file.parts or "example" in file.parts:
         return 75 - depth * 2, "使用示例"
-    if file.suffix in {".py", ".pyi"}:
+    if file.suffix in {".py", ".pyi", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".rs", ".go"}:
         return 65 - depth * 2, "核心源码候选"
     return 20 - depth, "补充文档或配置"
 
@@ -150,7 +153,7 @@ def _entry(raw: dict) -> dict:
     elif mode == "160000" or kind == "commit":
         reason = "子模块不读取"
     elif size > MAX_FILE_BYTES:
-        reason = "文件超过 256 KiB，不能读取"
+        reason = "文件超过 4 MiB，不能读取"
     return {"path": path, "size": size, "sha": raw.get("sha", ""), "mode": mode, "type": kind, "supported": supported, "recommended": False, "reason": reason}
 
 
@@ -211,13 +214,15 @@ class GitHubClient:
             raw_tree = listing.get("tree")
             if not isinstance(raw_tree, list):
                 raise AppError("invalid_github_response", "GitHub 没有返回有效目录。", 502)
-            if listing.get("truncated") or len(raw_tree) > MAX_TREE_ENTRIES:
-                raise AppError("tree_limit", "仓库目录超过 10,000 条或 GitHub 已截断目录，请选择更小的仓库。")
+            if listing.get("truncated"):
+                raise AppError("tree_limit", "GitHub 返回的仓库目录已被截断，无法获取完整目录，请选择更小的仓库。")
+            if len(raw_tree) > MAX_TREE_ENTRIES:
+                raise AppError("tree_limit", f"仓库目录超过 {MAX_TREE_ENTRIES:,} 条，请选择更小的仓库。")
             if any(not isinstance(item, dict) for item in raw_tree):
                 raise AppError("invalid_github_response", "GitHub 返回了无效目录条目。", 502)
             tree = sorted((_entry(item) for item in raw_tree), key=lambda item: item["path"])
-            if not any(item["supported"] and item["path"].endswith(".py") for item in tree):
-                raise AppError("not_python_repository", "当前目录没有可读取的 Python 源码，请选择 Python 项目。")
+            if not any(item["supported"] for item in tree):
+                raise AppError("no_readable_files", "当前仓库没有可读取的源码、文档或配置文件。")
             repo = {"full_name": full_name, "url": f"https://github.com/{full_name}", "description": metadata.get("description") or "", "default_branch": branch, "commit": commit, "tree": tree, "recommended_paths": [], "mode": "live"}
             pyproject = next((item for item in tree if item["path"] == "pyproject.toml" and item["supported"] and item["size"] <= MAX_FILE_BYTES), None)
             pyproject_text = None
@@ -250,7 +255,7 @@ class GitHubClient:
         if blob.get("sha", sha) != sha:
             raise AppError("invalid_snapshot", "文件内容与所选版本不一致，请重新载入仓库。", 502)
         if len(blob["content"]) > MAX_FILE_BYTES * 2:
-            raise AppError("file_limit", "单文件不能超过 256 KiB，请取消选择此文件。")
+            raise AppError("file_limit", "单文件不能超过 4 MiB，请取消选择此文件。")
         try:
             payload = base64.b64decode("".join(blob["content"].split()), validate=True)
         except (ValueError, binascii.Error):
@@ -263,7 +268,7 @@ class GitHubClient:
     @staticmethod
     def _decode_file(entry: dict, payload: bytes) -> dict:
         if len(payload) > MAX_FILE_BYTES:
-            raise AppError("file_limit", "单文件不能超过 256 KiB，请取消选择此文件。")
+            raise AppError("file_limit", "单文件不能超过 4 MiB，请取消选择此文件。")
         if any(byte < 9 or 13 < byte < 32 or byte == 127 for byte in payload):
             raise AppError("binary_file", f"{entry['path']} 包含二进制数据，不能作为文本读取。")
         try:
@@ -278,7 +283,7 @@ class GitHubClient:
         if not paths:
             raise AppError("no_files", "请至少选择一个文件。")
         if len(paths) > MAX_FILES:
-            raise AppError("file_count_limit", "最多读取 20 个文件，请缩小选择范围。")
+            raise AppError("file_count_limit", f"最多读取 {MAX_FILES:,} 个文件，请缩小选择范围。")
         if any(not _safe_path(path) for path in paths) or len(set(paths)) != len(paths):
             raise AppError("invalid_path", "文件路径无效或重复，请重新选择。")
         owner, name = parse_repo_url(repo.get("url", ""))
@@ -294,10 +299,10 @@ class GitHubClient:
             if not _supported(path, entry.get("mode", ""), entry.get("type", "")):
                 raise AppError("unsupported_file", f"{path} 不属于支持的普通文本文件。")
             if entry.get("size", 0) > MAX_FILE_BYTES:
-                raise AppError("file_limit", f"{path} 超过 256 KiB，请取消选择此文件。")
+                raise AppError("file_limit", f"{path} 超过 4 MiB，请取消选择此文件。")
             entries.append(entry)
         if sum(entry.get("size", 0) for entry in entries) > MAX_TOTAL_BYTES:
-            raise AppError("total_size_limit", "已选文件总大小超过 1 MiB，请缩小选择范围。")
+            raise AppError("total_size_limit", "已选文件总大小超过 256 MiB，请缩小选择范围。")
         if self.settings.mode == "offline":
             full_name = repo.get("full_name", "")
             if full_name not in FIXTURES or repo.get("mode") != "offline" or commit != fixture_commit(full_name):
@@ -313,6 +318,83 @@ class GitHubClient:
                 file = await self._read_blob(client, endpoint, entry)
                 total += file["size"]
                 if total > MAX_TOTAL_BYTES:
-                    raise AppError("total_size_limit", "读取文本总大小超过 1 MiB，请缩小选择范围。")
+                    raise AppError("total_size_limit", "读取文本总大小超过 256 MiB，请缩小选择范围。")
                 files.append(file)
+        return files
+
+    async def read_repository(self, repo: dict) -> dict:
+        """Read the pinned public archive once, rather than one API call per file."""
+        owner, name = parse_repo_url(repo.get("url", ""))
+        commit = repo.get("commit", "")
+        if not isinstance(commit, str) or not _SHA.fullmatch(commit):
+            raise AppError("invalid_snapshot", "缺少有效仓库版本，请重新载入。")
+        tree = [_entry(item) for item in repo.get("tree", [])]
+        selected = [item for item in tree if item["supported"] and item["size"] <= MAX_FILE_BYTES]
+        skipped = [{"path": item["path"], "reason": item["reason"]} for item in tree
+                   if item["type"] != "tree" and (not item["supported"] or item["size"] > MAX_FILE_BYTES)]
+        if len(selected) > MAX_FILES or sum(item["size"] for item in selected) > MAX_TOTAL_BYTES:
+            raise AppError("total_size_limit", "整仓可读文本超过 100,000 个文件或 256 MiB，请按文件选择读取。")
+        if not selected:
+            raise AppError("no_files", "仓库没有可读取的文本文件。")
+        if self.settings.mode == "offline":
+            files = await self.read_files(repo, [item["path"] for item in selected])
+        else:
+            url = f"https://codeload.github.com/{quote(owner, safe='')}/{quote(name, safe='')}/zip/{commit}"
+            with tempfile.TemporaryFile() as archive:
+                try:
+                    async with httpx.AsyncClient(timeout=httpx.Timeout(120, connect=10), trust_env=False,
+                                                 proxy=self.settings.github_proxy or None, transport=self.transport) as client:
+                        async with client.stream("GET", url) as response:
+                            response.raise_for_status()
+                            downloaded = 0
+                            async for block in response.aiter_bytes():
+                                downloaded += len(block)
+                                if downloaded > MAX_TOTAL_BYTES:
+                                    raise AppError("archive_limit", "仓库压缩包超过 256 MiB，请按文件选择读取。")
+                                archive.write(block)
+                except httpx.TimeoutException:
+                    raise AppError("github_timeout", "下载仓库快照超时，请检查网络后重试。", 504) from None
+                except httpx.HTTPError:
+                    raise AppError("github_unavailable", "无法下载该固定版本的公开仓库快照，请检查网络和版本后重试。", 502) from None
+                archive.seek(0)
+                files = await asyncio.to_thread(self._read_archive, archive, selected, skipped)
+        readable = {item["path"] for item in files}
+        skipped_reasons = {item["path"]: item["reason"] for item in skipped}
+        for item in tree:
+            item["recommended"] = item["path"] in repo.get("recommended_paths", [])
+            if item["path"] in skipped_reasons:
+                item.update(supported=False, reason=skipped_reasons[item["path"]])
+        summary = {"loaded_files": len(files), "loaded_bytes": sum(item["size"] for item in files), "skipped": skipped}
+        return {"repo": {**repo, "tree": tree, "recommended_paths": [p for p in repo.get("recommended_paths", []) if p in readable],
+                         "import_summary": summary}, "files": files}
+
+    def _read_archive(self, archive, selected, skipped):
+        lookup = {item["path"]: item for item in selected}
+        files, found = [], set()
+        try:
+            with zipfile.ZipFile(archive) as snapshot:
+                for member in snapshot.infolist():
+                    if member.is_dir() or "/" not in member.filename:
+                        continue
+                    path = member.filename.split("/", 1)[1]
+                    entry = lookup.get(path)
+                    if entry is None:
+                        continue
+                    if member.file_size != entry["size"]:
+                        raise AppError("invalid_snapshot", "快照文件大小与固定版本不一致，请重新载入。", 502)
+                    payload = snapshot.read(member)
+                    sha = hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload).hexdigest()
+                    if sha != entry["sha"]:
+                        raise AppError("invalid_snapshot", "快照文件与固定版本校验不一致，请重新载入。", 502)
+                    found.add(path)
+                    try:
+                        files.append(self._decode_file(entry, payload))
+                    except AppError as error:
+                        if error.code not in {"binary_file", "invalid_encoding"}:
+                            raise
+                        skipped.append({"path": path, "reason": error.message})
+        except (zipfile.BadZipFile, EOFError):
+            raise AppError("invalid_snapshot", "仓库压缩包不完整或格式无效，请重试。", 502) from None
+        if found != lookup.keys():
+            raise AppError("invalid_snapshot", "仓库快照缺少固定目录中的文件，请重新载入。", 502)
         return files

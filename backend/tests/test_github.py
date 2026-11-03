@@ -5,7 +5,7 @@ import httpx
 import pytest
 
 from app.config import Settings
-from app.domain import AppError, MAX_FILE_BYTES, MAX_TREE_ENTRIES
+from app.domain import AppError, MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES, MAX_TREE_ENTRIES
 from app.fixtures import blob_sha
 from app.github import GitHubClient, parse_repo_url
 
@@ -132,20 +132,32 @@ def test_tree_limit(listing):
     with pytest.raises(AppError) as raised:
         run(client.preview("https://github.com/owner/demo"))
     assert raised.value.code == "tree_limit"
+    assert ("已被截断" if listing.get("truncated") else f"{MAX_TREE_ENTRIES:,}") in raised.value.message
+
+
+def test_preview_accepts_tree_above_previous_limit():
+    entries = [
+        {"path": f"module{i}.py", "mode": "100644", "type": "blob", "sha": blob_sha(SOURCE), "size": len(SOURCE.encode())}
+        for i in range(10_001)
+    ]
+    client, _ = make_client(overrides={f"/repos/owner/demo/git/trees/{COMMIT}": {"truncated": False, "tree": entries}})
+    repo = run(client.preview("https://github.com/owner/demo"))
+    assert len(repo["tree"]) == 10_001
+    assert repo["recommended_paths"]
 
 
 def test_python_source_required():
     client, _ = make_client(overrides={f"/repos/owner/demo/git/trees/{COMMIT}": {"tree": []}})
     with pytest.raises(AppError) as raised:
         run(client.preview("https://github.com/owner/demo"))
-    assert raised.value.code == "not_python_repository"
+    assert raised.value.code == "no_readable_files"
 
 
 def test_file_count_duplicates_and_size_limits_before_network():
     client, calls = make_client()
     repo = run(client.preview("https://github.com/owner/demo"))
     before = len(calls)
-    for paths, code in [([], "no_files"), (["src/demo/__init__.py"] * 21, "file_count_limit"), (["src/demo/__init__.py"] * 2, "invalid_path")]:
+    for paths, code in [([], "no_files"), (["src/demo/__init__.py"] * (MAX_FILES + 1), "file_count_limit"), (["src/demo/__init__.py"] * 2, "invalid_path")]:
         with pytest.raises(AppError) as raised:
             run(client.read_files(repo, paths))
         assert raised.value.code == code
@@ -154,7 +166,7 @@ def test_file_count_duplicates_and_size_limits_before_network():
     with pytest.raises(AppError) as raised:
         run(client.read_files(repo, [entry["path"]]))
     assert raised.value.code == "file_limit"
-    repo["tree"] = [{**entry, "path": f"module{i}.py", "size": MAX_FILE_BYTES} for i in range(5)]
+    repo["tree"] = [{**entry, "path": f"module{i}.py", "size": MAX_FILE_BYTES} for i in range(MAX_TOTAL_BYTES // MAX_FILE_BYTES + 1)]
     with pytest.raises(AppError) as raised:
         run(client.read_files(repo, [item["path"] for item in repo["tree"]]))
     assert raised.value.code == "total_size_limit"

@@ -8,12 +8,15 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
-from .config import ROOT, Settings
+from pydantic import BaseModel, Field, model_validator
+from .config import ROOT, Settings, load_model_settings
 from .db import Store
 from .domain import AppError, MAX_FILES
 from .github import GitHubClient
 from .model import AnswerEngine
+from .settings_api import settings_router
+from .learning_api import learning_router
+from .tasks_api import tasks_router
 
 logger = logging.getLogger('learning_assistant')
 
@@ -23,7 +26,14 @@ class PreviewInput(BaseModel):
 
 
 class PathsInput(BaseModel):
-    paths: list[str] = Field(min_length=1, max_length=MAX_FILES)
+    paths: list[str] = Field(default_factory=list, max_length=MAX_FILES)
+    all_files: bool = False
+
+    @model_validator(mode='after')
+    def reading_scope(self):
+        if not self.all_files and not self.paths:
+            raise ValueError('请选择文件或读取整个仓库。')
+        return self
 
 
 class SessionInput(PathsInput):
@@ -34,9 +44,16 @@ class QuestionInput(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
 
 
+class RegenerateInput(BaseModel):
+    expected_version: int = Field(ge=1, strict=True)
+
+
 def export_markdown(detail):
     repo = detail['repo']
     lines = [f"# {repo['full_name']} · 学习记录", '', f"仓库：{repo['url']}", '', f"版本：`{repo['commit']}`", '']
+    learning = detail.get('learning') or {}
+    if learning.get('title'):
+        lines += ['名称：' + learning['title'], '']
     if detail['mode'] == 'offline':
         lines += ['模式：离线样例（简化测试数据）', '']
     lines += ['## 已读取文件', ''] + [f"- `{f['path']}`（{f['line_count']} 行）" for f in detail['files']] + ['']
@@ -47,22 +64,44 @@ def export_markdown(detail):
             label = f"[{citation['id']}] " + label
         return f"[{label}]({citation['url']})" if citation.get('url') else label + '（离线样例）'
 
+    def generation_info(data):
+        if not data:
+            return []
+        label = lambda value: '未返回' if value is None else str(value)
+        result = [f"检索片段：{data['chunk_count']}；上下文：{data['context_chars']} 字符；调用：{len(data['calls'])} 次。", '']
+        for call in data['calls']:
+            purpose = {'rewrite': '检索词改写', 'answer': '回答', 'guide': '阅读建议'}.get(call['purpose'], '模型')
+            result += [f"- {purpose}：输入 {label(call['input_tokens'])} / 输出 {label(call['output_tokens'])} Token；缓存命中 {label(call['cache_read_tokens'])} Token。"]
+        return result + ['', *data.get('warnings', []), '']
+
     if detail['guide']:
         lines += ['## 阅读顺序', '']
         for index, step in enumerate(detail['guide'].get('steps', []), 1):
             lines += [f"### {index}. {step['title']}", '', step['reason'], '', source(step['citation']), '']
+            if index - 1 in learning.get('completed', []):
+                lines += ['阅读状态：已完成', '']
         if detail['guide'].get('insufficient'):
-            lines += [str(detail['guide']['insufficient']), '']
+            lines += ['当前已读取资料不足以形成完整阅读顺序。', '']
+        lines += generation_info(detail['guide'].get('generation'))
     lines += ['## 问答', '']
     for message in detail['messages']:
-        lines += ['### ' + ('提问' if message['role'] == 'user' else '回答'), '', message['content'], '']
+        title = '提问' if message['role'] == 'user' else f"回答（第 {message.get('version', 1)} 版，最新）"
+        lines += ['### ' + title, '', message['content'], '']
         if message['citations']:
             lines += [f'- {source(c)}' for c in message['citations']] + ['']
+        lines += generation_info(message.get('generation'))
+    if learning.get('notes'):
+        lines += ['## 学习笔记', '']
+        for note in learning['notes']:
+            if note.get('path'):
+                lines += [f"文件：`{note['path']}`", '']
+            lines += [note['text'], '']
     return '\n'.join(lines)
 
 
 def create_app(settings=None, github=None, engine=None):
     settings = settings or Settings.from_env()
+    load_model_settings(settings)
     store = Store(settings.data_dir)
     github = github or GitHubClient(settings)
     engine = engine or AnswerEngine(settings)
@@ -77,27 +116,35 @@ def create_app(settings=None, github=None, engine=None):
             if preview['kind'] != 'preview' or preview['status'] != 'succeeded':
                 raise AppError('preview_required', '请先完成仓库预览。')
             repo = preview['result']
+            if payload.get('all_files'):
+                return await github.read_repository(repo)
             files = await github.read_files(repo, payload['paths'])
             return {'repo': repo, 'files': files}
         detail = store.detail(sid)
         if task['kind'] == 'files':
+            if payload.get('all_files'):
+                return await github.read_repository(detail['repo'])
             current = {f['path'] for f in detail['files']}
             additional = list(dict.fromkeys(p for p in payload['paths'] if p not in current))
             if len(current | set(additional)) > MAX_FILES:
-                raise AppError('file_limit', '会话最多读取 20 个文件，请减少新增文件。')
+                raise AppError('file_limit', f'会话最多读取 {MAX_FILES:,} 个文件，请减少新增文件。')
             return await github.read_files(detail['repo'], additional) if additional else []
         files = store.files(sid)
         if task['kind'] == 'guide':
             return await engine.reading_guide(detail['repo'], files)
         if task['kind'] == 'message':
             return await engine.answer(detail['repo'], files, payload['question'], detail['messages'])
+        if task['kind'] == 'regenerate':
+            context = store.regeneration_context(sid, payload['message_id'], payload['expected_version'])
+            return await engine.answer(detail['repo'], files, context['question'], context['history'])
         raise AppError('unknown_task', '无法识别的任务类型。')
 
     async def execute(tid):
         store.update_task(tid, 'running')
         try:
             task = store.task(tid, internal=True)
-            result = await asyncio.wait_for(calculate(task), timeout=max(180, settings.model_timeout * 2 + 20))
+            timeout = 600 if task['payload'].get('all_files') else max(180, settings.model_timeout * 2 + 20)
+            result = await asyncio.wait_for(calculate(task), timeout=timeout)
             store.complete_task(tid, result, settings.mode)
         except asyncio.CancelledError:
             store.update_task(tid, 'interrupted', error={'code': 'interrupted', 'message': '服务中断，点击重试继续。'})
@@ -173,28 +220,21 @@ def create_app(settings=None, github=None, engine=None):
     async def health():
         return {'status': 'ok', 'mode': settings.mode, 'model_configured': settings.model_configured}
 
+    app.include_router(settings_router(settings, engine, running))
+    app.include_router(learning_router(store))
+    app.include_router(tasks_router(store, launch))
+
     @app.post('/api/previews', status_code=202)
     async def preview(body: PreviewInput):
         return launch('preview', body.model_dump())
-
-    @app.get('/api/tasks/{tid}')
-    async def task(tid: str):
-        return store.task(tid)
-
-    @app.post('/api/tasks/{tid}/retry', status_code=202)
-    async def retry(tid: str):
-        old = store.task(tid, internal=True)
-        if old['status'] not in {'failed', 'interrupted'}:
-            raise AppError('not_retryable', '只能重试失败或中断的任务。', 409)
-        return launch(old['kind'], old['payload'], old['session_id'], old['id'])
 
     @app.post('/api/sessions', status_code=202)
     async def create_session(body: SessionInput):
         return launch('session', body.model_dump())
 
     @app.get('/api/sessions')
-    async def sessions():
-        return {'sessions': store.list_sessions()}
+    async def sessions(archived: bool = False):
+        return {'sessions': store.list_sessions(archived)}
 
     @app.get('/api/sessions/{sid}')
     async def session(sid: str):
@@ -214,6 +254,10 @@ def create_app(settings=None, github=None, engine=None):
         if not question:
             raise AppError('empty_question', '请输入问题。')
         return launch('message', {'question': question}, sid)
+
+    @app.post('/api/sessions/{sid}/messages/{mid}/regenerate', status_code=202)
+    async def regenerate(sid: str, mid: str, body: RegenerateInput):
+        return launch('regenerate', {'message_id': mid, 'expected_version': body.expected_version}, sid)
 
     @app.get('/api/sessions/{sid}/export')
     async def export(sid: str):

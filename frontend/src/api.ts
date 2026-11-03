@@ -33,6 +33,15 @@ export async function api<T>(path: string, body?: unknown): Promise<T> {
   return (await apiResponse(path, body)).json() as Promise<T>;
 }
 
+export async function apiPut<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(`/api${path}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return (await checkResponse(response)).json() as Promise<T>;
+}
+
 export function safeExternalUrl(value?: string): string | undefined {
   if (!value) return undefined;
   try {
