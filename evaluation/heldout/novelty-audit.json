@@ -1,0 +1,10 @@
+{
+  "duplicate_questions": 0,
+  "source_overlap": {
+    "schedule": [
+      "schedule/__init__.py"
+    ],
+    "deepseek-harness": []
+  },
+  "interpretation": "Question-level heldout, not repository/source-disjoint. schedule has shared core source/functions but new behaviors/docs/tests; DSH uses distinct timeout/duration/todo modules. No tuning after results."
+}

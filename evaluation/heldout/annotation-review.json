@@ -1,0 +1,27 @@
+{
+  "source_review": "All8 expected answers and gold paths/lines verified;10source Git blob hashes matched. Review performed without retrieval results.",
+  "scope": "6 explicit cross-file corroboration questions, not intrinsically multi-hop reasoning questions; implementations largely contain the behavioral answer while questions require tests/docs too.",
+  "caveats": [
+    "Todo primary implementation range85-90 omits seen initialization82 and seen.add92; full algorithm range80-94.",
+    "Duration sign-policy prose88-89 lies immediately before primary range91-94; test101-103 also states refusal rather than inventing policy.",
+    "2 no-answer items require unavailable runtime logs/session state; static source cannot supply actual counts."
+  ],
+  "secondary_coverage_registered_before_results_inspection": [
+    {
+      "id": "heldout-deepseek-harness-todo-duplicate",
+      "path": "packages/todo/tool-todo/src/index.ts",
+      "old_start": 85,
+      "old_end": 90,
+      "start_line": 80,
+      "end_line": 94
+    },
+    {
+      "id": "heldout-deepseek-harness-duration-negative",
+      "path": "packages/util/time/src/duration.ts",
+      "old_start": 91,
+      "old_end": 94,
+      "start_line": 88,
+      "end_line": 94
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "scope": "integrated Store.files + Store.retrieve_chunks + final context bounding; no models/network or HTTP",
+  "model_calls": 0,
+  "repeat": 3,
+  "results": [
+    {
+      "id": "schedule-entry-periodic",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.3378000001248438,
+        "store_retrieve_ms": 6.843972999831749,
+        "bounded_context_ms": 0.2673730000424257,
+        "total_ms": 7.449145999999018,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.3710900000442052,
+          "query_ms": 6.290807000141285
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.2883960000872321,
+          "store_retrieve_ms": 6.161811999845668,
+          "bounded_context_ms": 0.18977700005962106,
+          "total_ms": 6.639984999992521,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.36266699999032426,
+            "query_ms": 5.620685999929265
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.27748799993787543,
+          "store_retrieve_ms": 6.526393000058306,
+          "bounded_context_ms": 0.20257599999240483,
+          "total_ms": 7.006456999988586,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.36434000003282563,
+            "query_ms": 5.991275000042151
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.2858610000657791,
+          "store_retrieve_ms": 6.404890000112573,
+          "bounded_context_ms": 0.18517900002734677,
+          "total_ms": 6.875930000205699,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3169280000747676,
+            "query_ms": 5.918094999969981
+          }
+        }
+      ],
+      "warm_median_ms": 6.875930000205699
+    },
+    {
+      "id": "schedule-qualified-method",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.27570699990064895,
+        "store_retrieve_ms": 8.041690000027302,
+        "bounded_context_ms": 0.3059919999941485,
+        "total_ms": 8.6233889999221,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.3114099999947939,
+          "query_ms": 7.553252999969118
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.32572200007052743,
+          "store_retrieve_ms": 6.167752000010296,
+          "bounded_context_ms": 0.303717999941,
+          "total_ms": 6.797192000021823,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3179599998475169,
+            "query_ms": 5.66995000008319
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.2741240000432299,
+          "store_retrieve_ms": 5.934198999966611,
+          "bounded_context_ms": 0.32837599997037614,
+          "total_ms": 6.536698999980217,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.37012799998592527,
+            "query_ms": 5.398239999976795
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.7144380001591344,
+          "store_retrieve_ms": 6.315744999938033,
+          "bounded_context_ms": 0.30596200008403684,
+          "total_ms": 7.3361450001812045,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.45711000007031544,
+            "query_ms": 5.672012999866638
+          }
+        }
+      ],
+      "warm_median_ms": 6.797192000021823
+    },
+    {
+      "id": "schedule-registration",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.284088999933374,
+        "store_retrieve_ms": 6.278279000071052,
+        "bounded_context_ms": 0.3042789999199158,
+        "total_ms": 6.866646999924342,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.3500279999570921,
+          "query_ms": 5.750591999913013
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.27823999994325277,
+          "store_retrieve_ms": 6.759125000144195,
+          "bounded_context_ms": 0.37673799988624523,
+          "total_ms": 7.414102999973693,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.34961699998348195,
+            "query_ms": 6.1473109999496955
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.36150599999018596,
+          "store_retrieve_ms": 6.250386000147046,
+          "bounded_context_ms": 0.33187099984388624,
+          "total_ms": 6.943762999981118,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3190320001067448,
+            "query_ms": 5.750301000034597
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.3057209999042243,
+          "store_retrieve_ms": 6.158357999993314,
+          "bounded_context_ms": 0.2974090000407159,
+          "total_ms": 6.761487999938254,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3149460001168336,
+            "query_ms": 5.667766999977175
+          }
+        }
+      ],
+      "warm_median_ms": 6.943762999981118
+    },
+    {
+      "id": "schedule-follow-up",
+      "corpus": "schedule",
+      "recall_at_10": 0.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.2752859998054191,
+        "store_retrieve_ms": 7.039798000050723,
+        "bounded_context_ms": 0.3295070000604028,
+        "total_ms": 7.644590999916545,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.3460619998350012,
+          "query_ms": 6.514535000178512
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.2952160000404547,
+          "store_retrieve_ms": 6.31647599993812,
+          "bounded_context_ms": 0.30844599996271427,
+          "total_ms": 6.920137999941289,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3211450000435434,
+            "query_ms": 5.824082999879465
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.3452109999670938,
+          "store_retrieve_ms": 6.269605999932537,
+          "bounded_context_ms": 0.2956959999664832,
+          "total_ms": 6.910512999866114,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.31381400003738236,
+            "query_ms": 5.782930000123088
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.2705379999952129,
+          "store_retrieve_ms": 6.563378999999259,
+          "bounded_context_ms": 0.3124719999050285,
+          "total_ms": 7.1463889998995,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3098279998994258,
+            "query_ms": 6.07401000002028
+          }
+        }
+      ],
+      "warm_median_ms": 6.920137999941289
+    },
+    {
+      "id": "schedule-execution",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.30375899996215594,
+        "store_retrieve_ms": 6.80912999996508,
+        "bounded_context_ms": 0.3847709999718063,
+        "total_ms": 7.497659999899042,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.35939300005338737,
+          "query_ms": 6.239149000066391
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.3108089999841468,
+          "store_retrieve_ms": 6.181713000160016,
+          "bounded_context_ms": 0.38022399985493394,
+          "total_ms": 6.872745999999097,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3170580000642076,
+            "query_ms": 5.689490000122532
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.2750660000856442,
+          "store_retrieve_ms": 6.969472000037058,
+          "bounded_context_ms": 0.4177900000286172,
+          "total_ms": 7.662328000151319,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.31924199993227376,
+            "query_ms": 6.449427000006835
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.28382799996506947,
+          "store_retrieve_ms": 6.234391999896616,
+          "bounded_context_ms": 0.40000400008466386,
+          "total_ms": 6.918223999946349,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3461530000095081,
+            "query_ms": 5.715609000162658
+          }
+        }
+      ],
+      "warm_median_ms": 6.918223999946349
+    },
+    {
+      "id": "schedule-missing-database",
+      "corpus": "schedule",
+      "recall_at_10": null,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.27586700002757425,
+        "store_retrieve_ms": 6.334282999887364,
+        "bounded_context_ms": 0.31813999999030784,
+        "total_ms": 6.928289999905246,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.321494999980132,
+          "query_ms": 5.615197999986776
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.28455999995458114,
+          "store_retrieve_ms": 6.125296999925922,
+          "bounded_context_ms": 0.2786009999908856,
+          "total_ms": 6.688457999871389,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3500880000046891,
+            "query_ms": 5.60431099984271
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.30352799990396306,
+          "store_retrieve_ms": 6.369555999981458,
+          "bounded_context_ms": 0.27642700001706544,
+          "total_ms": 6.949510999902486,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.31282199984161707,
+            "query_ms": 5.884123999976509
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.3010640000411513,
+          "store_retrieve_ms": 6.397439000011218,
+          "bounded_context_ms": 0.36321800007499405,
+          "total_ms": 7.061721000127363,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3857619999507733,
+            "query_ms": 5.837533000203621
+          }
+        }
+      ],
+      "warm_median_ms": 6.949510999902486
+    },
+    {
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 0.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 120.27098500016109,
+        "store_retrieve_ms": 178.15447599991785,
+        "bounded_context_ms": 4.120158999967316,
+        "total_ms": 302.54562000004626,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 156.31691700014017,
+          "query_ms": 21.092481999858137
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 124.43500100016536,
+          "store_retrieve_ms": 166.893127999856,
+          "bounded_context_ms": 3.8433619999977964,
+          "total_ms": 295.17149100001916,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 146.88966199992137,
+            "query_ms": 19.02715000005628
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 105.07157200004258,
+          "store_retrieve_ms": 156.2033049999627,
+          "bounded_context_ms": 4.380323000077624,
+          "total_ms": 265.6552000000829,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 136.41761899998528,
+            "query_ms": 19.294503999844892
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 105.93109199999162,
+          "store_retrieve_ms": 168.47200600000178,
+          "bounded_context_ms": 3.8990959999409824,
+          "total_ms": 278.3021939999344,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 146.89909700018688,
+            "query_ms": 20.932660999960717
+          }
+        }
+      ],
+      "warm_median_ms": 278.3021939999344
+    },
+    {
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 0.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 124.41516099988803,
+        "store_retrieve_ms": 200.61116100009713,
+        "bounded_context_ms": 4.797384000085003,
+        "total_ms": 329.82370600007016,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 159.39082499994583,
+          "query_ms": 40.66988499994295
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 114.72333500000786,
+          "store_retrieve_ms": 184.39043599983052,
+          "bounded_context_ms": 4.102242000044498,
+          "total_ms": 303.2160129998829,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 148.40363200005413,
+            "query_ms": 35.468109000021286
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 113.78115099978459,
+          "store_retrieve_ms": 205.23264000007657,
+          "bounded_context_ms": 4.27163900008054,
+          "total_ms": 323.2854299999417,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 167.72067000010793,
+            "query_ms": 36.95079099998111
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 132.49484200014194,
+          "store_retrieve_ms": 225.19607499998529,
+          "bounded_context_ms": 4.621237000037581,
+          "total_ms": 362.3121540001648,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 181.0369949998858,
+            "query_ms": 43.51548700014973
+          }
+        }
+      ],
+      "warm_median_ms": 323.2854299999417
+    },
+    {
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 127.80101999987892,
+        "store_retrieve_ms": 201.75971300000128,
+        "bounded_context_ms": 4.988673000070776,
+        "total_ms": 334.549405999951,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 173.54129499994997,
+          "query_ms": 27.22807999998622
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 118.84361600004922,
+          "store_retrieve_ms": 182.4825050000527,
+          "bounded_context_ms": 4.32527999987542,
+          "total_ms": 305.65140099997734,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 158.19352900007289,
+            "query_ms": 23.601477000056548
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 118.37193299993487,
+          "store_retrieve_ms": 164.3884220000018,
+          "bounded_context_ms": 4.366582000102426,
+          "total_ms": 287.1269370000391,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 140.75241299997288,
+            "query_ms": 23.137614999996003
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 125.59093300001223,
+          "store_retrieve_ms": 197.12443999992502,
+          "bounded_context_ms": 4.102393000039228,
+          "total_ms": 326.8177659999765,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 175.02704799994717,
+            "query_ms": 21.551656999918123
+          }
+        }
+      ],
+      "warm_median_ms": 305.65140099997734
+    },
+    {
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 0.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 102.78859000004559,
+        "store_retrieve_ms": 173.74186400002145,
+        "bounded_context_ms": 4.183355999884952,
+        "total_ms": 280.713809999952,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 133.17967299985867,
+          "query_ms": 40.057909000097425
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 101.30486699995345,
+          "store_retrieve_ms": 173.5207670001273,
+          "bounded_context_ms": 4.394175000015821,
+          "total_ms": 279.2198090000966,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 132.7621759999147,
+            "query_ms": 40.24196000000302
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 100.87754999995013,
+          "store_retrieve_ms": 173.34473100004288,
+          "bounded_context_ms": 4.324471000018093,
+          "total_ms": 278.5467520000111,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 132.80991900001027,
+            "query_ms": 40.00377099987418
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 100.67430300000524,
+          "store_retrieve_ms": 171.76739199999247,
+          "bounded_context_ms": 4.332333000093058,
+          "total_ms": 276.77402800009077,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 130.9192180001446,
+            "query_ms": 40.36702799999148
+          }
+        }
+      ],
+      "warm_median_ms": 278.5467520000111
+    }
+  ],
+  "imports": [
+    {
+      "corpus": "schedule",
+      "store_import_and_index_ms": 126.805061000141
+    },
+    {
+      "corpus": "deepseek-harness",
+      "store_import_and_index_ms": 30714.249965999898
+    }
+  ],
+  "code_sha256": {
+    "db.py": "715d719d4d50a44326cf87c7895138aa7ba4c302700d112ce1af713b203cfade",
+    "retrieval_cache.py": "8cb7c327ec6d5f9159a9ebcc5dbed66da7b8f4a22d3407ca65b10c3083393c07",
+    "retrieval_index.py": "0f97062b1352a80880884bdb5de26fa7c9c34d7228831c578e3799149b90e806",
+    "model.py": "f7655d07e006bd86717c8bb9a55e249a9daf1feb28c41d9d6f47c94c406468da"
+  },
+  "summary": [
+    {
+      "corpus": "schedule",
+      "median_warm_ms": 6.919180999943819,
+      "macro_recall_at_10": 0.8,
+      "median_source_load_ms": 0.298140000040803,
+      "median_store_retrieve_ms": 6.283431000042583
+    },
+    {
+      "corpus": "deepseek-harness",
+      "median_warm_ms": 292.0990764999942,
+      "macro_recall_at_10": 0.25,
+      "median_source_load_ms": 110.32721349999974,
+      "median_store_retrieve_ms": 177.9136180000478
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "corpus": "schedule",
+    "mode": "legacy",
+    "primary_macro_recall": 0.7777777777777778,
+    "expanded_macro_recall": 0.7777777777777778
+  },
+  {
+    "corpus": "schedule",
+    "mode": "index",
+    "primary_macro_recall": 0.7777777777777778,
+    "expanded_macro_recall": 0.7777777777777778
+  },
+  {
+    "corpus": "deepseek-harness",
+    "mode": "legacy",
+    "primary_macro_recall": 0.8333333333333334,
+    "expanded_macro_recall": 0.8333333333333334
+  },
+  {
+    "corpus": "deepseek-harness",
+    "mode": "index",
+    "primary_macro_recall": 0.8333333333333334,
+    "expanded_macro_recall": 0.7222222222222222
+  }
+]

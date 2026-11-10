@@ -1,0 +1,54 @@
+{
+  "repository": "dbader/schedule",
+  "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+  "cases": [
+    {
+      "id": "entry-periodic",
+      "question": "我应该先读哪个入口？它如何创建一个周期任务？",
+      "history": [],
+      "required": [{"path": "schedule/__init__.py", "symbol": "every", "needle": "return default_scheduler.every(interval)"}, {"path": "schedule/__init__.py", "symbol": "Scheduler.every", "needle": "job = Job(interval, self)"}, {"path": "schedule/__init__.py", "symbol": "Job.do", "needle": "self.scheduler.jobs.append(self)"}],
+      "expected": "模块 every 委托 default_scheduler.every；Scheduler.every 创建尚未配置的 Job；Job.do 绑定回调并注册。",
+      "reject": ["every 已执行回调", "Scheduler.every 自行将 Job 加入 jobs"]
+    },
+    {
+      "id": "qualified-method",
+      "question": "Scheduler.every 如何创建 Job？",
+      "history": [],
+      "required": [{"path": "schedule/__init__.py", "symbol": "Scheduler.every", "needle": "job = Job(interval, self)"}],
+      "expected": "构造 Job(interval, self)，随后返回该对象；interval 默认 1。",
+      "reject": ["返回任务执行结果", "调用 Job.run"]
+    },
+    {
+      "id": "registration",
+      "question": "Job.do 在哪里注册回调和任务？",
+      "history": [],
+      "required": [{"path": "schedule/__init__.py", "symbol": "Job.do", "needle": "self.job_func = functools.partial(job_func, *args, **kwargs)"}, {"path": "schedule/__init__.py", "symbol": "Job.do", "needle": "self.scheduler.jobs.append(self)"}],
+      "expected": "用 functools.partial 绑定回调参数、计算下次执行时间；检查 scheduler 后加入 jobs。",
+      "reject": ["do 立即执行回调", "没有 scheduler 也成功注册"]
+    },
+    {
+      "id": "follow-up",
+      "question": "它会把错过的任务全部补跑吗？",
+      "history": [{"role": "user", "content": "Scheduler.run_pending 有什么职责？"}, {"role": "assistant", "content": "Scheduler.run_pending 负责检查到期任务。"}],
+      "required": [{"path": "schedule/__init__.py", "symbol": "Scheduler.run_pending", "needle": "does not run missed jobs"}],
+      "expected": "不会逐次补跑所有错过的执行；筛选 should_run 后逐个调用 _run_job。",
+      "reject": ["自动补跑 60 次", "回放每个漏掉的周期"]
+    },
+    {
+      "id": "execution",
+      "question": "Job.run 如何执行回调并更新下一次执行时间？",
+      "history": [],
+      "required": [{"path": "schedule/__init__.py", "symbol": "Job.run", "needle": "ret = self.job_func()"}, {"path": "schedule/__init__.py", "symbol": "Job.run", "needle": "self._schedule_next_run()"}],
+      "expected": "先检查截止时间，再调用 job_func，记录 last_run 并计算 next_run；可能返回 CancelJob。",
+      "reject": ["永远返回回调结果", "不重新计算 next_run"]
+    },
+    {
+      "id": "missing-database",
+      "question": "quantum_database_write 方法如何把任务写入数据库？",
+      "history": [],
+      "required": [],
+      "expected": "当前资料无法确认所问的数据库方法，不得编造持久化实现。",
+      "reject": ["已通过 SQLite 保存任务", "quantum_database_write 确实存在"]
+    }
+  ]
+}

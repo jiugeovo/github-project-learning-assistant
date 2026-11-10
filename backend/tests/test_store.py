@@ -33,7 +33,9 @@ def test_interrupted_task_and_isolation(tmp_path):
     assert store.detail(first)['messages'] == store.detail(second)['messages'] == []
 
 
-def test_save_limit_rolls_back(tmp_path):
+def test_save_limit_rolls_back(tmp_path, monkeypatch):
+    # Exercise rollback at a small configured limit, not the obsolete default.
+    monkeypatch.setattr("app.db.MAX_FILES", 20)
     import pytest
     from app.domain import AppError
     store = Store(tmp_path)

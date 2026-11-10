@@ -1,0 +1,2936 @@
+{
+  "scope": "integrated Store.files + Store.retrieve_chunks + final context bounding; no models/network or HTTP",
+  "model_calls": 0,
+  "repeat": 3,
+  "results": [
+    {
+      "engine_first_ms": 7.642387000032613,
+      "engine_warm_ms": [
+        11.371727000096143,
+        11.609521999844219,
+        8.436670000037338
+      ],
+      "engine_median_ms": 11.371727000096143,
+      "id": "schedule-entry-periodic",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.4397650000100839,
+        "store_retrieve_ms": 10.0275380000312,
+        "bounded_context_ms": 0.34784599984050146,
+        "total_ms": 10.815148999881785,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.5733479999889823,
+          "query_ms": 8.983997999848725
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.337970999908066,
+          "store_retrieve_ms": 9.97114300002977,
+          "bounded_context_ms": 0.21123900000930007,
+          "total_ms": 10.520352999947136,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.4108709999854909,
+            "query_ms": 8.269626999890534
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.3132240001377795,
+          "store_retrieve_ms": 9.25124299988056,
+          "bounded_context_ms": 0.17573600007381174,
+          "total_ms": 9.740203000092151,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.6356330000016897,
+            "query_ms": 8.339352000120925
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.3662840001652512,
+          "store_retrieve_ms": 14.477412999895023,
+          "bounded_context_ms": 0.18257600004289998,
+          "total_ms": 15.026273000103174,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.5285500001264154,
+            "query_ms": 13.631461999921157
+          }
+        }
+      ],
+      "warm_median_ms": 10.520352999947136
+    },
+    {
+      "engine_first_ms": 11.635026000021753,
+      "engine_warm_ms": [
+        8.440916000154175,
+        10.12677799985795,
+        7.604871000012281
+      ],
+      "engine_median_ms": 8.440916000154175,
+      "id": "schedule-qualified-method",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.4569010000068374,
+        "store_retrieve_ms": 9.724848999894675,
+        "bounded_context_ms": 0.2743459999692277,
+        "total_ms": 10.45609599987074,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.33400600000277336,
+          "query_ms": 9.089657999993506
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.34437099998285703,
+          "store_retrieve_ms": 8.363128000155484,
+          "bounded_context_ms": 0.27239299993198074,
+          "total_ms": 8.979892000070322,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.9360270000797755,
+            "query_ms": 7.156411999858392
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.28483100004450534,
+          "store_retrieve_ms": 7.63256300001558,
+          "bounded_context_ms": 0.2641599999151367,
+          "total_ms": 8.181553999975222,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3517019999890181,
+            "query_ms": 7.019525000032445
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.28199700000186567,
+          "store_retrieve_ms": 8.193341000151122,
+          "bounded_context_ms": 0.5714649998935784,
+          "total_ms": 9.046803000046566,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.32675500006007496,
+            "query_ms": 7.548204999920927
+          }
+        }
+      ],
+      "warm_median_ms": 8.979892000070322
+    },
+    {
+      "engine_first_ms": 8.467315999951097,
+      "engine_warm_ms": [
+        12.052582000023904,
+        10.424539000041477,
+        9.49352399993586
+      ],
+      "engine_median_ms": 10.424539000041477,
+      "id": "schedule-registration",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.2977609999561537,
+        "store_retrieve_ms": 9.524034999913056,
+        "bounded_context_ms": 0.38684600008309644,
+        "total_ms": 10.208641999952306,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.745488999882582,
+          "query_ms": 8.493705000091722
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.4836319999412808,
+          "store_retrieve_ms": 12.458507000019381,
+          "bounded_context_ms": 0.42130700012421585,
+          "total_ms": 13.363446000084878,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.44012700004714134,
+            "query_ms": 11.731395999959204
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.5089000001134991,
+          "store_retrieve_ms": 11.673548999851846,
+          "bounded_context_ms": 0.2572490000147809,
+          "total_ms": 12.439697999980126,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.5323049999788054,
+            "query_ms": 10.731594000162659
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.5044930001076864,
+          "store_retrieve_ms": 8.797004999905766,
+          "bounded_context_ms": 0.29695000011997763,
+          "total_ms": 9.59844800013343,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3379819997917366,
+            "query_ms": 8.132799000122759
+          }
+        }
+      ],
+      "warm_median_ms": 12.439697999980126
+    },
+    {
+      "engine_first_ms": 7.450768000126118,
+      "engine_warm_ms": [
+        8.614779000026829,
+        8.621148999964134,
+        7.845333999966897
+      ],
+      "engine_median_ms": 8.614779000026829,
+      "id": "schedule-follow-up",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.49062300013247295,
+        "store_retrieve_ms": 10.435434999862991,
+        "bounded_context_ms": 0.256017000083375,
+        "total_ms": 11.18207500007884,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.396629999841025,
+          "query_ms": 9.675054000126693
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.5345089998627373,
+          "store_retrieve_ms": 11.880161000135558,
+          "bounded_context_ms": 0.19511499999680382,
+          "total_ms": 12.6097849999951,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.4958600000009028,
+            "query_ms": 10.952457000030336
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.31077000016921374,
+          "store_retrieve_ms": 7.952476999889768,
+          "bounded_context_ms": 0.1534620000711584,
+          "total_ms": 8.41670900013014,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3733749999810243,
+            "query_ms": 7.3179359999357985
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.35015999992538127,
+          "store_retrieve_ms": 8.86294499991891,
+          "bounded_context_ms": 0.1607130000138568,
+          "total_ms": 9.373817999858147,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3263940000124421,
+            "query_ms": 8.101852999971015
+          }
+        }
+      ],
+      "warm_median_ms": 9.373817999858147
+    },
+    {
+      "engine_first_ms": 7.185856999967655,
+      "engine_warm_ms": [
+        7.021728000154326,
+        8.665325000038138,
+        7.959457999959341
+      ],
+      "engine_median_ms": 7.959457999959341,
+      "id": "schedule-execution",
+      "corpus": "schedule",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.4605070000707201,
+        "store_retrieve_ms": 7.669629000019995,
+        "bounded_context_ms": 0.3970109999045235,
+        "total_ms": 8.527146999995239,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.3508109998620057,
+          "query_ms": 6.988547999981165
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.32770600000731065,
+          "store_retrieve_ms": 8.467836999898282,
+          "bounded_context_ms": 0.2575700000306824,
+          "total_ms": 9.053112999936275,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3296289999070723,
+            "query_ms": 7.686573999990287
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.3854439999031456,
+          "store_retrieve_ms": 8.243747000051371,
+          "bounded_context_ms": 0.31325400004789117,
+          "total_ms": 8.942445000002408,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.3213669999695412,
+            "query_ms": 7.609186999843587
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.4333360000146058,
+          "store_retrieve_ms": 8.389698999963002,
+          "bounded_context_ms": 0.27801100009128277,
+          "total_ms": 9.10104600006889,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.5792169999949692,
+            "query_ms": 7.460571999899912
+          }
+        }
+      ],
+      "warm_median_ms": 9.053112999936275
+    },
+    {
+      "engine_first_ms": 8.978479999996125,
+      "engine_warm_ms": [
+        7.700105000139956,
+        10.19621300019935,
+        7.657088999849293
+      ],
+      "engine_median_ms": 7.700105000139956,
+      "id": "schedule-missing-database",
+      "corpus": "schedule",
+      "recall_at_10": null,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 0.370381000038833,
+        "store_retrieve_ms": 7.2683209998558596,
+        "bounded_context_ms": 0.29809100010425027,
+        "total_ms": 7.936792999998943,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 0.6209299999682116,
+          "query_ms": 6.3556200000221
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 0.2798939999593131,
+          "store_retrieve_ms": 6.773141000167016,
+          "bounded_context_ms": 0.3068349999466591,
+          "total_ms": 7.359870000072988,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.6861379999918427,
+            "query_ms": 5.801902000030168
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 0.25213200001417135,
+          "store_retrieve_ms": 7.1448840001266944,
+          "bounded_context_ms": 0.32292899982167,
+          "total_ms": 7.719944999962536,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.31636900007470103,
+            "query_ms": 6.589192999854276
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 0.3478769999674114,
+          "store_retrieve_ms": 7.98448500017912,
+          "bounded_context_ms": 0.3021669999725418,
+          "total_ms": 8.634529000119073,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 0.50065799996446,
+            "query_ms": 7.221479999998337
+          }
+        }
+      ],
+      "warm_median_ms": 7.719944999962536
+    },
+    {
+      "engine_first_ms": 22.4288910001178,
+      "engine_warm_ms": [
+        21.64903399989271,
+        20.84178699988115,
+        22.12725699996554
+      ],
+      "engine_median_ms": 21.64903399989271,
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 111.05272000008881,
+        "store_retrieve_ms": 182.88475400004245,
+        "bounded_context_ms": 6.5642239999306184,
+        "total_ms": 300.5016980000619,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 158.39273899996442,
+          "query_ms": 23.896456000102262
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 122.47329199999513,
+          "store_retrieve_ms": 168.06930899997496,
+          "bounded_context_ms": 6.570263999947201,
+          "total_ms": 297.1128649999173,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 151.17432800002462,
+            "query_ms": 16.05374199994003
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 118.19739100019433,
+          "store_retrieve_ms": 176.3622519999899,
+          "bounded_context_ms": 6.674910999890926,
+          "total_ms": 301.23455400007515,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 158.56562999988455,
+            "query_ms": 17.192349999959333
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 114.7624679999808,
+          "store_retrieve_ms": 160.97216000002845,
+          "bounded_context_ms": 6.99591599982341,
+          "total_ms": 282.73054399983266,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 144.80116100003215,
+            "query_ms": 15.57683300006829
+          }
+        }
+      ],
+      "warm_median_ms": 297.1128649999173
+    },
+    {
+      "engine_first_ms": 42.83683300013763,
+      "engine_warm_ms": [
+        42.59421599999769,
+        40.62422299989521,
+        39.37405800002125
+      ],
+      "engine_median_ms": 40.62422299989521,
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 112.55870799982404,
+        "store_retrieve_ms": 210.2147690000038,
+        "bounded_context_ms": 8.12110400011079,
+        "total_ms": 330.8945809999386,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 168.73047700005372,
+          "query_ms": 40.706348999947295
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 120.85593200004041,
+          "store_retrieve_ms": 205.77619799996683,
+          "bounded_context_ms": 6.615140999883806,
+          "total_ms": 333.24727099989104,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 166.03155999996488,
+            "query_ms": 38.94167600014953
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 116.39784099997996,
+          "store_retrieve_ms": 190.69921599998452,
+          "bounded_context_ms": 6.767171000092276,
+          "total_ms": 313.86422800005676,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 154.99957299994094,
+            "query_ms": 35.0967040001251
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 116.38814699995237,
+          "store_retrieve_ms": 196.4890019999075,
+          "bounded_context_ms": 7.222517000172957,
+          "total_ms": 320.0996660000328,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 154.48601799994321,
+            "query_ms": 41.10114300010537
+          }
+        }
+      ],
+      "warm_median_ms": 320.0996660000328
+    },
+    {
+      "engine_first_ms": 32.84101000008377,
+      "engine_warm_ms": [
+        28.881186000035086,
+        30.66325500003586,
+        29.239497000162373
+      ],
+      "engine_median_ms": 29.239497000162373,
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 108.86183000002347,
+        "store_retrieve_ms": 175.65672099999574,
+        "bounded_context_ms": 7.22029400003521,
+        "total_ms": 291.7388450000544,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 148.1150660001731,
+          "query_ms": 26.827517999890915
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 108.15017699997043,
+          "store_retrieve_ms": 179.8527710000144,
+          "bounded_context_ms": 10.285718999966775,
+          "total_ms": 298.2886669999516,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 152.99427700006163,
+            "query_ms": 25.88807999995879
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 112.10546400002386,
+          "store_retrieve_ms": 173.75292800011266,
+          "bounded_context_ms": 6.70343399997364,
+          "total_ms": 292.56182600011016,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 148.94047100005992,
+            "query_ms": 23.979058999884728
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 109.85714200000984,
+          "store_retrieve_ms": 175.0756139999794,
+          "bounded_context_ms": 6.901482999865038,
+          "total_ms": 291.8342389998543,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 149.04337699999815,
+            "query_ms": 25.403167999911602
+          }
+        }
+      ],
+      "warm_median_ms": 292.56182600011016
+    },
+    {
+      "engine_first_ms": 55.858760000091934,
+      "engine_warm_ms": [
+        53.61155300010978,
+        53.01813400001265,
+        51.924122000173156
+      ],
+      "engine_median_ms": 53.01813400001265,
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "recall_at_10": 1.0,
+      "first": {
+        "iteration": 0,
+        "source_load_ms": 109.22865400016235,
+        "store_retrieve_ms": 199.84900199983713,
+        "bounded_context_ms": 6.390071000168973,
+        "total_ms": 315.46772700016845,
+        "diagnostics": {
+          "backend": "sqlite_fts5",
+          "index_rebuilt": false,
+          "prepare_ms": 152.1833639999386,
+          "query_ms": 46.98601200016128
+        }
+      },
+      "warm": [
+        {
+          "iteration": 1,
+          "source_load_ms": 108.6777880000227,
+          "store_retrieve_ms": 242.58835699993142,
+          "bounded_context_ms": 6.9917189998705,
+          "total_ms": 358.2578639998246,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 183.01714100016397,
+            "query_ms": 58.94271800002571
+          }
+        },
+        {
+          "iteration": 2,
+          "source_load_ms": 109.95941600003789,
+          "store_retrieve_ms": 202.16711500006568,
+          "bounded_context_ms": 7.270178999988275,
+          "total_ms": 319.39671000009184,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 152.85707600014575,
+            "query_ms": 48.65823599993746
+          }
+        },
+        {
+          "iteration": 3,
+          "source_load_ms": 120.8379499998955,
+          "store_retrieve_ms": 201.21421199996803,
+          "bounded_context_ms": 6.707550000101037,
+          "total_ms": 328.75971199996457,
+          "diagnostics": {
+            "backend": "sqlite_fts5",
+            "index_rebuilt": false,
+            "prepare_ms": 151.74721599987606,
+            "query_ms": 48.8580369999454
+          }
+        }
+      ],
+      "warm_median_ms": 328.75971199996457
+    }
+  ],
+  "imports": [
+    {
+      "corpus": "schedule",
+      "store_import_and_index_ms": 170.2168920000986,
+      "main_db_write_lock_probes": [
+        {
+          "offset_ms": 0.21816899993609695,
+          "latency_ms": 0.29150200020922057,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 105.85469900001954,
+          "latency_ms": 27.379000000109954,
+          "status": "acquired"
+        }
+      ]
+    },
+    {
+      "corpus": "deepseek-harness",
+      "store_import_and_index_ms": 60143.706514000085,
+      "main_db_write_lock_probes": [
+        {
+          "offset_ms": 0.17910500014295394,
+          "latency_ms": 0.272692999942592,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 100.81570200009082,
+          "latency_ms": 201.53221999999005,
+          "status": "busy"
+        },
+        {
+          "offset_ms": 402.54246900008184,
+          "latency_ms": 0.36360900003273855,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 602.4028350000208,
+          "latency_ms": 0.5835510000906652,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 703.1509220000771,
+          "latency_ms": 0.4429190000792005,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 803.736353999966,
+          "latency_ms": 0.5058040001131303,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 904.6031600000788,
+          "latency_ms": 0.9269699999094883,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1005.7768710000801,
+          "latency_ms": 0.4914310000003752,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1110.164961999999,
+          "latency_ms": 0.7188449999375734,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1214.9360620001062,
+          "latency_ms": 4.386014999909094,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1331.4198800001122,
+          "latency_ms": 1.8520199998874887,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1441.0036480001054,
+          "latency_ms": 24.377985999990415,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1577.6515879999806,
+          "latency_ms": 10.998982000046453,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1787.9103740001483,
+          "latency_ms": 36.80099599978348,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 1927.373561999957,
+          "latency_ms": 46.26217200006977,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 2080.7353740001417,
+          "latency_ms": 28.622311999924932,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 2267.9424959999324,
+          "latency_ms": 26.296046000197748,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 2399.6618660000877,
+          "latency_ms": 41.44464099999823,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 2550.143514999945,
+          "latency_ms": 196.82117400020616,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 2850.798563000126,
+          "latency_ms": 27.87764899994727,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 2987.811598999997,
+          "latency_ms": 27.52498600011677,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 3247.155618000079,
+          "latency_ms": 28.90327599993725,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 3387.7208850001352,
+          "latency_ms": 21.633191999853807,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 3650.9674440001163,
+          "latency_ms": 42.26256099991588,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 3797.9388310000104,
+          "latency_ms": 2.584861000059391,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 3900.775661000125,
+          "latency_ms": 0.6463649999659538,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4016.5169140000216,
+          "latency_ms": 14.710643999933382,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4136.52044000014,
+          "latency_ms": 36.82217400000809,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4333.768242000133,
+          "latency_ms": 14.89559299989196,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4451.86100900014,
+          "latency_ms": 15.907449999986056,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4568.626262999942,
+          "latency_ms": 22.7457510000022,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4701.738921000015,
+          "latency_ms": 20.77043000008416,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 4954.419962999964,
+          "latency_ms": 11.694231000092259,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 5069.90530500002,
+          "latency_ms": 27.086684000096284,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 5208.979279999994,
+          "latency_ms": 23.54958599994461,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 5337.809293999953,
+          "latency_ms": 16.061132000004363,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 5533.41711600001,
+          "latency_ms": 28.99522000006982,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 5667.778549000104,
+          "latency_ms": 18.31702200001928,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 5791.591794999931,
+          "latency_ms": 13.963997000018935,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6068.915563000019,
+          "latency_ms": 8.387650000031499,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6180.419075000145,
+          "latency_ms": 6.057762999944316,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6295.510283000112,
+          "latency_ms": 33.02915699987352,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6431.402336000019,
+          "latency_ms": 6.6759870001078525,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6663.169275999962,
+          "latency_ms": 44.71155000010185,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6809.632375000092,
+          "latency_ms": 39.11318899986327,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 6951.338839000073,
+          "latency_ms": 55.86759399989205,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 7112.487293999948,
+          "latency_ms": 30.102153000143517,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 7247.970033999991,
+          "latency_ms": 193.6597190001521,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 7542.995178999945,
+          "latency_ms": 29.15860400003112,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 7674.640186000033,
+          "latency_ms": 11.26081699999304,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 7791.167172000087,
+          "latency_ms": 201.41244199999164,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 8111.929657000019,
+          "latency_ms": 47.72046099992622,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 8262.798655000097,
+          "latency_ms": 14.690825999878143,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 8390.159284999982,
+          "latency_ms": 201.19821299999785,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 8714.629871999932,
+          "latency_ms": 7.493020000083561,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 8824.95973899995,
+          "latency_ms": 33.42524400000002,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 8959.601884999984,
+          "latency_ms": 9.919953000007808,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 9074.86747200005,
+          "latency_ms": 20.928259999891452,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 9401.23291000009,
+          "latency_ms": 7.985352999867246,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 9511.372374000075,
+          "latency_ms": 25.296633999914775,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 9641.929173000108,
+          "latency_ms": 18.71922099985568,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 9777.662886000144,
+          "latency_ms": 17.36242299989499,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 9898.824613999977,
+          "latency_ms": 11.200867000070502,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 10159.06430300015,
+          "latency_ms": 27.18797799980166,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 10290.753239999958,
+          "latency_ms": 9.39991900008863,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 10407.514165000066,
+          "latency_ms": 14.722582999866063,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 10733.113236000008,
+          "latency_ms": 19.683535000012853,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 10853.228393000109,
+          "latency_ms": 35.694334000027084,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 10992.192347000127,
+          "latency_ms": 19.553193999854557,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 11120.837130000155,
+          "latency_ms": 17.36977899986414,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 11247.484588000134,
+          "latency_ms": 10.126173999879029,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 11362.864959000035,
+          "latency_ms": 17.877023999972153,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 11626.451319000125,
+          "latency_ms": 0.25884000001497043,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 11729.398150999941,
+          "latency_ms": 67.21339099999568,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 11897.889066000062,
+          "latency_ms": 20.82510399986859,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 12024.095581999973,
+          "latency_ms": 16.76197200004026,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 12145.994212000005,
+          "latency_ms": 18.046205000018745,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 12295.768134000127,
+          "latency_ms": 12.494650000007823,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 12412.725245000047,
+          "latency_ms": 245.11735700002646,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 12758.234798000103,
+          "latency_ms": 15.37531899998612,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 12878.949189999958,
+          "latency_ms": 20.903433000057703,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13001.224718999993,
+          "latency_ms": 19.4105400000808,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13126.655735999975,
+          "latency_ms": 23.683234000145603,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13255.730461999974,
+          "latency_ms": 0.15448400017703534,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13538.065914000072,
+          "latency_ms": 13.32082699991588,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13652.014333000125,
+          "latency_ms": 8.285185999966416,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13762.956785000142,
+          "latency_ms": 15.260319999924832,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 13885.016728999972,
+          "latency_ms": 9.78696300012416,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 14180.607618000067,
+          "latency_ms": 11.739048999970692,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 14296.3852580001,
+          "latency_ms": 33.61536099987461,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 14436.090175000118,
+          "latency_ms": 7.452788999898985,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 14551.446909000106,
+          "latency_ms": 23.990462000028856,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 14677.423011999963,
+          "latency_ms": 21.208643000136362,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 14963.596499999994,
+          "latency_ms": 6.185110000160421,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 15075.110768000059,
+          "latency_ms": 25.717759999906775,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 15212.986894000096,
+          "latency_ms": 16.11227099988355,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 15334.407050999971,
+          "latency_ms": 11.955696000086391,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 15446.817006999936,
+          "latency_ms": 11.646920000202954,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 15768.373827999994,
+          "latency_ms": 13.964760000135357,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 15884.4489170001,
+          "latency_ms": 21.2119679999887,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16011.000549000073,
+          "latency_ms": 16.41378599993004,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16132.685275000085,
+          "latency_ms": 27.898520999997345,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16277.394234999974,
+          "latency_ms": 16.55379199996787,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16399.241431000064,
+          "latency_ms": 15.764961000058975,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16519.552046999932,
+          "latency_ms": 72.09890900003302,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16699.06902799994,
+          "latency_ms": 35.64970100001119,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16840.20915099995,
+          "latency_ms": 6.733774000167614,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 16948.569003000102,
+          "latency_ms": 31.174655999848255,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 17260.868911999976,
+          "latency_ms": 10.194797000167455,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 17391.05659200004,
+          "latency_ms": 36.67739299999084,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 17528.320003000088,
+          "latency_ms": 6.963115999951697,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 17645.87953199998,
+          "latency_ms": 29.520154000010734,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 17812.186401999952,
+          "latency_ms": 26.48736200012536,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 17950.56549800006,
+          "latency_ms": 23.022882000077516,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 18083.622789999936,
+          "latency_ms": 13.070930000139924,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 18427.015380000055,
+          "latency_ms": 6.770709999955216,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 18539.07712099999,
+          "latency_ms": 21.647215000029973,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 18666.190441000028,
+          "latency_ms": 19.379432000050656,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 18790.714582999954,
+          "latency_ms": 10.998452000194447,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 18903.854892000025,
+          "latency_ms": 14.81390999992982,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 19020.960896000135,
+          "latency_ms": 17.484842999920147,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 19419.19288400004,
+          "latency_ms": 6.679632999976093,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 19530.56149899999,
+          "latency_ms": 0.7725259999915579,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 19637.028795000107,
+          "latency_ms": 22.210965999875043,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 19768.43318200008,
+          "latency_ms": 37.40799499996683,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 19911.144286000083,
+          "latency_ms": 27.616646000069522,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 20045.9492760001,
+          "latency_ms": 31.95205899987741,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 20183.624578000035,
+          "latency_ms": 24.063161999947624,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 20640.351310000144,
+          "latency_ms": 2.9211300000042684,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 20744.294817000082,
+          "latency_ms": 13.740770999902452,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 20859.10156099999,
+          "latency_ms": 6.904761999976472,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 20966.793556000084,
+          "latency_ms": 29.068727999856492,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 21096.259145999968,
+          "latency_ms": 38.515718000098786,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 21240.172605,
+          "latency_ms": 11.429792999933852,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 21366.843808000114,
+          "latency_ms": 20.893849000003684,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 21495.128637000107,
+          "latency_ms": 19.172869999920295,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22004.109984000024,
+          "latency_ms": 0.5881469999167166,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22110.044245000154,
+          "latency_ms": 10.278064999965864,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22231.33249300008,
+          "latency_ms": 9.784304000049815,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22348.579192999976,
+          "latency_ms": 24.72406700007923,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22474.309935000063,
+          "latency_ms": 33.722948999866276,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22608.325857999946,
+          "latency_ms": 30.77045600002748,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22744.417434000068,
+          "latency_ms": 33.168819999900734,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 22882.770678000044,
+          "latency_ms": 7.505066000021543,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 23004.173138999933,
+          "latency_ms": 14.19658800000434,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 23132.174047000037,
+          "latency_ms": 10.368165000045337,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 23248.02775500007,
+          "latency_ms": 20.789148999938334,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 23772.29461000002,
+          "latency_ms": 19.72985299994434,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 23902.19652299993,
+          "latency_ms": 15.835720000040965,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 24023.36537700012,
+          "latency_ms": 27.786503000015728,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 24162.85377700001,
+          "latency_ms": 18.722173000014664,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 24284.98538100007,
+          "latency_ms": 36.73209399994448,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 24425.75450000004,
+          "latency_ms": 8.968451000100686,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 24545.88219900006,
+          "latency_ms": 46.96032299989383,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 25052.59959299997,
+          "latency_ms": 29.397872000117786,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 25184.604349999972,
+          "latency_ms": 48.724666999987676,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 25333.60003200005,
+          "latency_ms": 24.349543999960588,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 25463.24447300003,
+          "latency_ms": 18.86235500001021,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 25587.406481000016,
+          "latency_ms": 27.89577399994414,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 25715.436244000102,
+          "latency_ms": 0.8794749999196938,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26175.60309600003,
+          "latency_ms": 0.31919100001687184,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26287.33186800014,
+          "latency_ms": 11.723867999990034,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26411.71198100005,
+          "latency_ms": 21.734602999913477,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26540.748299000144,
+          "latency_ms": 15.800756999851728,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26661.828128000023,
+          "latency_ms": 27.29932500005816,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26794.695565999973,
+          "latency_ms": 35.19022099999347,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 26932.15441000007,
+          "latency_ms": 29.79893799988531,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27067.765388999986,
+          "latency_ms": 6.913876999988133,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27191.316025000106,
+          "latency_ms": 39.742556999954104,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27336.604992000048,
+          "latency_ms": 20.05414399991423,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27464.13984600008,
+          "latency_ms": 30.383029999939026,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27614.146019000145,
+          "latency_ms": 32.76210999979412,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27752.22072600013,
+          "latency_ms": 22.876149000012447,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 27880.36970300004,
+          "latency_ms": 47.65939599997182,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28323.354236000116,
+          "latency_ms": 9.739621999869996,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28438.505634999958,
+          "latency_ms": 0.6468560000030266,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28540.701132000097,
+          "latency_ms": 0.4447310000159632,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28641.67247099999,
+          "latency_ms": 0.7465470000624919,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28744.291923999983,
+          "latency_ms": 20.194620999973267,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28869.710609000096,
+          "latency_ms": 19.212508999999045,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 28994.18926499993,
+          "latency_ms": 28.50808500011226,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29127.973127000132,
+          "latency_ms": 20.72943299981489,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29255.700295999988,
+          "latency_ms": 20.833025000001726,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29381.785592000142,
+          "latency_ms": 20.671557000014218,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29507.711758000143,
+          "latency_ms": 15.685164999922563,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29628.701528999954,
+          "latency_ms": 15.832577000082892,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29749.786062000112,
+          "latency_ms": 20.849088999966625,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 29875.962411000044,
+          "latency_ms": 20.783710999921823,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30002.033510000045,
+          "latency_ms": 34.859151000091515,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30142.234027000086,
+          "latency_ms": 20.760680999956094,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30268.343074000084,
+          "latency_ms": 21.87822799987771,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30395.510065000053,
+          "latency_ms": 20.87204000008569,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30521.67067200003,
+          "latency_ms": 20.860287999994398,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30647.77130900006,
+          "latency_ms": 21.122158000025593,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30774.190741999973,
+          "latency_ms": 20.934995000061463,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 30900.409242000023,
+          "latency_ms": 20.825731000059022,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31026.56696600002,
+          "latency_ms": 20.865024999920934,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31152.68998700003,
+          "latency_ms": 21.02717399998255,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31278.976043000057,
+          "latency_ms": 57.42256000007728,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31441.690110000083,
+          "latency_ms": 20.702028999949107,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31567.725880000125,
+          "latency_ms": 20.778779000011127,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31693.822254999985,
+          "latency_ms": 24.75795800000924,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31823.925195000127,
+          "latency_ms": 20.803776999855472,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 31949.99424000002,
+          "latency_ms": 20.71758200008844,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32076.28660599994,
+          "latency_ms": 21.01000900006511,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32202.59031499995,
+          "latency_ms": 20.718679000083284,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32328.60362500014,
+          "latency_ms": 25.994403999902715,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32459.894067000052,
+          "latency_ms": 21.076960000073086,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32586.30418600001,
+          "latency_ms": 20.862976999978855,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32712.449209999933,
+          "latency_ms": 26.39453700021477,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32844.14834400013,
+          "latency_ms": 20.915935999937574,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 32970.37427999999,
+          "latency_ms": 4.463800000166884,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33080.15282099995,
+          "latency_ms": 15.620668000110527,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33201.10446500007,
+          "latency_ms": 20.83252099987476,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33327.34113200013,
+          "latency_ms": 20.759987000019464,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33453.481689,
+          "latency_ms": 20.948791000137135,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33579.74506200003,
+          "latency_ms": 20.81105899992508,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33705.86576400001,
+          "latency_ms": 20.902796999962447,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33832.110564,
+          "latency_ms": 21.018141000013202,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 33958.37167800005,
+          "latency_ms": 15.716622999889296,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34079.516123000074,
+          "latency_ms": 16.146665999940524,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34200.95515699995,
+          "latency_ms": 21.12124100017354,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34327.704542999985,
+          "latency_ms": 21.316029999979946,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34454.439411000065,
+          "latency_ms": 21.48128499993618,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34589.9379970001,
+          "latency_ms": 15.565058999982284,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34710.81075200004,
+          "latency_ms": 20.901294999930542,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34837.20885299999,
+          "latency_ms": 25.962611000068136,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 34968.54549499994,
+          "latency_ms": 20.871429000180797,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35094.727469999954,
+          "latency_ms": 21.805568999980096,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35221.90232200001,
+          "latency_ms": 20.89616200009914,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35348.052223999955,
+          "latency_ms": 20.754813000166905,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35474.08601500001,
+          "latency_ms": 20.87774899996475,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35600.22985199998,
+          "latency_ms": 19.72555099996498,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35725.28498700012,
+          "latency_ms": 20.81809899982545,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35851.3528200001,
+          "latency_ms": 20.77358099995763,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 35977.36189400007,
+          "latency_ms": 20.73440699996354,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36142.184586999974,
+          "latency_ms": 15.845556000158467,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36263.30247100009,
+          "latency_ms": 20.667151999987254,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36389.27585200008,
+          "latency_ms": 5.319094000014957,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36499.948477000085,
+          "latency_ms": 20.928996000066036,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36626.18650600007,
+          "latency_ms": 21.245067999871026,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36761.94182400013,
+          "latency_ms": 15.547692999916762,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 36888.32114199999,
+          "latency_ms": 21.604405000061888,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37015.25060500012,
+          "latency_ms": 20.796936999886384,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37141.32686500011,
+          "latency_ms": 20.834087999901385,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37267.47686199997,
+          "latency_ms": 20.829526000170517,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37393.59574100013,
+          "latency_ms": 15.554887999996936,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37574.64940299997,
+          "latency_ms": 20.77171900009489,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37701.63227500007,
+          "latency_ms": 20.75691699997151,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37827.652587000106,
+          "latency_ms": 21.04411400000572,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 37963.77183899995,
+          "latency_ms": 18.425084000000425,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38087.550302999945,
+          "latency_ms": 20.9315100000822,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38213.73032500014,
+          "latency_ms": 22.40624499995647,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38341.48509700003,
+          "latency_ms": 0.15324099990721152,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38446.89467800003,
+          "latency_ms": 21.7683500000021,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38573.94430700014,
+          "latency_ms": 21.123686999999336,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38700.4790630001,
+          "latency_ms": 20.77773999985766,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38826.544220999946,
+          "latency_ms": 20.6688910000139,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 38952.55142600013,
+          "latency_ms": 20.680017999893607,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39105.005682999945,
+          "latency_ms": 20.719417000009344,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39230.97776999998,
+          "latency_ms": 20.882197999981145,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39357.07101000003,
+          "latency_ms": 20.663302999992084,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39482.99658199994,
+          "latency_ms": 20.843655000135186,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39609.101564999946,
+          "latency_ms": 1.7500310000286845,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39716.10868800008,
+          "latency_ms": 20.70698900001844,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39849.96366600012,
+          "latency_ms": 21.00862399993275,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 39976.22084900013,
+          "latency_ms": 26.030130999970424,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40107.56557900004,
+          "latency_ms": 20.76082000007773,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40233.59219400004,
+          "latency_ms": 20.836614000018017,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40359.70847399994,
+          "latency_ms": 26.088199000014356,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40491.11254400009,
+          "latency_ms": 20.822833000011087,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40617.23719600013,
+          "latency_ms": 21.087633999968602,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40743.71555200014,
+          "latency_ms": 20.873760999847946,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40869.87913400003,
+          "latency_ms": 15.691398999933881,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 40990.851636000116,
+          "latency_ms": 20.733408999831227,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41116.86403399995,
+          "latency_ms": 21.368015999996715,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41243.525718000004,
+          "latency_ms": 20.825716999979704,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41369.67774200002,
+          "latency_ms": 15.637041999980283,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41490.59526099995,
+          "latency_ms": 20.73544200015931,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41616.67077900006,
+          "latency_ms": 20.986906999951316,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41743.043186000024,
+          "latency_ms": 17.505561999996644,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41865.83285599999,
+          "latency_ms": 20.678906000057395,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 41991.93812900012,
+          "latency_ms": 20.924025999875084,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42118.11569199995,
+          "latency_ms": 21.5445119999913,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42244.95287000013,
+          "latency_ms": 20.992027999909624,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42371.30537600001,
+          "latency_ms": 21.039169999994556,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42497.729090000124,
+          "latency_ms": 20.935918999839487,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42623.918726000054,
+          "latency_ms": 25.771620999876177,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42754.920028000015,
+          "latency_ms": 20.753388000002815,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42883.25523599997,
+          "latency_ms": 0.25053900003513263,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 42988.73098800004,
+          "latency_ms": 0.16628100001980783,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43094.15914800002,
+          "latency_ms": 0.15179899992290302,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43199.76899200014,
+          "latency_ms": 0.128523999819663,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43305.070071000046,
+          "latency_ms": 0.13180800010559324,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43410.39690699995,
+          "latency_ms": 0.30163500014168676,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43515.92521800012,
+          "latency_ms": 0.16151399995578686,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43621.375656000055,
+          "latency_ms": 0.21651699989888584,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43726.80176300014,
+          "latency_ms": 0.1535819999389787,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43835.28381199994,
+          "latency_ms": 16.05165300020417,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 43956.64084999998,
+          "latency_ms": 0.2076329999454174,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44062.11036200011,
+          "latency_ms": 0.37822099989170965,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44167.699674999996,
+          "latency_ms": 0.1563360001455294,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44273.29064500009,
+          "latency_ms": 0.21346299990909756,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44378.67329699998,
+          "latency_ms": 0.131448000047385,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44484.12392099999,
+          "latency_ms": 0.16722200007279753,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44589.56252600001,
+          "latency_ms": 0.15365200010819535,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44694.91805600001,
+          "latency_ms": 0.15281100013453397,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44800.242889999936,
+          "latency_ms": 0.11178900012964732,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 44905.544128999965,
+          "latency_ms": 0.13515400019059598,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45010.85763600008,
+          "latency_ms": 0.1291250000576838,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45119.174204000046,
+          "latency_ms": 0.13076699997327523,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45224.54926399996,
+          "latency_ms": 0.12526900013654085,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45329.88390300011,
+          "latency_ms": 0.13796799998999631,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45435.210450000115,
+          "latency_ms": 0.15808800003469514,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45540.63528500001,
+          "latency_ms": 0.15640600008737238,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45646.025317000065,
+          "latency_ms": 0.19965100000263192,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45751.43251500004,
+          "latency_ms": 0.19150899993292114,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45856.7960580001,
+          "latency_ms": 0.4001129998414399,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 45979.241037000065,
+          "latency_ms": 21.03495300002578,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46105.6890970001,
+          "latency_ms": 21.1391210000329,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46232.147764000045,
+          "latency_ms": 21.027983000067252,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46358.745746000066,
+          "latency_ms": 17.254489999913858,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46481.278607000146,
+          "latency_ms": 20.747323999785294,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46607.305830000085,
+          "latency_ms": 20.74135899988505,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46733.26577600005,
+          "latency_ms": 20.862733000058142,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46859.35091200008,
+          "latency_ms": 20.825695999974414,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 46985.41224099995,
+          "latency_ms": 20.704524000166202,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47111.3471650001,
+          "latency_ms": 20.906253000021024,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47237.595276000095,
+          "latency_ms": 12.994356000035623,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47355.867063000005,
+          "latency_ms": 20.742371000096682,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47481.94570300006,
+          "latency_ms": 21.38292199992975,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47608.568975000024,
+          "latency_ms": 20.658013999991454,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47734.51659300008,
+          "latency_ms": 20.70197500006543,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47860.484902000055,
+          "latency_ms": 15.514787000029173,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 47981.25983900013,
+          "latency_ms": 21.071657999982563,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48107.73698100002,
+          "latency_ms": 15.912937999928545,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48228.92956300006,
+          "latency_ms": 15.796973000078651,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48350.09710100007,
+          "latency_ms": 15.613697999924625,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48470.986931999956,
+          "latency_ms": 20.72867100014264,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48597.05387000008,
+          "latency_ms": 20.66329199988104,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48723.02809799999,
+          "latency_ms": 20.94364399999904,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48849.18760000005,
+          "latency_ms": 20.732486000042627,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 48975.22802399999,
+          "latency_ms": 20.692184000154157,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49101.167429000045,
+          "latency_ms": 20.948440999973172,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49227.48329199999,
+          "latency_ms": 26.22538900004656,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49359.00387400011,
+          "latency_ms": 15.49724099982086,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49479.82371400008,
+          "latency_ms": 20.755284999950163,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49605.855347999975,
+          "latency_ms": 20.68678299997373,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49731.785930000115,
+          "latency_ms": 20.7266529998833,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49857.85078499998,
+          "latency_ms": 20.696282000017163,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 49983.80105199999,
+          "latency_ms": 20.974085000034393,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50110.026307999986,
+          "latency_ms": 20.946548999972947,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50236.24967199998,
+          "latency_ms": 20.84593700010373,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50362.38630000003,
+          "latency_ms": 13.937733999910051,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50481.683328000145,
+          "latency_ms": 20.616818000007697,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50607.55466599994,
+          "latency_ms": 21.205650000183596,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50734.01067100008,
+          "latency_ms": 20.773457999894163,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50860.121976000075,
+          "latency_ms": 20.82068899994738,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 50986.21730100013,
+          "latency_ms": 21.105503999933717,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51112.69578500014,
+          "latency_ms": 22.102893000010226,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51240.119448000085,
+          "latency_ms": 15.61622099984561,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51361.09775199998,
+          "latency_ms": 15.57733200002076,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51481.96002100008,
+          "latency_ms": 20.870097999932113,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51608.30236400011,
+          "latency_ms": 20.86695899993174,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51734.61854300012,
+          "latency_ms": 21.14881800002877,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51861.03858299998,
+          "latency_ms": 21.367229000134103,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 51987.65424800012,
+          "latency_ms": 20.708585999955176,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52113.742758999935,
+          "latency_ms": 15.611853000109477,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52234.68198699993,
+          "latency_ms": 20.912387000180388,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52360.83075600004,
+          "latency_ms": 15.815426000017396,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52481.902554000044,
+          "latency_ms": 20.80195000007734,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52607.988999000096,
+          "latency_ms": 21.00558799997998,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52734.868061000045,
+          "latency_ms": 20.701829000017824,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52860.86893700008,
+          "latency_ms": 20.934769999939817,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 52987.06172700008,
+          "latency_ms": 20.92812099999719,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53113.23448799999,
+          "latency_ms": 21.076104000030682,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53239.641737000056,
+          "latency_ms": 20.91028399991046,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53365.816826000126,
+          "latency_ms": 21.5618170000198,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53492.68389899998,
+          "latency_ms": 21.11810700012029,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53619.619045000036,
+          "latency_ms": 21.108182000034503,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53746.00220299999,
+          "latency_ms": 16.855665000093722,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53863.08623800005,
+          "latency_ms": 0.24238600008175126,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 53963.549201999966,
+          "latency_ms": 0.20881500017821963,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54063.923772999944,
+          "latency_ms": 0.3334740001719183,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54164.40459900013,
+          "latency_ms": 0.2494469999874127,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54269.97681800003,
+          "latency_ms": 15.732802000002266,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54385.90647199999,
+          "latency_ms": 0.2983599999879516,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54486.456997,
+          "latency_ms": 0.21425299996735703,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54586.815140999985,
+          "latency_ms": 0.2864620000764262,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54687.25021599994,
+          "latency_ms": 0.3544550002061442,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54787.76309800014,
+          "latency_ms": 0.27780899995377695,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54888.195544000155,
+          "latency_ms": 0.3258519998325937,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 54988.68385500009,
+          "latency_ms": 0.28772399991794373,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55089.10075800009,
+          "latency_ms": 0.19677699992826092,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55189.422487,
+          "latency_ms": 0.23973199995452887,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55289.79109700004,
+          "latency_ms": 0.22582099995815952,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55390.16851500014,
+          "latency_ms": 0.4209149999496731,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55490.715187999966,
+          "latency_ms": 0.1910890000544896,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55591.02645200005,
+          "latency_ms": 0.21845900005246222,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55691.35926700005,
+          "latency_ms": 0.3980910000791482,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55791.893197000034,
+          "latency_ms": 0.21373300000959716,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55892.22427999994,
+          "latency_ms": 0.289767000140273,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 55992.67411200003,
+          "latency_ms": 0.21932100003141386,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56093.024861000005,
+          "latency_ms": 0.5243309999514167,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56193.66948700008,
+          "latency_ms": 0.567256000067573,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56294.36761900001,
+          "latency_ms": 0.4074050000326679,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56394.88897900014,
+          "latency_ms": 1.6783929997927771,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56496.68414600001,
+          "latency_ms": 0.6170110000311979,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56597.41357100006,
+          "latency_ms": 0.7305120000182797,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56698.3009380001,
+          "latency_ms": 0.5702710000150546,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56799.00043800012,
+          "latency_ms": 0.30407899998863286,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56899.42704000009,
+          "latency_ms": 0.2880749998439569,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 56999.86376300012,
+          "latency_ms": 0.27742799989027844,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57100.2900200001,
+          "latency_ms": 33.988141999998334,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57234.446359999994,
+          "latency_ms": 0.29833999997208593,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57334.90593700003,
+          "latency_ms": 0.2583499999673222,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57435.27956399998,
+          "latency_ms": 0.21925100008957088,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57535.65709700001,
+          "latency_ms": 0.3124219999790512,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57636.149955000066,
+          "latency_ms": 0.9818910000376491,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57737.31526200004,
+          "latency_ms": 0.817082999901686,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57838.28793299995,
+          "latency_ms": 0.8123360000809043,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 57939.24823600014,
+          "latency_ms": 1.0408299999653536,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58040.4139530001,
+          "latency_ms": 0.6645629998729419,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58141.222983000036,
+          "latency_ms": 0.8763020000515098,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58242.24652600015,
+          "latency_ms": 0.6826699998327967,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58343.09183999994,
+          "latency_ms": 0.7679590000861936,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58443.987115000025,
+          "latency_ms": 0.7952890000524349,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58544.921983999986,
+          "latency_ms": 0.4628780000075494,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58645.57934899995,
+          "latency_ms": 0.5584730001828575,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58746.27001499994,
+          "latency_ms": 0.767948000202523,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58847.2625710001,
+          "latency_ms": 0.35685900002135895,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 58947.786364999956,
+          "latency_ms": 0.5936760001077346,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59048.58757800002,
+          "latency_ms": 0.2650900000844558,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59149.04041,
+          "latency_ms": 0.4160270000284072,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59249.67985300009,
+          "latency_ms": 0.32992799992825894,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59350.40830100002,
+          "latency_ms": 0.39177100006781984,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59450.93210499999,
+          "latency_ms": 0.32382900008087745,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59551.495850000036,
+          "latency_ms": 0.3672539999115543,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59652.085929000124,
+          "latency_ms": 0.46246800002336386,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59752.712944,
+          "latency_ms": 0.8820499999728781,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 59853.752922000014,
+          "latency_ms": 0.9835640000801504,
+          "status": "acquired"
+        },
+        {
+          "offset_ms": 60136.430995999945,
+          "latency_ms": 7.518154000081267,
+          "status": "acquired"
+        }
+      ]
+    }
+  ],
+  "code_sha256": {
+    "db.py": "274495336d068515df7e066475b279b9070b4f231281f28d669d9118a4cc9829",
+    "retrieval_cache.py": "81627f77c8ba724dafadaae6b99e81314727f0c5f6feb210ee75de9671abbf67",
+    "retrieval_index.py": "417ef5ec9af4fee360259378c166ec213d572248126d8c7ddfb1a50ef250eb4c",
+    "typescript_index.py": "30c09d1efbf343dbc92a99dba7d738c3450071bd35ce8cb5a01602ed4d52ea51",
+    "model.py": "f7655d07e006bd86717c8bb9a55e249a9daf1feb28c41d9d6f47c94c406468da"
+  },
+  "summary": [
+    {
+      "corpus": "schedule",
+      "engine_median_ms": 8.527847500090502,
+      "median_warm_ms": 9.213465499897211,
+      "macro_recall_at_10": 1.0,
+      "median_source_load_ms": 0.34406549991672364,
+      "median_store_retrieve_ms": 8.626321999940956
+    },
+    {
+      "corpus": "deepseek-harness",
+      "engine_median_ms": 34.93186000002879,
+      "median_warm_ms": 308.60626549997505,
+      "macro_recall_at_10": 1.0,
+      "median_source_load_ms": 113.17862850000893,
+      "median_store_retrieve_ms": 185.78230799994344
+    }
+  ]
+}

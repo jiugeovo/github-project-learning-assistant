@@ -14,6 +14,7 @@ from .db import Store
 from .domain import AppError, MAX_FILES
 from .github import GitHubClient
 from .model import AnswerEngine
+from .readonly_agent import ReadOnlyAgentEngine
 from .settings_api import settings_router
 from .learning_api import learning_router
 from .tasks_api import tasks_router
@@ -102,9 +103,11 @@ def export_markdown(detail):
 def create_app(settings=None, github=None, engine=None):
     settings = settings or Settings.from_env()
     load_model_settings(settings)
-    store = Store(settings.data_dir)
+    store = Store(settings.data_dir, retrieval_backend=settings.retrieval_backend)
     github = github or GitHubClient(settings)
-    engine = engine or AnswerEngine(settings)
+    if settings.answer_strategy not in {'retrieval', 'readonly_agent'}:
+        raise ValueError('answer_strategy must be retrieval or readonly_agent')
+    engine = engine or (ReadOnlyAgentEngine(settings) if settings.answer_strategy == 'readonly_agent' else AnswerEngine(settings))
     running = set()
 
     async def calculate(task):
@@ -132,11 +135,14 @@ def create_app(settings=None, github=None, engine=None):
         files = store.files(sid)
         if task['kind'] == 'guide':
             return await engine.reading_guide(detail['repo'], files)
+        retrieval_options = {}
+        if store.retrieval_cache is not None:
+            retrieval_options['retriever'] = lambda query, history: store.retrieve_chunks(sid, files, query, history)
         if task['kind'] == 'message':
-            return await engine.answer(detail['repo'], files, payload['question'], detail['messages'])
+            return await engine.answer(detail['repo'], files, payload['question'], detail['messages'], **retrieval_options)
         if task['kind'] == 'regenerate':
             context = store.regeneration_context(sid, payload['message_id'], payload['expected_version'])
-            return await engine.answer(detail['repo'], files, context['question'], context['history'])
+            return await engine.answer(detail['repo'], files, context['question'], context['history'], **retrieval_options)
         raise AppError('unknown_task', '无法识别的任务类型。')
 
     async def execute(tid):
@@ -145,7 +151,7 @@ def create_app(settings=None, github=None, engine=None):
             task = store.task(tid, internal=True)
             timeout = 600 if task['payload'].get('all_files') else max(180, settings.model_timeout * 2 + 20)
             result = await asyncio.wait_for(calculate(task), timeout=timeout)
-            store.complete_task(tid, result, settings.mode)
+            store.complete_task(tid, result, settings.mode, build_index=False)
         except asyncio.CancelledError:
             store.update_task(tid, 'interrupted', error={'code': 'interrupted', 'message': '服务中断，点击重试继续。'})
             raise
@@ -157,6 +163,11 @@ def create_app(settings=None, github=None, engine=None):
             # Exception text may contain upstream request information or credentials.
             logger.error('task_failed kind=%s exception_type=%s', store.task(tid)['kind'], type(exc).__name__)
             store.update_task(tid, 'failed', error={'code': 'internal_error', 'message': '任务处理失败，请重试；重复发生时检查服务状态。'})
+        else:
+            # Source commit already succeeded. Cache cancellation/failure must
+            # never relabel that committed task as failed or interrupted.
+            if task['kind'] in {'session', 'files'} and store.retrieval_cache is not None:
+                await asyncio.to_thread(store.refresh_index, store.task(tid)['session_id'])
 
     def launch(kind, payload, sid=None, retry_of=None):
         task = store.new_task(kind, payload, sid, retry_of)

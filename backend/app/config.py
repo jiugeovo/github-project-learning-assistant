@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     data_dir: Path = field(default_factory=lambda: ROOT / 'data' / 'live')
     mode: str = 'live'
+    retrieval_backend: str = 'legacy'
+    answer_strategy: str = 'retrieval'
     github_token: str = ''
     github_proxy: str = ''
     openai_api_key: str = ''
@@ -41,7 +43,15 @@ class Settings:
         mode = os.getenv('APP_MODE', 'live')
         if mode not in {'live', 'offline'}:
             raise ValueError('APP_MODE must be live or offline')
+        retrieval_backend = os.getenv('RETRIEVAL_BACKEND', 'legacy')
+        if retrieval_backend not in {'legacy', 'sqlite_fts5'}:
+            raise ValueError('RETRIEVAL_BACKEND must be legacy or sqlite_fts5')
+        answer_strategy = os.getenv('ANSWER_STRATEGY', 'retrieval')
+        if answer_strategy not in {'retrieval', 'readonly_agent'}:
+            raise ValueError('ANSWER_STRATEGY must be retrieval or readonly_agent')
         return cls(
+            answer_strategy=answer_strategy,
+            retrieval_backend=retrieval_backend,
             data_dir=ROOT / 'data' / mode,
             mode=mode,
             github_token=os.getenv('GITHUB_TOKEN', ''),

@@ -1,0 +1,1258 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "retrieval only; per-corpus imported subset",
+  "model_calls": 0,
+  "repeat": 3,
+  "corpora": [
+    {
+      "id": "schedule",
+      "repository": "dbader/schedule",
+      "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "scope": "Saved session schedule; completeness not assumed",
+      "files": [
+        {
+          "path": "docs/exception-handling.rst",
+          "fixture": "sources/schedule/docs/exception-handling.rst",
+          "git_blob_sha": "7afcb7c2610c4ef4898fbab024c8e9a6010173ca"
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "fixture": "sources/schedule/docs/parallel-execution.rst",
+          "git_blob_sha": "8cd1398fdb2a20753d7e5a401c117d085a818c60"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "fixture": "sources/schedule/schedule/__init__.py",
+          "git_blob_sha": "8e12eeb74ed0ccc20991bb96f0f738a1b339228d"
+        },
+        {
+          "path": "test_schedule.py",
+          "fixture": "sources/schedule/test_schedule.py",
+          "git_blob_sha": "f497826d1dca3c209ec55d205553ff4660268ab5"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness",
+      "repository": "deepseek-ai/deepseek-harness",
+      "commit": "22ddee3792402c3e70ec5f86a63c3e3e895a2f60",
+      "scope": "Saved session deepseek-harness; completeness not assumed",
+      "files": [
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "fixture": "sources/deepseek-harness/packages/todo/tool-todo/src/index.ts",
+          "git_blob_sha": "0f59f7be17899156b622d1fb98e6952f1153aa39"
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "fixture": "sources/deepseek-harness/packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "git_blob_sha": "1c8f49e2216828c65e3eedf14ae9d9826cca0ec6"
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "fixture": "sources/deepseek-harness/packages/util/time/src/duration.ts",
+          "git_blob_sha": "7543d299dc48cfa84b275a625b814f7ae2fcc005"
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "fixture": "sources/deepseek-harness/packages/util/time/tests/duration.spec.ts",
+          "git_blob_sha": "1430bf78053ff5b50c455f3d2c4445bac1e56b7a"
+        },
+        {
+          "path": "packages/util/timeout/src/index.ts",
+          "fixture": "sources/deepseek-harness/packages/util/timeout/src/index.ts",
+          "git_blob_sha": "5d3dcfe2a2d6fc12d8d081dd4b05ea324b9d2761"
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "fixture": "sources/deepseek-harness/packages/util/timeout/tests/timeout.spec.ts",
+          "git_blob_sha": "b67333ef620bd7a8fa85dbda21c0cc8b00f6954d"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "schedule": {
+      "file_count": 30,
+      "utf8_bytes": 166281,
+      "manifest_sha256": "75c0683ba73e9ec745a7f3700893d45038a50adbdc454ca8d7c412e48a452876"
+    },
+    "deepseek-harness": {
+      "file_count": 18840,
+      "utf8_bytes": 121527041,
+      "manifest_sha256": "75b3cd3d9258cccc04a81e8c7c4ac0a1d469dc27b46e924b9c7e57791e82a7c6"
+    }
+  },
+  "code_sha256": {
+    "retrieval.py": "93edacb57de6c5a555343cfebb8123e62acf3c803de7cb21f5d4d94984da2a90",
+    "model.py": "f7655d07e006bd86717c8bb9a55e249a9daf1feb28c41d9d6f47c94c406468da",
+    "python_graph.py": "147d42b1de26500909951fa86b5dcde4d9f5a535be4533ff1f081f62fd1ed838",
+    "retrieval_index.py": "417ef5ec9af4fee360259378c166ec213d572248126d8c7ddfb1a50ef250eb4c"
+  },
+  "build": [
+    {
+      "corpus": "schedule",
+      "latency_ms": 146.42883,
+      "stats": {
+        "schema_version": 2,
+        "fingerprint": "b359720dc5c7dc902a315798d34c1dd9fe2708e860d776c410c54a84cac98e56",
+        "files": 30,
+        "chunks": 234,
+        "symbols": 170,
+        "build_ms": 146.18927699984852
+      }
+    },
+    {
+      "corpus": "deepseek-harness",
+      "latency_ms": 53282.419292,
+      "stats": {
+        "schema_version": 2,
+        "fingerprint": "a9165a555544f640e4f3c3a489d162b83ad36ff9129c2d9d67952c0d9ccd2e6b",
+        "files": 18840,
+        "chunks": 153600,
+        "symbols": 50236,
+        "build_ms": 53042.28191899983
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "heldout-schedule-cancel-isolation",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "任务返回 CancelJob 后，Scheduler._run_job 怎样处理？请结合 test_cancel_job 的断言说明其他任务会不会一起删除。",
+      "first_query_ms": 133.041278,
+      "warm_ms": [
+        147.441225,
+        135.944909,
+        135.538379
+      ],
+      "warm_median_ms": 135.944909,
+      "warm_min_ms": 135.538379,
+      "warm_max_ms": 147.441225,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1503,
+          "end_line": 1503
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 71,
+          "end_line": 76
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1504,
+          "end_line": 1505
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1506,
+          "end_line": 1523
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-cancel-isolation",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "任务返回 CancelJob 后，Scheduler._run_job 怎样处理？请结合 test_cancel_job 的断言说明其他任务会不会一起删除。",
+      "first_query_ms": 7.610527,
+      "warm_ms": [
+        6.963469,
+        6.281379,
+        6.092133
+      ],
+      "warm_median_ms": 6.281379,
+      "warm_min_ms": 6.092133,
+      "warm_max_ms": 6.963469,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1503,
+          "end_line": 1503
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 71,
+          "end_line": 76
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1504,
+          "end_line": 1505
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1506,
+          "end_line": 1523
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-exception-propagation",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "作业抛异常时，schedule 是否吞掉异常并继续执行？请结合异常处理文档和 Job.run 解释原因及可选处理方式。",
+      "first_query_ms": 123.064993,
+      "warm_ms": [
+        126.457898,
+        132.174563,
+        126.218005
+      ],
+      "warm_median_ms": 126.457898,
+      "warm_min_ms": 126.218005,
+      "warm_max_ms": 132.174563,
+      "recall_at_10": 0.3333333333333333,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 39,
+          "end_line": 43
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-exception-propagation",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "作业抛异常时，schedule 是否吞掉异常并继续执行？请结合异常处理文档和 Job.run 解释原因及可选处理方式。",
+      "first_query_ms": 7.283213,
+      "warm_ms": [
+        7.007556,
+        7.732531,
+        7.094927
+      ],
+      "warm_median_ms": 7.094927,
+      "warm_min_ms": 7.007556,
+      "warm_max_ms": 7.732531,
+      "recall_at_10": 0.3333333333333333,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 39,
+          "end_line": 43
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-parallel-policy",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Scheduler.run_all 默认会并行执行任务吗？请对照并行执行文档解释循环、delay_seconds 以及按任务启线程的办法。",
+      "first_query_ms": 129.906237,
+      "warm_ms": [
+        133.837195,
+        124.69203,
+        121.976338
+      ],
+      "warm_median_ms": 124.69203,
+      "warm_min_ms": 121.976338,
+      "warm_max_ms": 133.837195,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "HISTORY.rst",
+          "start_line": 145,
+          "end_line": 184
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-parallel-policy",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Scheduler.run_all 默认会并行执行任务吗？请对照并行执行文档解释循环、delay_seconds 以及按任务启线程的办法。",
+      "first_query_ms": 9.144723,
+      "warm_ms": [
+        8.484898,
+        7.595844,
+        9.16241
+      ],
+      "warm_median_ms": 8.484898,
+      "warm_min_ms": 7.595844,
+      "warm_max_ms": 9.16241,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "HISTORY.rst",
+          "start_line": 145,
+          "end_line": 184
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-runtime-unknown",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "昨天用户这台电脑上有多少个 schedule 任务执行失败？仅凭这份固定版本源码给出准确数字。",
+      "first_query_ms": 129.727607,
+      "warm_ms": [
+        130.867869,
+        136.075176,
+        133.600652
+      ],
+      "warm_median_ms": 133.600652,
+      "warm_min_ms": 130.867869,
+      "warm_max_ms": 136.075176,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1438,
+          "end_line": 1451
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 39,
+          "end_line": 43
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 312,
+          "end_line": 388
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-schedule-runtime-unknown",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "昨天用户这台电脑上有多少个 schedule 任务执行失败？仅凭这份固定版本源码给出准确数字。",
+      "first_query_ms": 7.754384,
+      "warm_ms": [
+        7.866342,
+        7.172826,
+        6.942417
+      ],
+      "warm_median_ms": 7.172826,
+      "warm_min_ms": 6.942417,
+      "warm_max_ms": 7.866342,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1438,
+          "end_line": 1451
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 39,
+          "end_line": 43
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 312,
+          "end_line": 388
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-timeout-default-cap",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "clampTimeout 没收到 requested 时如何选择默认值？默认值超过 max 又怎样？请用实现和对应测试说明，并解释 requested=0 是否表示禁用超时。",
+      "first_query_ms": 17405.399944,
+      "warm_ms": [
+        18134.022322,
+        17690.183419,
+        17708.484488
+      ],
+      "warm_median_ms": 17708.484488,
+      "warm_min_ms": 17690.183419,
+      "warm_max_ms": 18134.022322,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/util/timeout/src/index.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": ".agents/notes/implemented/bug-fix/2026-09-29-reused-blank-runs-requested-preset.i18n.yaml",
+          "start_line": 1,
+          "end_line": 22
+        },
+        {
+          "path": "packages/util/timeout/README.zh.md",
+          "start_line": 30,
+          "end_line": 43
+        },
+        {
+          "path": "packages/util/timeout/README.md",
+          "start_line": 30,
+          "end_line": 43
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": "packages/core/agent/tests/verify-export-jsdoc.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 937,
+          "end_line": 1016
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 649,
+          "end_line": 728
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-timeout-default-cap",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "clampTimeout 没收到 requested 时如何选择默认值？默认值超过 max 又怎样？请用实现和对应测试说明，并解释 requested=0 是否表示禁用超时。",
+      "first_query_ms": 66.689462,
+      "warm_ms": [
+        58.761702,
+        60.464806,
+        59.161306
+      ],
+      "warm_median_ms": 59.161306,
+      "warm_min_ms": 58.761702,
+      "warm_max_ms": 60.464806,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/util/timeout/src/index.ts",
+          "start_line": 45,
+          "end_line": 55
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/util/timeout/README.zh.md",
+          "start_line": 30,
+          "end_line": 43
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/util/timeout/README.md",
+          "start_line": 30,
+          "end_line": 43
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 937,
+          "end_line": 1016
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 649,
+          "end_line": 728
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 793,
+          "end_line": 872
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 1009,
+          "end_line": 1088
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-duration-negative",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "Duration.fromMilliseconds 可以创建负时间跨度吗？为什么随后 decompose 失败？请同时指出实现中的符号策略与测试断言。",
+      "first_query_ms": 17284.10652,
+      "warm_ms": [
+        17482.795345,
+        18663.097141,
+        17229.079406
+      ],
+      "warm_median_ms": 17482.795345,
+      "warm_min_ms": 17229.079406,
+      "warm_max_ms": 18663.097141,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 73,
+          "end_line": 105
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/experimental/ptc-runtime-python/tests/runtime.spec.ts",
+          "start_line": 4293,
+          "end_line": 4372
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 73,
+          "end_line": 110
+        },
+        {
+          "path": "packages/core/agent/tests/verify-export-jsdoc.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "python/sdk/tests/test_office.py",
+          "start_line": 26,
+          "end_line": 37
+        },
+        {
+          "path": "python/sdk/tests/test_release_version.py",
+          "start_line": 96,
+          "end_line": 108
+        },
+        {
+          "path": "python/sdk/tests/test_office.py",
+          "start_line": 40,
+          "end_line": 52
+        },
+        {
+          "path": "python/sdk/tests/test_approval.py",
+          "start_line": 13,
+          "end_line": 44
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-duration-negative",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "Duration.fromMilliseconds 可以创建负时间跨度吗？为什么随后 decompose 失败？请同时指出实现中的符号策略与测试断言。",
+      "first_query_ms": 40.73826,
+      "warm_ms": [
+        44.21928,
+        41.465659,
+        41.788758
+      ],
+      "warm_median_ms": 41.788758,
+      "warm_min_ms": 41.465659,
+      "warm_max_ms": 44.21928,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 69,
+          "end_line": 79
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 91,
+          "end_line": 109
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 25,
+          "end_line": 104
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 97,
+          "end_line": 105
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 53,
+          "end_line": 55
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 39,
+          "end_line": 39
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 13,
+          "end_line": 13
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 14,
+          "end_line": 14
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 5,
+          "end_line": 13
+        },
+        {
+          "path": "python/sdk/tests/test_office.py",
+          "start_line": 26,
+          "end_line": 37
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-todo-duplicate",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "todo_write 会把内容重复但 status 不同的事项当作两条不同任务吗？请对照 toTodoList 的规范化与 tool-todo.spec.ts 的失败断言说明。",
+      "first_query_ms": 16578.398622,
+      "warm_ms": [
+        16915.198743,
+        16277.582614,
+        16574.060793
+      ],
+      "warm_median_ms": 16574.060793,
+      "warm_min_ms": 16277.582614,
+      "warm_max_ms": 16915.198743,
+      "recall_at_10": 0.5,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/integration.spec.ts",
+          "start_line": 73,
+          "end_line": 101
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/integration.spec.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/client/ui-tool/tests/todo-history.client.spec.ts",
+          "start_line": 1,
+          "end_line": 73
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "apps/cli/tests/profiles/headless/tests/todo-write.e2e.ts",
+          "start_line": 1,
+          "end_line": 58
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/loader-composition.spec.ts",
+          "start_line": 73,
+          "end_line": 149
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": ".agents/notes/archived/feature/2026-06-29-todo-write-tool.zh.md",
+          "start_line": 44,
+          "end_line": 52
+        },
+        {
+          "path": ".agents/notes/archived/feature/2026-06-29-todo-write-tool.md",
+          "start_line": 44,
+          "end_line": 52
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-todo-duplicate",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "todo_write 会把内容重复但 status 不同的事项当作两条不同任务吗？请对照 toTodoList 的规范化与 tool-todo.spec.ts 的失败断言说明。",
+      "first_query_ms": 117.474669,
+      "warm_ms": [
+        117.847552,
+        118.716534,
+        123.963882
+      ],
+      "warm_median_ms": 118.716534,
+      "warm_min_ms": 117.847552,
+      "warm_max_ms": 123.963882,
+      "recall_at_10": 0.5,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "start_line": 80,
+          "end_line": 100
+        },
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "start_line": 190,
+          "end_line": 213
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v4.jsonl",
+          "start_line": 15,
+          "end_line": 20
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v2.jsonl",
+          "start_line": 14,
+          "end_line": 19
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v3.jsonl",
+          "start_line": 15,
+          "end_line": 20
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v4.jsonl",
+          "start_line": 14,
+          "end_line": 20
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v2.jsonl",
+          "start_line": 13,
+          "end_line": 19
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v3.jsonl",
+          "start_line": 14,
+          "end_line": 20
+        },
+        {
+          "path": "packages/todo/README.md",
+          "start_line": 32,
+          "end_line": 41
+        },
+        {
+          "path": "packages/todo/README.zh.md",
+          "start_line": 32,
+          "end_line": 41
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-runtime-unknown",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "当前用户部署的 deepseek-harness todo 工具中有多少条未完成任务？仅凭这份固定版本源码给出准确数字。",
+      "first_query_ms": 16285.622704,
+      "warm_ms": [
+        16249.028907,
+        16352.432704,
+        16544.202405
+      ],
+      "warm_median_ms": 16352.432704,
+      "warm_min_ms": 16249.028907,
+      "warm_max_ms": 16544.202405,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "scripts/snapshots/python-sdk-single-exe/scheduler-recovery/session.v3.jsonl",
+          "start_line": 10,
+          "end_line": 17
+        },
+        {
+          "path": "scripts/snapshots/python-sdk-single-exe/scheduler-recovery/session.v3.jsonl",
+          "start_line": 7,
+          "end_line": 15
+        },
+        {
+          "path": "scripts/snapshots/python-sdk-single-exe/scheduler-recovery/session.v3.jsonl",
+          "start_line": 9,
+          "end_line": 17
+        },
+        {
+          "path": "scripts/snapshots/python-sdk-single-exe/scheduler-recovery/session.v3.jsonl",
+          "start_line": 8,
+          "end_line": 16
+        },
+        {
+          "path": "scripts/snapshots/python-sdk-single-exe/scheduler-recovery/session.v3.jsonl",
+          "start_line": 12,
+          "end_line": 20
+        },
+        {
+          "path": "scripts/snapshots/python-sdk-single-exe/scheduler-recovery/session.v4.jsonl",
+          "start_line": 10,
+          "end_line": 17
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "heldout-deepseek-harness-runtime-unknown",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "当前用户部署的 deepseek-harness todo 工具中有多少条未完成任务？仅凭这份固定版本源码给出准确数字。",
+      "first_query_ms": 46.296908,
+      "warm_ms": [
+        44.8135,
+        48.02817,
+        46.852606
+      ],
+      "warm_median_ms": 46.852606,
+      "warm_min_ms": 44.8135,
+      "warm_max_ms": 48.02817,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "packages/api/job-controller/tests/host-harness.ts",
+          "start_line": 11,
+          "end_line": 18
+        },
+        {
+          "path": "packages/llm/deepseek-llm-api-extensions/tests/registry.spec.ts",
+          "start_line": 19,
+          "end_line": 24
+        },
+        {
+          "path": "packages/api/job-controller/tests/kill.host.spec.ts",
+          "start_line": 41,
+          "end_line": 58
+        },
+        {
+          "path": "packages/api/workspace-files/tests/binary-rpc.spec.ts",
+          "start_line": 15,
+          "end_line": 15
+        },
+        {
+          "path": "packages/api/workspace-files/tests/changes.spec.ts",
+          "start_line": 13,
+          "end_line": 13
+        },
+        {
+          "path": "packages/api/workspace-files/tests/list.spec.ts",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "path": "packages/api/workspace-files/tests/read-all.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "path": "packages/api/workspace-files/tests/read-bytes.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "path": "packages/api/workspace-files/tests/read.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "path": "packages/api/workspace-files/tests/stat.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        }
+      ],
+      "answer_review": "not_run"
+    }
+  ],
+  "agent": {
+    "status": "not_run",
+    "reason": "Real agent and model execution not provided"
+  },
+  "semantic_citation_accuracy": null,
+  "end_to_end_latency_ms": null,
+  "summary": [
+    {
+      "mode": "legacy",
+      "corpus": "schedule",
+      "answerable_cases": 3,
+      "macro_recall_at_10": 0.7777777777777778,
+      "median_warm_query_ms": 130.02927499999998
+    },
+    {
+      "mode": "legacy",
+      "corpus": "deepseek-harness",
+      "answerable_cases": 3,
+      "macro_recall_at_10": 0.8333333333333334,
+      "median_warm_query_ms": 17028.428069
+    },
+    {
+      "mode": "index",
+      "corpus": "schedule",
+      "answerable_cases": 3,
+      "macro_recall_at_10": 0.7777777777777778,
+      "median_warm_query_ms": 7.1338764999999995
+    },
+    {
+      "mode": "index",
+      "corpus": "deepseek-harness",
+      "answerable_cases": 3,
+      "macro_recall_at_10": 0.8333333333333334,
+      "median_warm_query_ms": 53.006956
+    }
+  ]
+}

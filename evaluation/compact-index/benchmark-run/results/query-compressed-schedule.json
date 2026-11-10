@@ -1,0 +1,1090 @@
+{
+  "mode": "compressed",
+  "corpus": "schedule",
+  "phase": "query",
+  "pid": 23,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu": "",
+  "baseline_rss_kib": 17376,
+  "model_calls": 0,
+  "os_cache": "not flushed; process-cold only",
+  "code_sha256": {
+    "retrieval_index.py": "ff4d04bbab578434ddf1f7ed3ee649a4bf42232ec6fe4e6015cab8ec8bd66220",
+    "retrieval.py": "93edacb57de6c5a555343cfebb8123e62acf3c803de7cb21f5d4d94984da2a90",
+    "model.py": "f7655d07e006bd86717c8bb9a55e249a9daf1feb28c41d9d6f47c94c406468da",
+    "typescript_index.py": "fc5bda9083762783f224dcac0ba85cb5f3875643077fbf3ae3b90bdac9d0ccc7"
+  },
+  "case_sha256": {
+    "development": "f5f9174f0bdca1d9729db7aee738e4a6e4ed177907789106007f008ee468e458",
+    "frozen_heldout": "940ce7cfb4a8badc768d3eec303316d204dce617c156ef4bf5d62c094912aecc"
+  },
+  "source_load_initial_ms": 0.4802729999937583,
+  "loaded_rss_kib": 17832,
+  "results": [
+    {
+      "id": "schedule-entry-periodic",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 13.038148999953592,
+        "bound_ms": 0.5428670000355851,
+        "total_ms": 13.581015999989177
+      },
+      "warm": [
+        {
+          "engine_ms": 11.893629000041983,
+          "bound_ms": 0.1664100000198232,
+          "total_ms": 12.060039000061806
+        },
+        {
+          "engine_ms": 14.054268999984743,
+          "bound_ms": 0.27470400004858675,
+          "total_ms": 14.32897300003333
+        },
+        {
+          "engine_ms": 7.922442999984014,
+          "bound_ms": 0.16095199998744647,
+          "total_ms": 8.08339499997146
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 831,
+          "end_line": 842
+        }
+      ],
+      "result_sha256": "aaa06272c9eda1a40eba40e6c45747947f4a955bc86f56774d45771cab86204c",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.35714799992092594,
+          "fingerprint_ms": 0.1428450000275916,
+          "engine_ms": 8.281214000021464,
+          "bound_ms": 0.1643670000248676,
+          "total_ms": 8.94557399999485
+        },
+        {
+          "source_load_ms": 0.2711079999926369,
+          "fingerprint_ms": 0.14185400004862458,
+          "engine_ms": 7.779436999953759,
+          "bound_ms": 0.16634099995371798,
+          "total_ms": 8.358739999948739
+        },
+        {
+          "source_load_ms": 0.2396009999756643,
+          "fingerprint_ms": 0.1829760000191527,
+          "engine_ms": 7.983404000015071,
+          "bound_ms": 0.1836169999478443,
+          "total_ms": 8.589597999957732
+        }
+      ]
+    },
+    {
+      "id": "schedule-qualified-method",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 14.557346999936271,
+        "bound_ms": 0.29171900007440854,
+        "total_ms": 14.84906600001068
+      },
+      "warm": [
+        {
+          "engine_ms": 12.119944999994914,
+          "bound_ms": 0.2816140000732048,
+          "total_ms": 12.401559000068119
+        },
+        {
+          "engine_ms": 12.734421000004659,
+          "bound_ms": 0.29304199995294766,
+          "total_ms": 13.027462999957606
+        },
+        {
+          "engine_ms": 10.436320000053456,
+          "bound_ms": 0.27310199993735296,
+          "total_ms": 10.70942199999081
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "README.rst",
+          "start_line": 1,
+          "end_line": 71
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 79,
+          "end_line": 85
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        }
+      ],
+      "result_sha256": "1793c6aa8ca6e439ac7c8f19fba186e3d3d6901b1b277fa55cda6c095a9f7f89",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.42684300001383235,
+          "fingerprint_ms": 0.14473800001724157,
+          "engine_ms": 9.605718999978308,
+          "bound_ms": 0.27759800002513657,
+          "total_ms": 10.454898000034518
+        },
+        {
+          "source_load_ms": 0.4490860000032626,
+          "fingerprint_ms": 0.1443580000568545,
+          "engine_ms": 12.165273999926285,
+          "bound_ms": 0.29862899998533976,
+          "total_ms": 13.057346999971742
+        },
+        {
+          "source_load_ms": 0.482277000060094,
+          "fingerprint_ms": 0.1642769999534721,
+          "engine_ms": 9.533740000051694,
+          "bound_ms": 0.27607499998794083,
+          "total_ms": 10.4563690000532
+        }
+      ]
+    },
+    {
+      "id": "schedule-registration",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 11.460031000069648,
+        "bound_ms": 0.32587100008640846,
+        "total_ms": 11.785902000156057
+      },
+      "warm": [
+        {
+          "engine_ms": 12.150741000027665,
+          "bound_ms": 0.2582289999963905,
+          "total_ms": 12.408970000024055
+        },
+        {
+          "engine_ms": 9.790196000039941,
+          "bound_ms": 0.2564059999485835,
+          "total_ms": 10.046601999988525
+        },
+        {
+          "engine_ms": 10.03990200001681,
+          "bound_ms": 0.25152900002467504,
+          "total_ms": 10.291431000041484
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 53,
+          "end_line": 56
+        },
+        {
+          "path": "README.rst",
+          "start_line": 1,
+          "end_line": 71
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "HISTORY.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120
+        }
+      ],
+      "result_sha256": "91f897d42de64008a9a172809ed80c85ca289005a1f4cf0150aea6c7f47e290c",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.37852000002658315,
+          "fingerprint_ms": 0.1430649999747402,
+          "engine_ms": 15.186705000019174,
+          "bound_ms": 0.27863900004376774,
+          "total_ms": 15.986929000064265
+        },
+        {
+          "source_load_ms": 0.3459409999777563,
+          "fingerprint_ms": 0.16921500002808898,
+          "engine_ms": 8.26498799995079,
+          "bound_ms": 0.25810900001488335,
+          "total_ms": 9.038252999971519
+        },
+        {
+          "source_load_ms": 0.2686149999817644,
+          "fingerprint_ms": 0.13859800003501732,
+          "engine_ms": 7.924516999992193,
+          "bound_ms": 0.2586299999620678,
+          "total_ms": 8.590359999971042
+        }
+      ]
+    },
+    {
+      "id": "schedule-follow-up",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 8.616667999945093,
+        "bound_ms": 0.19184899997526372,
+        "total_ms": 8.808516999920357
+      },
+      "warm": [
+        {
+          "engine_ms": 8.107121000080042,
+          "bound_ms": 0.16368700005386927,
+          "total_ms": 8.270808000133911
+        },
+        {
+          "engine_ms": 7.97959900000933,
+          "bound_ms": 0.1774470000555084,
+          "total_ms": 8.157046000064838
+        },
+        {
+          "engine_ms": 8.11356099995919,
+          "bound_ms": 0.16417699998783064,
+          "total_ms": 8.277737999947021
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 831,
+          "end_line": 842
+        }
+      ],
+      "result_sha256": "e4680cc6885aeb7610e3b3b928a65b7b130d1db00d18fa23b490565d0ada25bd",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.373332000094706,
+          "fingerprint_ms": 0.14357599991399184,
+          "engine_ms": 9.989765999989686,
+          "bound_ms": 0.16660100004628475,
+          "total_ms": 10.673275000044669
+        },
+        {
+          "source_load_ms": 0.44128400008958124,
+          "fingerprint_ms": 0.14801299994360306,
+          "engine_ms": 10.71118300001217,
+          "bound_ms": 0.1748839999891061,
+          "total_ms": 11.47536400003446
+        },
+        {
+          "source_load_ms": 0.5033080000202972,
+          "fingerprint_ms": 0.1449480000701442,
+          "engine_ms": 10.45466799996575,
+          "bound_ms": 0.21468299996740825,
+          "total_ms": 11.3176070000236
+        }
+      ]
+    },
+    {
+      "id": "schedule-execution",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 9.266186999980164,
+        "bound_ms": 0.2832659999967291,
+        "total_ms": 9.549452999976893
+      },
+      "warm": [
+        {
+          "engine_ms": 9.311185000001387,
+          "bound_ms": 0.28487999998105806,
+          "total_ms": 9.596064999982445
+        },
+        {
+          "engine_ms": 10.419137999974737,
+          "bound_ms": 0.4158959999358558,
+          "total_ms": 10.835033999910593
+        },
+        {
+          "engine_ms": 10.844614999996338,
+          "bound_ms": 0.44421899997360015,
+          "total_ms": 11.288833999969938
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "README.rst",
+          "start_line": 1,
+          "end_line": 71
+        }
+      ],
+      "result_sha256": "e373706e1fa27e32cec2df18146a2107ea7dbc67825cc8acbbd85ee84647a5db",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.4857320000155596,
+          "fingerprint_ms": 0.1480529999753344,
+          "engine_ms": 18.15298199994686,
+          "bound_ms": 0.2822050000759191,
+          "total_ms": 19.068972000013673
+        },
+        {
+          "source_load_ms": 0.3150950000190278,
+          "fingerprint_ms": 0.14242399993236177,
+          "engine_ms": 7.824195000011969,
+          "bound_ms": 0.3553950000423356,
+          "total_ms": 8.637109000005694
+        },
+        {
+          "source_load_ms": 0.24274600002627267,
+          "fingerprint_ms": 0.14297500001703156,
+          "engine_ms": 7.675852000033956,
+          "bound_ms": 0.2653199999258504,
+          "total_ms": 8.32689300000311
+        }
+      ]
+    },
+    {
+      "id": "schedule-missing-database",
+      "suite": "development",
+      "answerable": false,
+      "first_query": {
+        "engine_ms": 7.269149000080688,
+        "bound_ms": 0.28915600000800623,
+        "total_ms": 7.558305000088694
+      },
+      "warm": [
+        {
+          "engine_ms": 10.994084000003568,
+          "bound_ms": 0.6136439999409049,
+          "total_ms": 11.607727999944473
+        },
+        {
+          "engine_ms": 10.72841999996399,
+          "bound_ms": 0.30220500002542394,
+          "total_ms": 11.030624999989413
+        },
+        {
+          "engine_ms": 9.754350999969574,
+          "bound_ms": 0.36234599997442274,
+          "total_ms": 10.116696999943997
+        }
+      ],
+      "recall_at_10": null,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1591,
+          "end_line": 1599
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        }
+      ],
+      "result_sha256": "72c82f2ef12a66d558d3a5d42ea26642c8fefd789cb82b685b193b49446f3c90",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.3918699999303499,
+          "fingerprint_ms": 0.14579000003323017,
+          "engine_ms": 8.098286999938864,
+          "bound_ms": 0.7016570000359934,
+          "total_ms": 9.337603999938437
+        },
+        {
+          "source_load_ms": 0.430167999979858,
+          "fingerprint_ms": 0.17133800008650724,
+          "engine_ms": 11.57718299998578,
+          "bound_ms": 2.341626999964319,
+          "total_ms": 14.520316000016464
+        },
+        {
+          "source_load_ms": 0.6184810000604557,
+          "fingerprint_ms": 0.15005599993855867,
+          "engine_ms": 12.955373000067993,
+          "bound_ms": 0.3476139999065708,
+          "total_ms": 14.071523999973579
+        }
+      ]
+    },
+    {
+      "id": "heldout-schedule-cancel-isolation",
+      "suite": "frozen_heldout",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 14.549179000027834,
+        "bound_ms": 0.24642099992888689,
+        "total_ms": 14.795599999956721
+      },
+      "warm": [
+        {
+          "engine_ms": 13.034802999982276,
+          "bound_ms": 0.2486749999661697,
+          "total_ms": 13.283477999948445
+        },
+        {
+          "engine_ms": 11.922598000069229,
+          "bound_ms": 0.3281949999518474,
+          "total_ms": 12.250793000021076
+        },
+        {
+          "engine_ms": 12.455799999997907,
+          "bound_ms": 0.24917600001117535,
+          "total_ms": 12.704976000009083
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1503,
+          "end_line": 1503
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 71,
+          "end_line": 76
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1504,
+          "end_line": 1505
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1506,
+          "end_line": 1523
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        }
+      ],
+      "result_sha256": "aae379fc8689ec281b16ad178f097f01466cdf9b5710d526076d082ff59f22c3",
+      "integrated_components": [
+        {
+          "source_load_ms": 1.469924000048195,
+          "fingerprint_ms": 0.14768300002288015,
+          "engine_ms": 9.458669999958147,
+          "bound_ms": 0.2913289999924018,
+          "total_ms": 11.367606000021624
+        },
+        {
+          "source_load_ms": 0.2979390000064086,
+          "fingerprint_ms": 0.14224400001694448,
+          "engine_ms": 9.069500999999036,
+          "bound_ms": 0.31155900001067494,
+          "total_ms": 9.821243000033064
+        },
+        {
+          "source_load_ms": 0.33917099995051103,
+          "fingerprint_ms": 0.1404619999902934,
+          "engine_ms": 8.326901000032194,
+          "bound_ms": 0.23318199998811906,
+          "total_ms": 9.039715999961118
+        }
+      ]
+    },
+    {
+      "id": "heldout-schedule-exception-propagation",
+      "suite": "frozen_heldout",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 8.463418000019374,
+        "bound_ms": 0.3900670000120954,
+        "total_ms": 8.853485000031469
+      },
+      "warm": [
+        {
+          "engine_ms": 8.049875000097018,
+          "bound_ms": 0.33747800000583084,
+          "total_ms": 8.387353000102848
+        },
+        {
+          "engine_ms": 7.8240050000886185,
+          "bound_ms": 0.33203999998931977,
+          "total_ms": 8.156045000077938
+        },
+        {
+          "engine_ms": 8.653944000002411,
+          "bound_ms": 0.3386309999768855,
+          "total_ms": 8.992574999979297
+        }
+      ],
+      "recall_at_10": 0.3333333333333333,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 39,
+          "end_line": 43
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        }
+      ],
+      "result_sha256": "dbaa4504f6a590eabace440dd89f21f63f9c86568feca60d3e1ee5f15316aea5",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.3112180000925946,
+          "fingerprint_ms": 0.1679329999433321,
+          "engine_ms": 8.123936000060894,
+          "bound_ms": 0.3899280000041472,
+          "total_ms": 8.993015000100968
+        },
+        {
+          "source_load_ms": 0.20680200009337568,
+          "fingerprint_ms": 0.1354639999817664,
+          "engine_ms": 9.590075000005527,
+          "bound_ms": 0.36829499993018544,
+          "total_ms": 10.300636000010854
+        },
+        {
+          "source_load_ms": 0.32054199994036026,
+          "fingerprint_ms": 0.14342600002237305,
+          "engine_ms": 8.79878299997472,
+          "bound_ms": 0.36213600003520696,
+          "total_ms": 9.62488699997266
+        }
+      ]
+    },
+    {
+      "id": "heldout-schedule-parallel-policy",
+      "suite": "frozen_heldout",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 10.061113999995541,
+        "bound_ms": 0.46299699999963195,
+        "total_ms": 10.524110999995173
+      },
+      "warm": [
+        {
+          "engine_ms": 8.784280999975635,
+          "bound_ms": 0.3813949999766919,
+          "total_ms": 9.165675999952327
+        },
+        {
+          "engine_ms": 10.047012999962135,
+          "bound_ms": 0.36947700004930084,
+          "total_ms": 10.416490000011436
+        },
+        {
+          "engine_ms": 10.139662000028693,
+          "bound_ms": 0.4403330000286587,
+          "total_ms": 10.579995000057352
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "HISTORY.rst",
+          "start_line": 145,
+          "end_line": 184
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        }
+      ],
+      "result_sha256": "44b9bebc4b821476ad827d41858737bb7ad23379c0bc652204ffce60d71ba20e",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.3984499999205582,
+          "fingerprint_ms": 0.1417130000618272,
+          "engine_ms": 10.172070999942662,
+          "bound_ms": 0.3980600000659251,
+          "total_ms": 11.110293999990972
+        },
+        {
+          "source_load_ms": 0.22565000006125047,
+          "fingerprint_ms": 0.13798700001643738,
+          "engine_ms": 9.36087000002317,
+          "bound_ms": 0.4024859999844921,
+          "total_ms": 10.12699300008535
+        },
+        {
+          "source_load_ms": 0.2411529999335471,
+          "fingerprint_ms": 0.13558400007696036,
+          "engine_ms": 8.590559999902325,
+          "bound_ms": 0.3557860000000801,
+          "total_ms": 9.323082999912913
+        }
+      ]
+    },
+    {
+      "id": "heldout-schedule-runtime-unknown",
+      "suite": "frozen_heldout",
+      "answerable": false,
+      "first_query": {
+        "engine_ms": 7.787798999970619,
+        "bound_ms": 0.2820439999595692,
+        "total_ms": 8.069842999930188
+      },
+      "warm": [
+        {
+          "engine_ms": 7.805646999941018,
+          "bound_ms": 0.2838580001025548,
+          "total_ms": 8.089505000043573
+        },
+        {
+          "engine_ms": 8.40541000002304,
+          "bound_ms": 0.28069299992239394,
+          "total_ms": 8.686102999945433
+        },
+        {
+          "engine_ms": 7.706928000061453,
+          "bound_ms": 0.26911600002677005,
+          "total_ms": 7.976044000088223
+        }
+      ],
+      "recall_at_10": null,
+      "chunks": [
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1438,
+          "end_line": 1451
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 33,
+          "end_line": 36
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 39,
+          "end_line": 43
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 312,
+          "end_line": 388
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        }
+      ],
+      "result_sha256": "30d80b6e05b045c601a9d41079c48097faea3d56910647f20637527fa4362b24",
+      "integrated_components": [
+        {
+          "source_load_ms": 0.23781799995958863,
+          "fingerprint_ms": 0.15212899995731277,
+          "engine_ms": 11.838126000043303,
+          "bound_ms": 0.33477399995263113,
+          "total_ms": 12.562846999912836
+        },
+        {
+          "source_load_ms": 0.39233100005731103,
+          "fingerprint_ms": 0.1663799999960247,
+          "engine_ms": 10.986169000034351,
+          "bound_ms": 0.3184390000114945,
+          "total_ms": 11.863319000099182
+        },
+        {
+          "source_load_ms": 0.37273099997037207,
+          "fingerprint_ms": 0.1455899999882604,
+          "engine_ms": 12.624795000078848,
+          "bound_ms": 2.7844640000012078,
+          "total_ms": 15.927580000038688
+        }
+      ]
+    }
+  ],
+  "after_query_rss_kib": 19572,
+  "query_peak_rss_kib": 19684,
+  "idle_rss_kib": 19512,
+  "summary": [
+    {
+      "suite": "development",
+      "case_count": 6,
+      "answerable_count": 5,
+      "macro_recall_at_10": 1.0,
+      "warm_engine_median_ms": 10.573778999969363,
+      "warm_bounded_median_ms": 10.932829499950003,
+      "integrated_component_median_ms": 9.74731100001236
+    },
+    {
+      "suite": "frozen_heldout",
+      "case_count": 4,
+      "answerable_count": 3,
+      "macro_recall_at_10": 0.7777777777777778,
+      "warm_engine_median_ms": 9.048444000029576,
+      "warm_bounded_median_ms": 9.401921500057142,
+      "integrated_component_median_ms": 9.974118000059207
+    }
+  ]
+}

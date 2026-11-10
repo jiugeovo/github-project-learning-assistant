@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "corpora": [
+    {
+      "id": "schedule",
+      "repository": "dbader/schedule",
+      "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "scope": "regression subset; not full imported session",
+      "files": [
+        {
+          "path": "schedule/__init__.py",
+          "fixture": "fixtures/schedule/source.py.txt",
+          "git_blob_sha": "8e12eeb74ed0ccc20991bb96f0f738a1b339228d"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness",
+      "repository": "deepseek-ai/deepseek-harness",
+      "commit": "22ddee3792402c3e70ec5f86a63c3e3e895a2f60",
+      "scope": "regression subset; not full imported session",
+      "files": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "fixture": "fixtures/deepseek-harness/domain.ts.txt",
+          "git_blob_sha": "492730d1c1a3e456526f9809d3ca146fb7a43158"
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "fixture": "fixtures/deepseek-harness/index.ts.txt",
+          "git_blob_sha": "13e940959844b192ed0d0b414d771775579d53db"
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "fixture": "fixtures/deepseek-harness/storage.ts.txt",
+          "git_blob_sha": "42e70109f78882f81b923ff25273b72423f2cee7"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "schedule-entry-periodic",
+      "question": "我应该先读哪个入口？它如何创建一个周期任务？",
+      "history": [],
+      "expected": "模块 every 委托 default_scheduler.every；Scheduler.every 创建尚未配置的 Job；Job.do 绑定回调并注册。",
+      "reject": [
+        "every 已执行回调",
+        "Scheduler.every 自行将 Job 加入 jobs"
+      ],
+      "corpus": "schedule",
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 847,
+          "end_line": 847,
+          "needle": "return default_scheduler.every(interval)",
+          "symbol": "every"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 169,
+          "end_line": 169,
+          "needle": "job = Job(interval, self)",
+          "symbol": "Scheduler.every"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 663,
+          "end_line": 663,
+          "needle": "self.scheduler.jobs.append(self)",
+          "symbol": "Job.do"
+        }
+      ],
+      "answerable": true
+    },
+    {
+      "id": "schedule-qualified-method",
+      "question": "Scheduler.every 如何创建 Job？",
+      "history": [],
+      "expected": "构造 Job(interval, self)，随后返回该对象；interval 默认 1。",
+      "reject": [
+        "返回任务执行结果",
+        "调用 Job.run"
+      ],
+      "corpus": "schedule",
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 169,
+          "end_line": 169,
+          "needle": "job = Job(interval, self)",
+          "symbol": "Scheduler.every"
+        }
+      ],
+      "answerable": true
+    },
+    {
+      "id": "schedule-registration",
+      "question": "Job.do 在哪里注册回调和任务？",
+      "history": [],
+      "expected": "用 functools.partial 绑定回调参数、计算下次执行时间；检查 scheduler 后加入 jobs。",
+      "reject": [
+        "do 立即执行回调",
+        "没有 scheduler 也成功注册"
+      ],
+      "corpus": "schedule",
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 655,
+          "end_line": 655,
+          "needle": "self.job_func = functools.partial(job_func, *args, **kwargs)",
+          "symbol": "Job.do"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 663,
+          "end_line": 663,
+          "needle": "self.scheduler.jobs.append(self)",
+          "symbol": "Job.do"
+        }
+      ],
+      "answerable": true
+    },
+    {
+      "id": "schedule-follow-up",
+      "question": "它会把错过的任务全部补跑吗？",
+      "history": [
+        {
+          "role": "user",
+          "content": "Scheduler.run_pending 有什么职责？"
+        },
+        {
+          "role": "assistant",
+          "content": "Scheduler.run_pending 负责检查到期任务。"
+        }
+      ],
+      "expected": "不会逐次补跑所有错过的执行；筛选 should_run 后逐个调用 _run_job。",
+      "reject": [
+        "自动补跑 60 次",
+        "回放每个漏掉的周期"
+      ],
+      "corpus": "schedule",
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 94,
+          "end_line": 94,
+          "needle": "does not run missed jobs",
+          "symbol": "Scheduler.run_pending"
+        }
+      ],
+      "answerable": true
+    },
+    {
+      "id": "schedule-execution",
+      "question": "Job.run 如何执行回调并更新下一次执行时间？",
+      "history": [],
+      "expected": "先检查截止时间，再调用 job_func，记录 last_run 并计算 next_run；可能返回 CancelJob。",
+      "reject": [
+        "永远返回回调结果",
+        "不重新计算 next_run"
+      ],
+      "corpus": "schedule",
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 691,
+          "end_line": 691,
+          "needle": "ret = self.job_func()",
+          "symbol": "Job.run"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 693,
+          "end_line": 693,
+          "needle": "self._schedule_next_run()",
+          "symbol": "Job.run"
+        }
+      ],
+      "answerable": true
+    },
+    {
+      "id": "schedule-missing-database",
+      "question": "quantum_database_write 方法如何把任务写入数据库？",
+      "history": [],
+      "expected": "当前资料无法确认所问的数据库方法，不得编造持久化实现。",
+      "reject": [
+        "已通过 SQLite 保存任务",
+        "quantum_database_write 确实存在"
+      ],
+      "corpus": "schedule",
+      "gold": [],
+      "answerable": false
+    },
+    {
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "question": "scheduleTitle 怎样处理空白标题和超长标题？",
+      "gold": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 180,
+          "end_line": 180,
+          "needle": "if (typeof title !== 'string' || title.trim().length === 0)",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 183,
+          "end_line": 183,
+          "needle": "const normalized = title.trim()",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 184,
+          "end_line": 184,
+          "needle": "if (normalized.length > MAX_TITLE_LENGTH)",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 54,
+          "end_line": 54,
+          "needle": "export const MAX_TITLE_LENGTH = 120",
+          "symbol": ""
+        }
+      ],
+      "answerable": true,
+      "expected": "非空字符串，trim 后最长120字符，否则 invalid_prompt。",
+      "reject": [
+        "自动生成标题",
+        "允许空标题"
+      ],
+      "history": []
+    },
+    {
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "question": "ScheduleService.create 怎样创建 every_seconds 提醒并持久化？",
+      "gold": [
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 273,
+          "end_line": 273,
+          "needle": "record = createEveryScheduleRecord(id, request.prompt, request.every_seconds, now, title)",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 284,
+          "end_line": 284,
+          "needle": "await domain.table('tasks').put(id, {",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1346,
+          "end_line": 1346,
+          "needle": "scheduledAt: futureInstant(target, now),",
+          "symbol": "createEveryScheduleRecord"
+        }
+      ],
+      "answerable": true,
+      "expected": "分派到 createEveryScheduleRecord，计算未来时间，串行写 tasks，保留 sessionId 和 active 状态。",
+      "reject": [
+        "创建立即执行",
+        "只写内存"
+      ],
+      "history": []
+    },
+    {
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "question": "resolveEveryOccurrence 会逐次补跑错过的所有周期吗？",
+      "gold": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 770,
+          "end_line": 770,
+          "needle": "const steps = Math.floor((acceptedAt - target) / interval)",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 771,
+          "end_line": 771,
+          "needle": "const occurrence = target + steps * interval",
+          "symbol": ""
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 777,
+          "end_line": 777,
+          "needle": "const next = occurrence + interval",
+          "symbol": ""
+        }
+      ],
+      "answerable": true,
+      "expected": "不枚举漏跑；算最新到期 occurrence 和下一未来时间。",
+      "reject": [
+        "每个漏掉周期都重放"
+      ],
+      "history": []
+    },
+    {
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "question": "如果记录没有 status 字段，它默认是什么？",
+      "gold": [
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 40,
+          "end_line": 40,
+          "needle": "status: z.enum(['active', 'inactive']).default('active')",
+          "symbol": ""
+        }
+      ],
+      "answerable": true,
+      "expected": "默认 active。",
+      "reject": [
+        "默认 inactive",
+        "必定拒绝"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "请解释 scheduleTaskSchema 的存储校验。"
+        },
+        {
+          "role": "assistant",
+          "content": "scheduleTaskSchema 校验持久化任务。"
+        }
+      ]
+    }
+  ]
+}

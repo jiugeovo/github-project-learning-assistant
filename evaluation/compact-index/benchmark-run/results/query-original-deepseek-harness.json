@@ -1,0 +1,882 @@
+{
+  "mode": "original",
+  "corpus": "deepseek-harness",
+  "phase": "query",
+  "pid": 11,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu": "",
+  "baseline_rss_kib": 17372,
+  "model_calls": 0,
+  "os_cache": "not flushed; process-cold only",
+  "code_sha256": {
+    "retrieval_index.py": "970a4570068e8e43c78f09e0f19e87209093f924d61de4715913b0d026ab555e",
+    "retrieval.py": "93edacb57de6c5a555343cfebb8123e62acf3c803de7cb21f5d4d94984da2a90",
+    "model.py": "f7655d07e006bd86717c8bb9a55e249a9daf1feb28c41d9d6f47c94c406468da",
+    "typescript_index.py": "fc5bda9083762783f224dcac0ba85cb5f3875643077fbf3ae3b90bdac9d0ccc7"
+  },
+  "case_sha256": {
+    "development": "f5f9174f0bdca1d9729db7aee738e4a6e4ed177907789106007f008ee468e458",
+    "frozen_heldout": "940ce7cfb4a8badc768d3eec303316d204dce617c156ef4bf5d62c094912aecc"
+  },
+  "source_load_initial_ms": 148.79533500004527,
+  "loaded_rss_kib": 213660,
+  "results": [
+    {
+      "id": "dsh-title-validation",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 19.886850999910166,
+        "bound_ms": 2.0440579999103647,
+        "total_ms": 21.93090899982053
+      },
+      "warm": [
+        {
+          "engine_ms": 18.361965000053715,
+          "bound_ms": 1.0774529999935112,
+          "total_ms": 19.439418000047226
+        },
+        {
+          "engine_ms": 17.531313000063165,
+          "bound_ms": 1.1536470000237387,
+          "total_ms": 18.684960000086903
+        },
+        {
+          "engine_ms": 20.498902000099406,
+          "bound_ms": 1.0525750000169865,
+          "total_ms": 21.551477000116392
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 171,
+          "end_line": 188
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/ScheduleTaskTabTitle.tsx",
+          "start_line": 18,
+          "end_line": 21
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/ScheduleTaskTabTitle.tsx",
+          "start_line": 23,
+          "end_line": 39
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/ScheduleTaskTabTitle.tsx",
+          "start_line": 1,
+          "end_line": 17
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 168,
+          "end_line": 169
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 84,
+          "end_line": 96
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 53,
+          "end_line": 54
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/schedule-format.ts",
+          "start_line": 69,
+          "end_line": 81
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 427,
+          "end_line": 447
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1246,
+          "end_line": 1274
+        }
+      ],
+      "result_sha256": "de09270c5c04f83ddddebb8859da509f9694415f7d9b66e006e4f4ccf9f1469a",
+      "integrated_components": [
+        {
+          "source_load_ms": 107.37037599994892,
+          "fingerprint_ms": 150.01436000000012,
+          "engine_ms": 20.982110999966608,
+          "bound_ms": 2.7604770000380086,
+          "total_ms": 281.12732399995366
+        },
+        {
+          "source_load_ms": 110.5407870001045,
+          "fingerprint_ms": 179.20030599998427,
+          "engine_ms": 19.575301999907424,
+          "bound_ms": 1.9828570000299806,
+          "total_ms": 311.2992520000262
+        },
+        {
+          "source_load_ms": 101.58599500005039,
+          "fingerprint_ms": 150.08418100001109,
+          "engine_ms": 19.293266999966363,
+          "bound_ms": 3.839131999939127,
+          "total_ms": 274.80257499996696
+        }
+      ]
+    },
+    {
+      "id": "dsh-create-persist",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 40.12593200002357,
+        "bound_ms": 2.072891000011623,
+        "total_ms": 42.19882300003519
+      },
+      "warm": [
+        {
+          "engine_ms": 35.98300200007998,
+          "bound_ms": 1.4692830000058166,
+          "total_ms": 37.452285000085794
+        },
+        {
+          "engine_ms": 36.56989600006,
+          "bound_ms": 1.7529199999444245,
+          "total_ms": 38.32281600000442
+        },
+        {
+          "engine_ms": 39.16765999997551,
+          "bound_ms": 2.370609999957196,
+          "total_ms": 41.53826999993271
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 241,
+          "end_line": 291
+        },
+        {
+          "path": "packages/schedule/tool-schedule/src/index.ts",
+          "start_line": 302,
+          "end_line": 353
+        },
+        {
+          "path": "packages/schedule/tool-schedule/src/index.ts",
+          "start_line": 255,
+          "end_line": 300
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1309,
+          "end_line": 1348
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1211,
+          "end_line": 1244
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1437,
+          "end_line": 1468
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1350,
+          "end_line": 1381
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1403,
+          "end_line": 1435
+        },
+        {
+          "path": "packages/schedule/schedule/README.md",
+          "start_line": 24,
+          "end_line": 44
+        },
+        {
+          "path": "packages/schedule/schedule/src/update.ts",
+          "start_line": 78,
+          "end_line": 136
+        }
+      ],
+      "result_sha256": "bbf5c62a824e2cc2d33c76f8e4268b31adcb545d1777ae11c9959992c49d375e",
+      "integrated_components": [
+        {
+          "source_load_ms": 103.24214899992512,
+          "fingerprint_ms": 150.71573199998056,
+          "engine_ms": 34.89112900001601,
+          "bound_ms": 2.326433000007455,
+          "total_ms": 291.17544299992915
+        },
+        {
+          "source_load_ms": 113.6083610000469,
+          "fingerprint_ms": 160.72114600001441,
+          "engine_ms": 35.47382599992943,
+          "bound_ms": 2.2069039999905726,
+          "total_ms": 312.0102369999813
+        },
+        {
+          "source_load_ms": 98.48300200007998,
+          "fingerprint_ms": 143.49779099995885,
+          "engine_ms": 41.33320100004312,
+          "bound_ms": 2.775068999994801,
+          "total_ms": 286.08906300007675
+        }
+      ]
+    },
+    {
+      "id": "dsh-latest-only",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 23.895918999983223,
+        "bound_ms": 2.365101999998842,
+        "total_ms": 26.261020999982065
+      },
+      "warm": [
+        {
+          "engine_ms": 27.294876999917506,
+          "bound_ms": 1.3674499999751788,
+          "total_ms": 28.662326999892684
+        },
+        {
+          "engine_ms": 25.365081000018108,
+          "bound_ms": 1.3343189999659444,
+          "total_ms": 26.699399999984053
+        },
+        {
+          "engine_ms": 24.682182999981706,
+          "bound_ms": 1.4709259999108326,
+          "total_ms": 26.153108999892538
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 749,
+          "end_line": 785
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1085,
+          "end_line": 1098
+        },
+        {
+          "path": "packages/workflow/tool-workflow/README.zh.md",
+          "start_line": 40,
+          "end_line": 43
+        },
+        {
+          "path": "packages/schedule/schedule/tests/recurrence.spec.ts",
+          "start_line": 16,
+          "end_line": 55
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 69,
+          "end_line": 73
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 864,
+          "end_line": 879
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1059,
+          "end_line": 1074
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 900,
+          "end_line": 916
+        },
+        {
+          "path": "packages/schedule/schedule/tests/domain.spec.ts",
+          "start_line": 346,
+          "end_line": 425
+        },
+        {
+          "path": "packages/schedule/schedule/README.zh.md",
+          "start_line": 123,
+          "end_line": 126
+        }
+      ],
+      "result_sha256": "966570a3af432a9af5ba27635649bffb7100ae9e65cc3a6ada90fb87610ade76",
+      "integrated_components": [
+        {
+          "source_load_ms": 98.26950000001489,
+          "fingerprint_ms": 146.643379000011,
+          "engine_ms": 24.452806999988752,
+          "bound_ms": 2.257901000007223,
+          "total_ms": 271.62358700002187
+        },
+        {
+          "source_load_ms": 107.62716800002181,
+          "fingerprint_ms": 158.2784670000592,
+          "engine_ms": 26.01992799998243,
+          "bound_ms": 2.1885759999804577,
+          "total_ms": 294.1141390000439
+        },
+        {
+          "source_load_ms": 99.26643099993271,
+          "fingerprint_ms": 146.33299600006922,
+          "engine_ms": 26.925220999942212,
+          "bound_ms": 2.282057000002169,
+          "total_ms": 274.8067049999463
+        }
+      ]
+    },
+    {
+      "id": "dsh-storage-default",
+      "suite": "development",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 59.16011899989826,
+        "bound_ms": 4.070320999971955,
+        "total_ms": 63.230439999870214
+      },
+      "warm": [
+        {
+          "engine_ms": 58.8921459999483,
+          "bound_ms": 1.682442999936029,
+          "total_ms": 60.57458899988433
+        },
+        {
+          "engine_ms": 59.52734100003454,
+          "bound_ms": 2.038074999973105,
+          "total_ms": 61.565416000007644
+        },
+        {
+          "engine_ms": 52.80304400002933,
+          "bound_ms": 1.7753639999682491,
+          "total_ms": 54.57840799999758
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 36,
+          "end_line": 51
+        },
+        {
+          "path": ".github/issue-management/github.mjs",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": "packages/preset/agent-preset-registry/README.zh.md",
+          "start_line": 28,
+          "end_line": 50
+        },
+        {
+          "path": "packages/llm/llm-deepseek/README.zh.md",
+          "start_line": 113,
+          "end_line": 125
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 28,
+          "end_line": 34
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 22,
+          "end_line": 26
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 9,
+          "end_line": 16
+        },
+        {
+          "path": ".github/issue-management/README.zh.md",
+          "start_line": 53,
+          "end_line": 63
+        },
+        {
+          "path": "packages/subagent/subagent-codex/README.zh.md",
+          "start_line": 38,
+          "end_line": 56
+        },
+        {
+          "path": "packages/core/agent-loop/README.zh.md",
+          "start_line": 30,
+          "end_line": 58
+        }
+      ],
+      "result_sha256": "5bc6e39178b58a18e2a3975f49aeaa334236bcb3090757d413938d6ad5410066",
+      "integrated_components": [
+        {
+          "source_load_ms": 102.47095699992315,
+          "fingerprint_ms": 146.39463900005012,
+          "engine_ms": 48.74639499996647,
+          "bound_ms": 2.8389760000209208,
+          "total_ms": 300.45096699996066
+        },
+        {
+          "source_load_ms": 109.65538300001754,
+          "fingerprint_ms": 164.5976149999342,
+          "engine_ms": 50.41282399997726,
+          "bound_ms": 2.9205690000253526,
+          "total_ms": 327.58639099995435
+        },
+        {
+          "source_load_ms": 101.90217100000609,
+          "fingerprint_ms": 146.6416419999632,
+          "engine_ms": 46.734965000041484,
+          "bound_ms": 2.7689799999279785,
+          "total_ms": 298.04775799993877
+        }
+      ]
+    },
+    {
+      "id": "heldout-deepseek-harness-timeout-default-cap",
+      "suite": "frozen_heldout",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 58.978654999918945,
+        "bound_ms": 2.808780000009392,
+        "total_ms": 61.78743499992834
+      },
+      "warm": [
+        {
+          "engine_ms": 51.219999999943866,
+          "bound_ms": 1.9910789999357803,
+          "total_ms": 53.211078999879646
+        },
+        {
+          "engine_ms": 51.92151799997191,
+          "bound_ms": 4.502241000068352,
+          "total_ms": 56.42375900004026
+        },
+        {
+          "engine_ms": 53.36650799995368,
+          "bound_ms": 1.8437469999526002,
+          "total_ms": 55.21025499990628
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "packages/util/timeout/src/index.ts",
+          "start_line": 33,
+          "end_line": 55
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/util/timeout/README.zh.md",
+          "start_line": 30,
+          "end_line": 43
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/util/timeout/README.md",
+          "start_line": 30,
+          "end_line": 43
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 937,
+          "end_line": 1016
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 649,
+          "end_line": 728
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 793,
+          "end_line": 872
+        },
+        {
+          "path": ".github/review-ownership/check-approval.test.mjs",
+          "start_line": 1009,
+          "end_line": 1088
+        }
+      ],
+      "result_sha256": "b87c6289d25daa4055b174f3b9f023673fb9c3dfb3d95b4b95134982c6d2eece",
+      "integrated_components": [
+        {
+          "source_load_ms": 106.61511900002552,
+          "fingerprint_ms": 144.1228730000148,
+          "engine_ms": 47.69165699997302,
+          "bound_ms": 2.950263000002451,
+          "total_ms": 301.3799120000158
+        },
+        {
+          "source_load_ms": 101.3490579999825,
+          "fingerprint_ms": 153.38658999996824,
+          "engine_ms": 53.71631000002708,
+          "bound_ms": 3.3470209999677536,
+          "total_ms": 311.7989789999456
+        },
+        {
+          "source_load_ms": 137.32884000000922,
+          "fingerprint_ms": 167.40799700005482,
+          "engine_ms": 53.114192999942134,
+          "bound_ms": 3.394453000055364,
+          "total_ms": 361.24548300006154
+        }
+      ]
+    },
+    {
+      "id": "heldout-deepseek-harness-duration-negative",
+      "suite": "frozen_heldout",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 44.96679299995776,
+        "bound_ms": 2.5431199999275123,
+        "total_ms": 47.50991299988527
+      },
+      "warm": [
+        {
+          "engine_ms": 45.343660000071395,
+          "bound_ms": 1.84144299998934,
+          "total_ms": 47.185103000060735
+        },
+        {
+          "engine_ms": 42.96812299992325,
+          "bound_ms": 2.2365679999438726,
+          "total_ms": 45.204690999867125
+        },
+        {
+          "engine_ms": 48.59812699999111,
+          "bound_ms": 3.1561729999793897,
+          "total_ms": 51.7542999999705
+        }
+      ],
+      "recall_at_10": 1.0,
+      "chunks": [
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 61,
+          "end_line": 79
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 81,
+          "end_line": 109
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 25,
+          "end_line": 104
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 97,
+          "end_line": 105
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 41,
+          "end_line": 55
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 32,
+          "end_line": 39
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 13,
+          "end_line": 13
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 14,
+          "end_line": 14
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 4,
+          "end_line": 13
+        },
+        {
+          "path": "python/sdk/tests/test_office.py",
+          "start_line": 26,
+          "end_line": 37
+        }
+      ],
+      "result_sha256": "b8e170bf3e4d91225c6ede62a1d04708faea30558ecd512e23bfc7c7d28a297a",
+      "integrated_components": [
+        {
+          "source_load_ms": 126.53334200001609,
+          "fingerprint_ms": 170.7436909999842,
+          "engine_ms": 37.234728000044015,
+          "bound_ms": 2.5514829999337962,
+          "total_ms": 337.0632439999781
+        },
+        {
+          "source_load_ms": 116.67841500002396,
+          "fingerprint_ms": 169.250691000002,
+          "engine_ms": 50.959858999931384,
+          "bound_ms": 2.7239130000680234,
+          "total_ms": 339.6128780000254
+        },
+        {
+          "source_load_ms": 128.64332499998454,
+          "fingerprint_ms": 181.77083500006574,
+          "engine_ms": 43.820293999942805,
+          "bound_ms": 4.486778000000413,
+          "total_ms": 358.7212319999935
+        }
+      ]
+    },
+    {
+      "id": "heldout-deepseek-harness-todo-duplicate",
+      "suite": "frozen_heldout",
+      "answerable": true,
+      "first_query": {
+        "engine_ms": 114.30088899999191,
+        "bound_ms": 3.3220430000255874,
+        "total_ms": 117.6229320000175
+      },
+      "warm": [
+        {
+          "engine_ms": 113.7007759999733,
+          "bound_ms": 2.0440179999923203,
+          "total_ms": 115.74479399996562
+        },
+        {
+          "engine_ms": 122.28850799999691,
+          "bound_ms": 2.0573790000071313,
+          "total_ms": 124.34588700000404
+        },
+        {
+          "engine_ms": 127.13894399996661,
+          "bound_ms": 1.9028059999754987,
+          "total_ms": 129.0417499999421
+        }
+      ],
+      "recall_at_10": 0.5,
+      "chunks": [
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "start_line": 69,
+          "end_line": 100
+        },
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "start_line": 183,
+          "end_line": 213
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v4.jsonl",
+          "start_line": 15,
+          "end_line": 20
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v2.jsonl",
+          "start_line": 14,
+          "end_line": 19
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v3.jsonl",
+          "start_line": 15,
+          "end_line": 20
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v4.jsonl",
+          "start_line": 14,
+          "end_line": 20
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v2.jsonl",
+          "start_line": 13,
+          "end_line": 19
+        },
+        {
+          "path": "snapshots/session/todo-write/session.v3.jsonl",
+          "start_line": 14,
+          "end_line": 20
+        },
+        {
+          "path": "packages/todo/tool-todo/README.md",
+          "start_line": 136,
+          "end_line": 139
+        },
+        {
+          "path": "packages/client/ui-tool/src/client/tool/models/details-card-model.ts",
+          "start_line": 27,
+          "end_line": 47
+        }
+      ],
+      "result_sha256": "2abb28add8c0210b11b7d40cb4445a188f893bf89826e367f77c83e4852ec0a9",
+      "integrated_components": [
+        {
+          "source_load_ms": 102.44655600001806,
+          "fingerprint_ms": 157.62869700006377,
+          "engine_ms": 119.69442199995228,
+          "bound_ms": 2.870453000014095,
+          "total_ms": 382.6401280000482
+        },
+        {
+          "source_load_ms": 103.52246700006162,
+          "fingerprint_ms": 151.67324799995185,
+          "engine_ms": 107.65450899998541,
+          "bound_ms": 2.873868000051516,
+          "total_ms": 365.7240920000504
+        },
+        {
+          "source_load_ms": 97.39620099992408,
+          "fingerprint_ms": 147.83063600009427,
+          "engine_ms": 115.00883499991232,
+          "bound_ms": 3.258558000084122,
+          "total_ms": 363.4942300000148
+        }
+      ]
+    },
+    {
+      "id": "heldout-deepseek-harness-runtime-unknown",
+      "suite": "frozen_heldout",
+      "answerable": false,
+      "first_query": {
+        "engine_ms": 51.143152999998165,
+        "bound_ms": 2.8445039999951405,
+        "total_ms": 53.987656999993305
+      },
+      "warm": [
+        {
+          "engine_ms": 52.00936600010664,
+          "bound_ms": 1.8779680000307053,
+          "total_ms": 53.88733400013734
+        },
+        {
+          "engine_ms": 47.585635000018556,
+          "bound_ms": 1.8609319999995932,
+          "total_ms": 49.44656700001815
+        },
+        {
+          "engine_ms": 55.90549500004727,
+          "bound_ms": 2.3874649999697795,
+          "total_ms": 58.29296000001705
+        }
+      ],
+      "recall_at_10": null,
+      "chunks": [
+        {
+          "path": "packages/api/job-controller/tests/host-harness.ts",
+          "start_line": 10,
+          "end_line": 18
+        },
+        {
+          "path": "packages/llm/deepseek-llm-api-extensions/tests/registry.spec.ts",
+          "start_line": 19,
+          "end_line": 24
+        },
+        {
+          "path": "packages/api/job-controller/tests/kill.host.spec.ts",
+          "start_line": 41,
+          "end_line": 58
+        },
+        {
+          "path": "packages/api/workspace-files/tests/binary-rpc.spec.ts",
+          "start_line": 15,
+          "end_line": 15
+        },
+        {
+          "path": "packages/api/workspace-files/tests/changes.spec.ts",
+          "start_line": 13,
+          "end_line": 13
+        },
+        {
+          "path": "packages/api/workspace-files/tests/list.spec.ts",
+          "start_line": 7,
+          "end_line": 7
+        },
+        {
+          "path": "packages/api/workspace-files/tests/read-all.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "path": "packages/api/workspace-files/tests/read-bytes.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "path": "packages/api/workspace-files/tests/read.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        },
+        {
+          "path": "packages/api/workspace-files/tests/stat.spec.ts",
+          "start_line": 8,
+          "end_line": 8
+        }
+      ],
+      "result_sha256": "93e6a6104291748e6cb36601f8e97588c27cd9e5ca810bda88789b4c31f7f95c",
+      "integrated_components": [
+        {
+          "source_load_ms": 102.76427500002683,
+          "fingerprint_ms": 150.46995700004118,
+          "engine_ms": 55.03248899992741,
+          "bound_ms": 4.278164000083962,
+          "total_ms": 312.5448850000794
+        },
+        {
+          "source_load_ms": 99.27164499993069,
+          "fingerprint_ms": 149.04337300004045,
+          "engine_ms": 53.40587900002447,
+          "bound_ms": 3.7405140000146275,
+          "total_ms": 305.46141100001023
+        },
+        {
+          "source_load_ms": 112.90730600001098,
+          "fingerprint_ms": 161.8016360000638,
+          "engine_ms": 50.50330399990344,
+          "bound_ms": 2.9662570000255073,
+          "total_ms": 328.17850300000373
+        }
+      ]
+    }
+  ],
+  "after_query_rss_kib": 219148,
+  "query_peak_rss_kib": 219344,
+  "idle_rss_kib": 219152,
+  "summary": [
+    {
+      "suite": "development",
+      "case_count": 4,
+      "answerable_count": 4,
+      "macro_recall_at_10": 1.0,
+      "warm_engine_median_ms": 30.967488500039053,
+      "warm_bounded_median_ms": 32.51110799999424,
+      "integrated_component_median_ms": 286.1513834999414
+    },
+    {
+      "suite": "frozen_heldout",
+      "case_count": 4,
+      "answerable_count": 3,
+      "macro_recall_at_10": 0.8333333333333334,
+      "warm_engine_median_ms": 51.965442000039275,
+      "warm_bounded_median_ms": 54.54879450002181,
+      "integrated_component_median_ms": 326.0788815000524
+    }
+  ]
+}

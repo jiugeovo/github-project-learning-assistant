@@ -1,0 +1,1528 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "retrieval only; per-corpus imported subset",
+  "model_calls": 0,
+  "repeat": 3,
+  "corpora": [
+    {
+      "id": "schedule",
+      "repository": "dbader/schedule",
+      "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "scope": "Saved session schedule; completeness not assumed",
+      "files": [
+        {
+          "path": "schedule/__init__.py",
+          "fixture": "fixtures/schedule/source.py.txt",
+          "git_blob_sha": "8e12eeb74ed0ccc20991bb96f0f738a1b339228d"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness",
+      "repository": "deepseek-ai/deepseek-harness",
+      "commit": "22ddee3792402c3e70ec5f86a63c3e3e895a2f60",
+      "scope": "Saved session deepseek-harness; completeness not assumed",
+      "files": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "fixture": "fixtures/deepseek-harness/domain.ts.txt",
+          "git_blob_sha": "492730d1c1a3e456526f9809d3ca146fb7a43158"
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "fixture": "fixtures/deepseek-harness/index.ts.txt",
+          "git_blob_sha": "13e940959844b192ed0d0b414d771775579d53db"
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "fixture": "fixtures/deepseek-harness/storage.ts.txt",
+          "git_blob_sha": "42e70109f78882f81b923ff25273b72423f2cee7"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "schedule": {
+      "file_count": 30,
+      "utf8_bytes": 166281,
+      "manifest_sha256": "75c0683ba73e9ec745a7f3700893d45038a50adbdc454ca8d7c412e48a452876"
+    },
+    "deepseek-harness": {
+      "file_count": 18840,
+      "utf8_bytes": 121527041,
+      "manifest_sha256": "75b3cd3d9258cccc04a81e8c7c4ac0a1d469dc27b46e924b9c7e57791e82a7c6"
+    }
+  },
+  "code_sha256": {
+    "retrieval.py": "93edacb57de6c5a555343cfebb8123e62acf3c803de7cb21f5d4d94984da2a90",
+    "model.py": "f7655d07e006bd86717c8bb9a55e249a9daf1feb28c41d9d6f47c94c406468da",
+    "python_graph.py": "147d42b1de26500909951fa86b5dcde4d9f5a535be4533ff1f081f62fd1ed838",
+    "retrieval_index.py": "0f97062b1352a80880884bdb5de26fa7c9c34d7228831c578e3799149b90e806"
+  },
+  "build": [
+    {
+      "corpus": "schedule",
+      "latency_ms": 133.144219,
+      "stats": {
+        "schema_version": 1,
+        "fingerprint": "b359720dc5c7dc902a315798d34c1dd9fe2708e860d776c410c54a84cac98e56",
+        "files": 30,
+        "chunks": 234,
+        "symbols": 170,
+        "build_ms": 132.9665709999972
+      }
+    },
+    {
+      "corpus": "deepseek-harness",
+      "latency_ms": 27236.684988,
+      "stats": {
+        "schema_version": 1,
+        "fingerprint": "a9165a555544f640e4f3c3a489d162b83ad36ff9129c2d9d67952c0d9ccd2e6b",
+        "files": 18840,
+        "chunks": 82882,
+        "symbols": 668,
+        "build_ms": 27141.691253999965
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "schedule-entry-periodic",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "我应该先读哪个入口？它如何创建一个周期任务？",
+      "first_query_ms": 125.880044,
+      "warm_ms": [
+        123.478588,
+        123.023832,
+        213.874801
+      ],
+      "warm_median_ms": 123.478588,
+      "warm_min_ms": 123.023832,
+      "warm_max_ms": 213.874801,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 831,
+          "end_line": 842
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-entry-periodic",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "我应该先读哪个入口？它如何创建一个周期任务？",
+      "first_query_ms": 9.212138,
+      "warm_ms": [
+        11.698422,
+        10.208462,
+        7.032297
+      ],
+      "warm_median_ms": 10.208462,
+      "warm_min_ms": 7.032297,
+      "warm_max_ms": 11.698422,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 831,
+          "end_line": 842
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-qualified-method",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Scheduler.every 如何创建 Job？",
+      "first_query_ms": 140.822523,
+      "warm_ms": [
+        128.544246,
+        141.841151,
+        129.758349
+      ],
+      "warm_median_ms": 129.758349,
+      "warm_min_ms": 128.544246,
+      "warm_max_ms": 141.841151,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/logging.rst",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "docs/index.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "README.rst",
+          "start_line": 1,
+          "end_line": 71
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-qualified-method",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Scheduler.every 如何创建 Job？",
+      "first_query_ms": 6.685193,
+      "warm_ms": [
+        6.940588,
+        6.465251,
+        6.593384
+      ],
+      "warm_median_ms": 6.593384,
+      "warm_min_ms": 6.465251,
+      "warm_max_ms": 6.940588,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/logging.rst",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "docs/index.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "README.rst",
+          "start_line": 1,
+          "end_line": 71
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-registration",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Job.do 在哪里注册回调和任务？",
+      "first_query_ms": 135.307987,
+      "warm_ms": [
+        147.562247,
+        129.503614,
+        143.096496
+      ],
+      "warm_median_ms": 143.096496,
+      "warm_min_ms": 129.503614,
+      "warm_max_ms": 147.562247,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/logging.rst",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 53,
+          "end_line": 56
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/index.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-registration",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Job.do 在哪里注册回调和任务？",
+      "first_query_ms": 9.469987,
+      "warm_ms": [
+        7.456157,
+        7.626614,
+        8.098707
+      ],
+      "warm_median_ms": 7.626614,
+      "warm_min_ms": 7.456157,
+      "warm_max_ms": 8.098707,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/logging.rst",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 53,
+          "end_line": 56
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/index.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-follow-up",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "它会把错过的任务全部补跑吗？",
+      "first_query_ms": 129.953869,
+      "warm_ms": [
+        124.523551,
+        122.039185,
+        121.208181
+      ],
+      "warm_median_ms": 122.039185,
+      "warm_min_ms": 121.208181,
+      "warm_max_ms": 124.523551,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1591,
+          "end_line": 1599
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-follow-up",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "它会把错过的任务全部补跑吗？",
+      "first_query_ms": 6.769901,
+      "warm_ms": [
+        6.229895,
+        6.010504,
+        6.210035
+      ],
+      "warm_median_ms": 6.210035,
+      "warm_min_ms": 6.010504,
+      "warm_max_ms": 6.229895,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1591,
+          "end_line": 1599
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-execution",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Job.run 如何执行回调并更新下一次执行时间？",
+      "first_query_ms": 123.141159,
+      "warm_ms": [
+        130.296712,
+        130.622473,
+        129.823437
+      ],
+      "warm_median_ms": 130.296712,
+      "warm_min_ms": 129.823437,
+      "warm_max_ms": 130.622473,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "docs/logging.rst",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "path": "docs/background-execution.rst",
+          "start_line": 1,
+          "end_line": 56
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-execution",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Job.run 如何执行回调并更新下一次执行时间？",
+      "first_query_ms": 6.891084,
+      "warm_ms": [
+        7.249405,
+        7.323586,
+        6.903682
+      ],
+      "warm_median_ms": 7.249405,
+      "warm_min_ms": 6.903682,
+      "warm_max_ms": 7.323586,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 1,
+          "end_line": 68
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1453,
+          "end_line": 1478
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1387,
+          "end_line": 1425
+        },
+        {
+          "path": "docs/logging.rst",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "path": "docs/background-execution.rst",
+          "start_line": 1,
+          "end_line": 56
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-missing-database",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "quantum_database_write 方法如何把任务写入数据库？",
+      "first_query_ms": 126.565919,
+      "warm_ms": [
+        154.02867,
+        266.569446,
+        145.789772
+      ],
+      "warm_median_ms": 154.02867,
+      "warm_min_ms": 145.789772,
+      "warm_max_ms": 266.569446,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 471,
+          "end_line": 550
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 543,
+          "end_line": 559
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 59,
+          "end_line": 62
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1591,
+          "end_line": 1599
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-missing-database",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "quantum_database_write 方法如何把任务写入数据库？",
+      "first_query_ms": 7.196074,
+      "warm_ms": [
+        6.725674,
+        7.318849,
+        6.604441
+      ],
+      "warm_median_ms": 6.725674,
+      "warm_min_ms": 6.604441,
+      "warm_max_ms": 7.318849,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "docs/multiple-schedulers.rst",
+          "start_line": 1,
+          "end_line": 35
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "docs/examples.rst",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1591,
+          "end_line": 1599
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "scheduleTitle 怎样处理空白标题和超长标题？",
+      "first_query_ms": 18374.649985,
+      "warm_ms": [
+        17745.773713,
+        17739.41689,
+        15824.817809
+      ],
+      "warm_median_ms": 17739.41689,
+      "warm_min_ms": 15824.817809,
+      "warm_max_ms": 17745.773713,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.i18n.yaml",
+          "start_line": 1,
+          "end_line": 28
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/ScheduleTaskTabTitle.tsx",
+          "start_line": 1,
+          "end_line": 39
+        },
+        {
+          "path": "packages/core/agent/tests/verify-export-jsdoc.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update.spec.ts",
+          "start_line": 287,
+          "end_line": 302
+        },
+        {
+          "path": "packages/schedule/schedule/src/update.ts",
+          "start_line": 145,
+          "end_line": 179
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/definition.ts",
+          "start_line": 1,
+          "end_line": 53
+        },
+        {
+          "path": "packages/client/ui-schedule/tests/schedule-task-tab.client.spec.tsx",
+          "start_line": 505,
+          "end_line": 550
+        },
+        {
+          "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.schema.json",
+          "start_line": 1,
+          "end_line": 30
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/locales.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.zh.md",
+          "start_line": 6,
+          "end_line": 9
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "scheduleTitle 怎样处理空白标题和超长标题？",
+      "first_query_ms": 20.844187,
+      "warm_ms": [
+        21.755151,
+        21.688651,
+        19.867814
+      ],
+      "warm_median_ms": 21.688651,
+      "warm_min_ms": 19.867814,
+      "warm_max_ms": 21.755151,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.i18n.yaml",
+          "start_line": 1,
+          "end_line": 28
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/ScheduleTaskTabTitle.tsx",
+          "start_line": 1,
+          "end_line": 39
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update.spec.ts",
+          "start_line": 287,
+          "end_line": 302
+        },
+        {
+          "path": "packages/schedule/schedule/src/update.ts",
+          "start_line": 145,
+          "end_line": 179
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/definition.ts",
+          "start_line": 1,
+          "end_line": 53
+        },
+        {
+          "path": "packages/client/ui-schedule/tests/schedule-task-tab.client.spec.tsx",
+          "start_line": 505,
+          "end_line": 550
+        },
+        {
+          "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.zh.md",
+          "start_line": 6,
+          "end_line": 9
+        },
+        {
+          "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.md",
+          "start_line": 6,
+          "end_line": 9
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "ScheduleService.create 怎样创建 every_seconds 提醒并持久化？",
+      "first_query_ms": 16732.721682,
+      "warm_ms": [
+        15681.225873,
+        16325.682527,
+        16896.112166
+      ],
+      "warm_median_ms": 16325.682527,
+      "warm_min_ms": 15681.225873,
+      "warm_max_ms": 16896.112166,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+          "start_line": 505,
+          "end_line": 584
+        },
+        {
+          "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 505,
+          "end_line": 524
+        },
+        {
+          "path": "packages/schedule/tool-schedule/README.md",
+          "start_line": 34,
+          "end_line": 40
+        },
+        {
+          "path": "packages/schedule/tool-schedule/README.zh.md",
+          "start_line": 34,
+          "end_line": 40
+        },
+        {
+          "path": ".agents/notes/archived/simplification/2026-08-09-bounded-fixed-rate-schedule.zh.md",
+          "start_line": 40,
+          "end_line": 45
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "ScheduleService.create 怎样创建 every_seconds 提醒并持久化？",
+      "first_query_ms": 41.401639,
+      "warm_ms": [
+        49.610567,
+        43.93952,
+        48.40288
+      ],
+      "warm_median_ms": 48.40288,
+      "warm_min_ms": 43.93952,
+      "warm_max_ms": 49.610567,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+          "start_line": 505,
+          "end_line": 584
+        },
+        {
+          "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+          "start_line": 505,
+          "end_line": 524
+        },
+        {
+          "path": "packages/schedule/tool-schedule/README.md",
+          "start_line": 34,
+          "end_line": 40
+        },
+        {
+          "path": "packages/schedule/tool-schedule/README.zh.md",
+          "start_line": 34,
+          "end_line": 40
+        },
+        {
+          "path": ".agents/notes/archived/simplification/2026-08-09-bounded-fixed-rate-schedule.zh.md",
+          "start_line": 40,
+          "end_line": 45
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "resolveEveryOccurrence 会逐次补跑错过的所有周期吗？",
+      "first_query_ms": 15953.209591,
+      "warm_ms": [
+        15814.170488,
+        16062.677354,
+        16636.946867
+      ],
+      "warm_median_ms": 16062.677354,
+      "warm_min_ms": 15814.170488,
+      "warm_max_ms": 16636.946867,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/tests/recurrence.spec.ts",
+          "start_line": 1,
+          "end_line": 55
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/schedule/schedule/tests/domain.spec.ts",
+          "start_line": 361,
+          "end_line": 440
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1081,
+          "end_line": 1160
+        },
+        {
+          "path": "packages/core/agent/tests/verify-export-jsdoc.spec.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/schedule/schedule/tests/domain.spec.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/llm/llm-deepseek/src/request-pricing.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": ".agents/notes/archived/feature/2026-08-27-continuable-subagent-human-inbox-control.zh.md",
+          "start_line": 14,
+          "end_line": 29
+        },
+        {
+          "path": ".agents/notes/archived/bug-fix/2026-08-11-bounded-background-job-admission.zh.md",
+          "start_line": 40,
+          "end_line": 51
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "resolveEveryOccurrence 会逐次补跑错过的所有周期吗？",
+      "first_query_ms": 23.643977,
+      "warm_ms": [
+        23.998358,
+        27.872208,
+        25.833462
+      ],
+      "warm_median_ms": 25.833462,
+      "warm_min_ms": 23.998358,
+      "warm_max_ms": 27.872208,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/tests/recurrence.spec.ts",
+          "start_line": 1,
+          "end_line": 55
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/schedule/schedule/tests/domain.spec.ts",
+          "start_line": 361,
+          "end_line": 440
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1081,
+          "end_line": 1160
+        },
+        {
+          "path": "packages/schedule/schedule/tests/domain.spec.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": ".agents/notes/archived/feature/2026-08-27-continuable-subagent-human-inbox-control.zh.md",
+          "start_line": 14,
+          "end_line": 29
+        },
+        {
+          "path": ".agents/notes/archived/bug-fix/2026-08-11-bounded-background-job-admission.zh.md",
+          "start_line": 40,
+          "end_line": 51
+        },
+        {
+          "path": ".agents/notes/archived/bug-fix/2026-08-11-bounded-background-job-admission.zh.md",
+          "start_line": 8,
+          "end_line": 13
+        },
+        {
+          "path": "docs/upgrade-guide/v0.2.1-alpha.1/job-id-identity/guide.zh.md",
+          "start_line": 10,
+          "end_line": 13
+        },
+        {
+          "path": ".agents/notes/implemented/architecture/2026-09-10-component-factories-and-local-slots.zh.md",
+          "start_line": 49,
+          "end_line": 58
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "如果记录没有 status 字段，它默认是什么？",
+      "first_query_ms": 15940.092562,
+      "warm_ms": [
+        16462.619949,
+        16491.78454,
+        17246.040033
+      ],
+      "warm_median_ms": 16491.78454,
+      "warm_min_ms": 16462.619949,
+      "warm_max_ms": 17246.040033,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": ".github/issue-management/github.mjs",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": ".agents/notes/implemented/process/2026-10-20-weighted-approval-status-gate-with-check-run-label.zh.md",
+          "start_line": 29,
+          "end_line": 38
+        },
+        {
+          "path": ".agents/notes/implemented/process/2026-10-20-weighted-approval-status-gate-with-check-run-label.md",
+          "start_line": 29,
+          "end_line": 38
+        },
+        {
+          "path": ".agents/notes/implemented/process/2026-10-20-weighted-approval-status-gate-with-check-run-label.zh.md",
+          "start_line": 13,
+          "end_line": 22
+        },
+        {
+          "path": "packages/experimental/ptc-runtime-python/tests/runtime.spec.ts",
+          "start_line": 4293,
+          "end_line": 4372
+        },
+        {
+          "path": ".agents/notes/implemented/process/2026-10-20-weighted-approval-status-gate-with-check-run-label.i18n.yaml",
+          "start_line": 1,
+          "end_line": 22
+        },
+        {
+          "path": "docs/persistence-changes/2026-10-22-action-card-status.i18n.yaml",
+          "start_line": 1,
+          "end_line": 28
+        },
+        {
+          "path": ".agents/notes/implemented/process/2026-08-10-event-directed-pr-review-status.i18n.yaml",
+          "start_line": 1,
+          "end_line": 22
+        },
+        {
+          "path": "docs/session-format-status.i18n.yaml",
+          "start_line": 1,
+          "end_line": 28
+        },
+        {
+          "path": ".agents/notes/implemented/process/2026-10-20-weighted-approval-status-gate-with-check-run-label.md",
+          "start_line": 13,
+          "end_line": 22
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "如果记录没有 status 字段，它默认是什么？",
+      "first_query_ms": 49.742634,
+      "warm_ms": [
+        49.303332,
+        60.567392,
+        61.492758
+      ],
+      "warm_median_ms": 60.567392,
+      "warm_min_ms": 49.303332,
+      "warm_max_ms": 61.492758,
+      "recall_at_10": 0.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": ".github/issue-management/github.mjs",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": ".agents/notes/archived/architecture/2026-09-02-projcache-cross-version-read-compat.zh.md",
+          "start_line": 18,
+          "end_line": 31
+        },
+        {
+          "path": "docs/cordis-tutorial/05-config.zh.md",
+          "start_line": 71,
+          "end_line": 96
+        },
+        {
+          "path": ".agents/notes/archived/process/2026-08-31-pr-opened-issue-start-dates.zh.md",
+          "start_line": 14,
+          "end_line": 21
+        },
+        {
+          "path": ".agents/notes/implemented/architecture/2026-09-15-client-session-references.zh.md",
+          "start_line": 90,
+          "end_line": 116
+        },
+        {
+          "path": ".agents/notes/implemented/feature/2026-08-15-product-subagent-noninteractive-permissions.zh.md",
+          "start_line": 33,
+          "end_line": 44
+        },
+        {
+          "path": "packages/preset/agent-preset-registry/README.zh.md",
+          "start_line": 28,
+          "end_line": 50
+        },
+        {
+          "path": "packages/client/ui-schedule/src/client/task-manager-locales.ts",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": ".github/issue-management/policy.test.mjs",
+          "start_line": 577,
+          "end_line": 656
+        },
+        {
+          "path": ".agents/notes/archived/feature/2026-08-04-claude-code-and-codex-subagent-backends.zh.md",
+          "start_line": 36,
+          "end_line": 49
+        }
+      ],
+      "answer_review": "not_run"
+    }
+  ],
+  "agent": {
+    "status": "not_run",
+    "reason": "Real agent and model execution not provided"
+  },
+  "semantic_citation_accuracy": null,
+  "end_to_end_latency_ms": null,
+  "summary": [
+    {
+      "mode": "legacy",
+      "corpus": "schedule",
+      "answerable_cases": 5,
+      "macro_recall_at_10": 0.8,
+      "median_warm_query_ms": 130.0275305
+    },
+    {
+      "mode": "legacy",
+      "corpus": "deepseek-harness",
+      "answerable_cases": 4,
+      "macro_recall_at_10": 0.25,
+      "median_warm_query_ms": 16408.733533500003
+    },
+    {
+      "mode": "index",
+      "corpus": "schedule",
+      "answerable_cases": 5,
+      "macro_recall_at_10": 0.8,
+      "median_warm_query_ms": 6.9875395000000005
+    },
+    {
+      "mode": "index",
+      "corpus": "deepseek-harness",
+      "answerable_cases": 4,
+      "macro_recall_at_10": 0.25,
+      "median_warm_query_ms": 37.118171000000004
+    }
+  ]
+}

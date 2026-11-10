@@ -1,0 +1,1508 @@
+{
+  "schema_version": 1,
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "retrieval only; per-corpus imported subset",
+  "model_calls": 0,
+  "repeat": 5,
+  "corpora": [
+    {
+      "id": "schedule",
+      "repository": "dbader/schedule",
+      "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "scope": "regression subset; not full imported session",
+      "files": [
+        {
+          "path": "schedule/__init__.py",
+          "fixture": "fixtures/schedule/source.py.txt",
+          "git_blob_sha": "8e12eeb74ed0ccc20991bb96f0f738a1b339228d"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness",
+      "repository": "deepseek-ai/deepseek-harness",
+      "commit": "22ddee3792402c3e70ec5f86a63c3e3e895a2f60",
+      "scope": "regression subset; not full imported session",
+      "files": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "fixture": "fixtures/deepseek-harness/domain.ts.txt",
+          "git_blob_sha": "492730d1c1a3e456526f9809d3ca146fb7a43158"
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "fixture": "fixtures/deepseek-harness/index.ts.txt",
+          "git_blob_sha": "13e940959844b192ed0d0b414d771775579d53db"
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "fixture": "fixtures/deepseek-harness/storage.ts.txt",
+          "git_blob_sha": "42e70109f78882f81b923ff25273b72423f2cee7"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "schedule": {
+      "file_count": 1,
+      "utf8_bytes": 31983,
+      "manifest_sha256": "828386642269b1798fa35f08d5564c714ce062da0d10b828f849279dad475063"
+    },
+    "deepseek-harness": {
+      "file_count": 3,
+      "utf8_bytes": 105275,
+      "manifest_sha256": "3a23c36960850fba5dceacdd02e2d2b13ac126719d7a126242d88f9e1eb3dbf2"
+    }
+  },
+  "code_sha256": {
+    "retrieval.py": "93edacb57de6c5a555343cfebb8123e62acf3c803de7cb21f5d4d94984da2a90",
+    "model.py": "290191d55dd7024a1211c42b9a86f7b98ed529abc2126a5c85cdef33feca6039",
+    "python_graph.py": "147d42b1de26500909951fa86b5dcde4d9f5a535be4533ff1f081f62fd1ed838",
+    "retrieval_index.py": "0f97062b1352a80880884bdb5de26fa7c9c34d7228831c578e3799149b90e806"
+  },
+  "build": [
+    {
+      "corpus": "schedule",
+      "latency_ms": 44.701522,
+      "stats": {
+        "schema_version": 1,
+        "fingerprint": "ecc57c0b7787f912bc20610b40924fb4778783f96f5ea561ab2475c0976001eb",
+        "files": 1,
+        "chunks": 69,
+        "symbols": 63,
+        "build_ms": 44.6515769999678
+      }
+    },
+    {
+      "corpus": "deepseek-harness",
+      "latency_ms": 21.757414,
+      "stats": {
+        "schema_version": 1,
+        "fingerprint": "a12ef99e85d46080027d351d70e8797fc4a8d43a59d2f75d838bbee36f3cb928",
+        "files": 3,
+        "chunks": 35,
+        "symbols": 0,
+        "build_ms": 21.726026999999704
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "schedule-entry-periodic",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "我应该先读哪个入口？它如何创建一个周期任务？",
+      "first_query_ms": 33.837136,
+      "warm_ms": [
+        38.579121,
+        37.780114,
+        37.920647,
+        37.220299,
+        40.720776
+      ],
+      "warm_median_ms": 37.920647,
+      "warm_min_ms": 37.220299,
+      "warm_max_ms": 40.720776,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 561,
+          "end_line": 574
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-entry-periodic",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "我应该先读哪个入口？它如何创建一个周期任务？",
+      "first_query_ms": 4.975347,
+      "warm_ms": [
+        4.78536,
+        3.645488,
+        4.053285,
+        3.462872,
+        3.8054
+      ],
+      "warm_median_ms": 3.8054,
+      "warm_min_ms": 3.462872,
+      "warm_max_ms": 4.78536,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 561,
+          "end_line": 574
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-qualified-method",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Scheduler.every 如何创建 Job？",
+      "first_query_ms": 37.103852,
+      "warm_ms": [
+        36.13647,
+        33.910417,
+        33.010337,
+        39.904313,
+        41.392362
+      ],
+      "warm_median_ms": 36.13647,
+      "warm_min_ms": 33.010337,
+      "warm_max_ms": 41.392362,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 79,
+          "end_line": 85
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 561,
+          "end_line": 574
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 831,
+          "end_line": 842
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-qualified-method",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Scheduler.every 如何创建 Job？",
+      "first_query_ms": 6.636598,
+      "warm_ms": [
+        3.544295,
+        2.985441,
+        3.279465,
+        2.433507,
+        2.581246
+      ],
+      "warm_median_ms": 2.985441,
+      "warm_min_ms": 2.433507,
+      "warm_max_ms": 3.544295,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 162,
+          "end_line": 170
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 843,
+          "end_line": 847
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 79,
+          "end_line": 85
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 561,
+          "end_line": 574
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 831,
+          "end_line": 842
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-registration",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Job.do 在哪里注册回调和任务？",
+      "first_query_ms": 35.712455,
+      "warm_ms": [
+        37.40626,
+        130.726868,
+        28.785033,
+        30.162965,
+        30.135288
+      ],
+      "warm_median_ms": 30.162965,
+      "warm_min_ms": 28.785033,
+      "warm_max_ms": 130.726868,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 53,
+          "end_line": 56
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-registration",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Job.do 在哪里注册回调和任务？",
+      "first_query_ms": 2.533388,
+      "warm_ms": [
+        2.228136,
+        2.329249,
+        2.618477,
+        2.775553,
+        2.482451
+      ],
+      "warm_median_ms": 2.482451,
+      "warm_min_ms": 2.228136,
+      "warm_max_ms": 2.775553,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 53,
+          "end_line": 56
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 103,
+          "end_line": 120
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-follow-up",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "它会把错过的任务全部补跑吗？",
+      "first_query_ms": 28.793936,
+      "warm_ms": [
+        27.227129,
+        27.18801,
+        30.735265,
+        34.611341,
+        26.542876
+      ],
+      "warm_median_ms": 27.227129,
+      "warm_min_ms": 26.542876,
+      "warm_max_ms": 34.611341,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-follow-up",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "它会把错过的任务全部补跑吗？",
+      "first_query_ms": 2.542181,
+      "warm_ms": [
+        2.421269,
+        2.149087,
+        2.44243,
+        2.17746,
+        2.200675
+      ],
+      "warm_median_ms": 2.200675,
+      "warm_min_ms": 2.149087,
+      "warm_max_ms": 2.44243,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 644,
+          "end_line": 664
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-execution",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "Job.run 如何执行回调并更新下一次执行时间？",
+      "first_query_ms": 30.075864,
+      "warm_ms": [
+        29.758463,
+        28.206199,
+        29.88872,
+        30.816983,
+        29.227442
+      ],
+      "warm_median_ms": 29.758463,
+      "warm_min_ms": 28.206199,
+      "warm_max_ms": 30.816983,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-execution",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "Job.run 如何执行回调并更新下一次执行时间？",
+      "first_query_ms": 2.471514,
+      "warm_ms": [
+        2.245754,
+        2.402009,
+        2.216719,
+        2.025841,
+        2.037629
+      ],
+      "warm_median_ms": 2.216719,
+      "warm_min_ms": 2.025841,
+      "warm_max_ms": 2.402009,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 674,
+          "end_line": 698
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 89,
+          "end_line": 101
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 284,
+          "end_line": 323
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 819,
+          "end_line": 820
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 700,
+          "end_line": 748
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-missing-database",
+      "corpus": "schedule",
+      "mode": "legacy",
+      "question": "quantum_database_write 方法如何把任务写入数据库？",
+      "first_query_ms": 29.637912,
+      "warm_ms": [
+        30.306842,
+        30.256927,
+        30.250868,
+        31.42089,
+        29.515857
+      ],
+      "warm_median_ms": 30.256927,
+      "warm_min_ms": 29.515857,
+      "warm_max_ms": 31.42089,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 471,
+          "end_line": 550
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 543,
+          "end_line": 559
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 59,
+          "end_line": 62
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "schedule-missing-database",
+      "corpus": "schedule",
+      "mode": "index",
+      "question": "quantum_database_write 方法如何把任务写入数据库？",
+      "first_query_ms": 2.853622,
+      "warm_ms": [
+        2.661131,
+        2.496041,
+        2.313295,
+        2.226755,
+        3.02465
+      ],
+      "warm_median_ms": 2.496041,
+      "warm_min_ms": 2.226755,
+      "warm_max_ms": 3.02465,
+      "recall_at_10": null,
+      "answerable": false,
+      "chunks": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 227,
+          "end_line": 255
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 471,
+          "end_line": 550
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 209,
+          "end_line": 226
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 878,
+          "end_line": 882
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 543,
+          "end_line": 559
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 59,
+          "end_line": 62
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 150,
+          "end_line": 160
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 850,
+          "end_line": 854
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 857,
+          "end_line": 861
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 885,
+          "end_line": 889
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "scheduleTitle 怎样处理空白标题和超长标题？",
+      "first_query_ms": 14.412442,
+      "warm_ms": [
+        10.296688,
+        9.865726,
+        11.925108,
+        9.320473,
+        10.549199
+      ],
+      "warm_median_ms": 10.296688,
+      "warm_min_ms": 9.320473,
+      "warm_max_ms": 11.925108,
+      "recall_at_10": 0.75,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 577,
+          "end_line": 656
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 649,
+          "end_line": 728
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 361,
+          "end_line": 440
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1441,
+          "end_line": 1520
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 505,
+          "end_line": 533
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-title-validation",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "scheduleTitle 怎样处理空白标题和超长标题？",
+      "first_query_ms": 6.045134,
+      "warm_ms": [
+        5.40725,
+        5.463745,
+        6.471428,
+        4.986454,
+        4.30853
+      ],
+      "warm_median_ms": 5.40725,
+      "warm_min_ms": 4.30853,
+      "warm_max_ms": 6.471428,
+      "recall_at_10": 0.75,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 577,
+          "end_line": 656
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 145,
+          "end_line": 224
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 649,
+          "end_line": 728
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 361,
+          "end_line": 440
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1441,
+          "end_line": 1520
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 505,
+          "end_line": 533
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "ScheduleService.create 怎样创建 every_seconds 提醒并持久化？",
+      "first_query_ms": 10.84042,
+      "warm_ms": [
+        9.009893,
+        10.492714,
+        9.906569,
+        10.594127,
+        10.358251
+      ],
+      "warm_median_ms": 10.358251,
+      "warm_min_ms": 9.009893,
+      "warm_max_ms": 10.594127,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1153,
+          "end_line": 1232
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 505,
+          "end_line": 533
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-create-persist",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "ScheduleService.create 怎样创建 every_seconds 提醒并持久化？",
+      "first_query_ms": 4.880704,
+      "warm_ms": [
+        4.646571,
+        5.138384,
+        4.347719,
+        5.730468,
+        5.684058
+      ],
+      "warm_median_ms": 5.138384,
+      "warm_min_ms": 4.347719,
+      "warm_max_ms": 5.730468,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1153,
+          "end_line": 1232
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 505,
+          "end_line": 533
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "resolveEveryOccurrence 会逐次补跑错过的所有周期吗？",
+      "first_query_ms": 10.425703,
+      "warm_ms": [
+        10.628489,
+        9.762801,
+        9.061662,
+        9.804344,
+        10.612395
+      ],
+      "warm_median_ms": 9.804344,
+      "warm_min_ms": 9.061662,
+      "warm_max_ms": 10.628489,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1081,
+          "end_line": 1160
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 793,
+          "end_line": 872
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1009,
+          "end_line": 1088
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1,
+          "end_line": 80
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-latest-only",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "resolveEveryOccurrence 会逐次补跑错过的所有周期吗？",
+      "first_query_ms": 4.338666,
+      "warm_ms": [
+        5.235581,
+        4.04365,
+        3.928676,
+        4.409492,
+        4.314119
+      ],
+      "warm_median_ms": 4.314119,
+      "warm_min_ms": 3.928676,
+      "warm_max_ms": 5.235581,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 721,
+          "end_line": 800
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1081,
+          "end_line": 1160
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 1,
+          "end_line": 80
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 793,
+          "end_line": 872
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1009,
+          "end_line": 1088
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1,
+          "end_line": 80
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "mode": "legacy",
+      "question": "如果记录没有 status 字段，它默认是什么？",
+      "first_query_ms": 12.16468,
+      "warm_ms": [
+        12.327647,
+        12.26353,
+        10.374255,
+        9.842232,
+        11.782273
+      ],
+      "warm_median_ms": 11.782273,
+      "warm_min_ms": 9.842232,
+      "warm_max_ms": 12.327647,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 1,
+          "end_line": 60
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 361,
+          "end_line": 440
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        }
+      ],
+      "answer_review": "not_run"
+    },
+    {
+      "id": "dsh-storage-default",
+      "corpus": "deepseek-harness",
+      "mode": "index",
+      "question": "如果记录没有 status 字段，它默认是什么？",
+      "first_query_ms": 5.425578,
+      "warm_ms": [
+        5.120878,
+        5.224584,
+        4.694684,
+        4.579078,
+        5.152074
+      ],
+      "warm_median_ms": 5.120878,
+      "warm_min_ms": 4.579078,
+      "warm_max_ms": 5.224584,
+      "recall_at_10": 1.0,
+      "answerable": true,
+      "chunks": [
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 289,
+          "end_line": 368
+        },
+        {
+          "path": "packages/schedule/schedule/src/storage.ts",
+          "start_line": 1,
+          "end_line": 60
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 361,
+          "end_line": 440
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 433,
+          "end_line": 512
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 217,
+          "end_line": 296
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1297,
+          "end_line": 1376
+        },
+        {
+          "path": "packages/schedule/schedule/src/index.ts",
+          "start_line": 73,
+          "end_line": 152
+        },
+        {
+          "path": "packages/schedule/schedule/src/domain.ts",
+          "start_line": 1225,
+          "end_line": 1304
+        }
+      ],
+      "answer_review": "not_run"
+    }
+  ],
+  "agent": {
+    "status": "not_run",
+    "reason": "Real agent and model execution not provided"
+  },
+  "semantic_citation_accuracy": null,
+  "end_to_end_latency_ms": null,
+  "summary": [
+    {
+      "mode": "legacy",
+      "corpus": "schedule",
+      "answerable_cases": 5,
+      "macro_recall_at_10": 1.0,
+      "median_warm_query_ms": 30.209946000000002
+    },
+    {
+      "mode": "legacy",
+      "corpus": "deepseek-harness",
+      "answerable_cases": 4,
+      "macro_recall_at_10": 0.9375,
+      "median_warm_query_ms": 10.3274695
+    },
+    {
+      "mode": "index",
+      "corpus": "schedule",
+      "answerable_cases": 5,
+      "macro_recall_at_10": 1.0,
+      "median_warm_query_ms": 2.489246
+    },
+    {
+      "mode": "index",
+      "corpus": "deepseek-harness",
+      "answerable_cases": 4,
+      "macro_recall_at_10": 0.9375,
+      "median_warm_query_ms": 5.129631
+    }
+  ]
+}

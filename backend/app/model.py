@@ -141,14 +141,14 @@ class AnswerEngine:
             _invalid()
         return result
 
-    async def answer(self, repo: dict, files: list[dict], question: str, history: list[dict]) -> dict:
+    async def answer(self, repo: dict, files: list[dict], question: str, history: list[dict], *, retriever=None) -> dict:
         if not isinstance(question, str) or not question.strip() or len(question) > 4000:
             raise AppError("invalid_question", "问题不能为空，且不能超过 4000 字。")
         question = question.strip()
         recent = _recent_history(history)
         query = question
         generation = {"strategy": "direct", "calls": [], "warnings": []}
-        if recent and _needs_rewrite(question):
+        if self._should_rewrite(question, recent):
             offline_query = (" ".join(item["content"][:300] for item in recent[-2:]) + " " + question)[-4000:]
             try:
                 rewrite = await self._invoke(
@@ -172,7 +172,10 @@ class AnswerEngine:
                 generation['warnings'].append('检索词改写格式无效，已使用原问题与近期对话进行本地检索。')
                 if generation['calls']:
                     generation['calls'][-1]['status'] = 'invalid_response'
-        chunks = _bounded_chunks(files, await asyncio.to_thread(select_chunks, files, query, recent))
+        retrieval_started = time.perf_counter()
+        selected = await self._retrieve_chunks(files, query, recent, generation, retriever=retriever)
+        chunks = _bounded_chunks(files, selected)
+        generation['retrieval']['total_ms'] = (time.perf_counter() - retrieval_started) * 1000
         generation.update(chunk_count=len(chunks), context_chars=sum(len(c['text']) for c in chunks))
         if not chunks:
             return {
@@ -206,6 +209,21 @@ class AnswerEngine:
             raise AppError("citation_invalid", "回答缺少逐句来源，或代码标识与对应引用不匹配，请手动重试。", 502)
         citations = [_citation(repo, by_id, item) for item in dict.fromkeys(ids)]
         return {"content": content.strip(), "citations": citations, "insufficient": insufficient, "generation": generation}
+
+    def _should_rewrite(self, question: str, recent: list[dict]) -> bool:
+        return bool(recent) and _needs_rewrite(question)
+
+    async def _retrieve_chunks(self, files, query, recent, generation, *, retriever=None):
+        retrieval_started = time.perf_counter()
+        if retriever is None:
+            selected = await asyncio.to_thread(select_chunks, files, query, recent)
+            generation['retrieval'] = {'backend': 'legacy', 'query_ms': (time.perf_counter() - retrieval_started) * 1000}
+        else:
+            selected, diagnostics = await asyncio.to_thread(retriever, query, recent)
+            generation['retrieval'] = diagnostics
+            if diagnostics['backend'] == 'legacy_fallback':
+                generation['warnings'].append('索引暂不可用，已回退到原检索方式。')
+        return selected
 
     async def reading_guide(self, repo: dict, files: list[dict]) -> dict:
         chunks = _bounded_chunks(files, await asyncio.to_thread(_guide_chunks, files))

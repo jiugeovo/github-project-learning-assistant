@@ -104,3 +104,5 @@ npx playwright test
 复核方法与实际结果见 [检索及引用回归记录](docs/testing/2026-09-18-review.md)，固定问题见 [schedule 问题集](docs/testing/schedule-questions.json)。
 
 最新正常版启动及 gpt-6.1-sol 真实问答验收见 [2026-10-22 实际使用记录](docs/testing/2026-10-22-local-use.md)。工作台回归见 [2026-10-17 测试记录](docs/testing/2026-10-17-workbench.md)，历史真实验收见 [2026-09-25 测试记录](docs/testing/2026-09-25-local-release.md)。
+
+可选的 [FTS5/符号索引](docs/retrieval-index.md)、[只读 Agent](docs/readonly-agent.md) 以及 [compact 索引存储实验和原始报告](evaluation/compact-index/README.md) 已同步。默认仍使用现有检索问答流程；通过环境变量单独启用索引和 Agent，compact 的 contentless/compressed 模式保持为独立实验 API。

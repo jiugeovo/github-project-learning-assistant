@@ -1,0 +1,297 @@
+[
+  {
+    "id": "schedule-follow-up",
+    "question": "它会把错过的任务全部补跑吗？",
+    "missing_gold": [
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 94,
+        "end_line": 94,
+        "needle": "does not run missed jobs",
+        "symbol": "Scheduler.run_pending"
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "docs/multiple-schedulers.rst",
+        "start_line": 1,
+        "end_line": 35
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 227,
+        "end_line": 255
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 209,
+        "end_line": 226
+      },
+      {
+        "path": "docs/examples.rst",
+        "start_line": 73,
+        "end_line": 152
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 850,
+        "end_line": 854
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 1591,
+        "end_line": 1599
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 878,
+        "end_line": 882
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 857,
+        "end_line": 861
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 885,
+        "end_line": 889
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 644,
+        "end_line": 664
+      }
+    ]
+  },
+  {
+    "id": "dsh-title-validation",
+    "question": "scheduleTitle 怎样处理空白标题和超长标题？",
+    "missing_gold": [
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 180,
+        "end_line": 180,
+        "needle": "if (typeof title !== 'string' || title.trim().length === 0)",
+        "symbol": ""
+      },
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 183,
+        "end_line": 183,
+        "needle": "const normalized = title.trim()",
+        "symbol": ""
+      },
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 184,
+        "end_line": 184,
+        "needle": "if (normalized.length > MAX_TITLE_LENGTH)",
+        "symbol": ""
+      },
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 54,
+        "end_line": 54,
+        "needle": "export const MAX_TITLE_LENGTH = 120",
+        "symbol": ""
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.i18n.yaml",
+        "start_line": 1,
+        "end_line": 28
+      },
+      {
+        "path": "packages/client/ui-schedule/src/client/ScheduleTaskTabTitle.tsx",
+        "start_line": 1,
+        "end_line": 39
+      },
+      {
+        "path": "packages/schedule/schedule/tests/update.spec.ts",
+        "start_line": 287,
+        "end_line": 302
+      },
+      {
+        "path": "packages/schedule/schedule/src/update.ts",
+        "start_line": 145,
+        "end_line": 179
+      },
+      {
+        "path": "packages/client/ui-schedule/src/client/definition.ts",
+        "start_line": 1,
+        "end_line": 53
+      },
+      {
+        "path": "packages/client/ui-schedule/tests/schedule-task-tab.client.spec.tsx",
+        "start_line": 505,
+        "end_line": 550
+      },
+      {
+        "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.zh.md",
+        "start_line": 6,
+        "end_line": 9
+      },
+      {
+        "path": "docs/persistence-changes/2026-09-18-schedule-optional-title.md",
+        "start_line": 6,
+        "end_line": 9
+      },
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 1225,
+        "end_line": 1304
+      },
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 1297,
+        "end_line": 1376
+      }
+    ]
+  },
+  {
+    "id": "dsh-create-persist",
+    "question": "ScheduleService.create 怎样创建 every_seconds 提醒并持久化？",
+    "missing_gold": [
+      {
+        "path": "packages/schedule/schedule/src/index.ts",
+        "start_line": 273,
+        "end_line": 273,
+        "needle": "record = createEveryScheduleRecord(id, request.prompt, request.every_seconds, now, title)",
+        "symbol": ""
+      },
+      {
+        "path": "packages/schedule/schedule/src/index.ts",
+        "start_line": 284,
+        "end_line": 284,
+        "needle": "await domain.table('tasks').put(id, {",
+        "symbol": ""
+      },
+      {
+        "path": "packages/schedule/schedule/src/domain.ts",
+        "start_line": 1346,
+        "end_line": 1346,
+        "needle": "scheduledAt: futureInstant(target, now),",
+        "symbol": "createEveryScheduleRecord"
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+        "start_line": 289,
+        "end_line": 368
+      },
+      {
+        "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+        "start_line": 145,
+        "end_line": 224
+      },
+      {
+        "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+        "start_line": 217,
+        "end_line": 296
+      },
+      {
+        "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+        "start_line": 433,
+        "end_line": 512
+      },
+      {
+        "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+        "start_line": 505,
+        "end_line": 584
+      },
+      {
+        "path": "packages/schedule/tool-schedule/tests/tool-schedule.spec.ts",
+        "start_line": 289,
+        "end_line": 368
+      },
+      {
+        "path": "packages/schedule/schedule/tests/update-service.spec.ts",
+        "start_line": 505,
+        "end_line": 524
+      },
+      {
+        "path": "packages/schedule/tool-schedule/README.md",
+        "start_line": 34,
+        "end_line": 40
+      },
+      {
+        "path": "packages/schedule/tool-schedule/README.zh.md",
+        "start_line": 34,
+        "end_line": 40
+      },
+      {
+        "path": ".agents/notes/archived/simplification/2026-08-09-bounded-fixed-rate-schedule.zh.md",
+        "start_line": 40,
+        "end_line": 45
+      }
+    ]
+  },
+  {
+    "id": "dsh-storage-default",
+    "question": "如果记录没有 status 字段，它默认是什么？",
+    "missing_gold": [
+      {
+        "path": "packages/schedule/schedule/src/storage.ts",
+        "start_line": 40,
+        "end_line": 40,
+        "needle": "status: z.enum(['active', 'inactive']).default('active')",
+        "symbol": ""
+      }
+    ],
+    "retrieved": [
+      {
+        "path": ".github/issue-management/github.mjs",
+        "start_line": 145,
+        "end_line": 224
+      },
+      {
+        "path": ".agents/notes/archived/architecture/2026-09-02-projcache-cross-version-read-compat.zh.md",
+        "start_line": 18,
+        "end_line": 31
+      },
+      {
+        "path": "docs/cordis-tutorial/05-config.zh.md",
+        "start_line": 71,
+        "end_line": 96
+      },
+      {
+        "path": ".agents/notes/archived/process/2026-08-31-pr-opened-issue-start-dates.zh.md",
+        "start_line": 14,
+        "end_line": 21
+      },
+      {
+        "path": ".agents/notes/implemented/architecture/2026-09-15-client-session-references.zh.md",
+        "start_line": 90,
+        "end_line": 116
+      },
+      {
+        "path": ".agents/notes/implemented/feature/2026-08-15-product-subagent-noninteractive-permissions.zh.md",
+        "start_line": 33,
+        "end_line": 44
+      },
+      {
+        "path": "packages/preset/agent-preset-registry/README.zh.md",
+        "start_line": 28,
+        "end_line": 50
+      },
+      {
+        "path": "packages/client/ui-schedule/src/client/task-manager-locales.ts",
+        "start_line": 145,
+        "end_line": 224
+      },
+      {
+        "path": ".github/issue-management/policy.test.mjs",
+        "start_line": 577,
+        "end_line": 656
+      },
+      {
+        "path": ".agents/notes/archived/feature/2026-08-04-claude-code-and-codex-subagent-backends.zh.md",
+        "start_line": 36,
+        "end_line": 49
+      }
+    ]
+  }
+]

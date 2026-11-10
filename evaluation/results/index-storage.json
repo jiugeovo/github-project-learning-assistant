@@ -1,0 +1,54 @@
+[
+  {
+    "path": "deepseek-harness.sqlite3",
+    "bytes": 550412288,
+    "metadata": [
+      [
+        "schema_version",
+        "1"
+      ],
+      [
+        "fingerprint",
+        "\"a9165a555544f640e4f3c3a489d162b83ad36ff9129c2d9d67952c0d9ccd2e6b\""
+      ],
+      [
+        "files",
+        "18840"
+      ],
+      [
+        "chunks",
+        "82882"
+      ],
+      [
+        "symbols",
+        "668"
+      ]
+    ]
+  },
+  {
+    "path": "schedule.sqlite3",
+    "bytes": 819200,
+    "metadata": [
+      [
+        "schema_version",
+        "1"
+      ],
+      [
+        "fingerprint",
+        "\"b359720dc5c7dc902a315798d34c1dd9fe2708e860d776c410c54a84cac98e56\""
+      ],
+      [
+        "files",
+        "30"
+      ],
+      [
+        "chunks",
+        "234"
+      ],
+      [
+        "symbols",
+        "170"
+      ]
+    ]
+  }
+]

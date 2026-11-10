@@ -18,8 +18,14 @@ def dump(value):
 
 
 class Store:
-    def __init__(self, data_dir: Path):
+    def __init__(self, data_dir: Path, *, retrieval_backend='legacy'):
         self.path = Path(data_dir) / 'sessions.sqlite3'
+        if retrieval_backend not in {'legacy', 'sqlite_fts5'}:
+            raise ValueError('Unknown retrieval backend')
+        self.retrieval_cache = None
+        if retrieval_backend == 'sqlite_fts5':
+            from .retrieval_cache import RetrievalCache
+            self.retrieval_cache = RetrievalCache(Path(data_dir) / 'retrieval-indexes')
 
     @contextmanager
     def connection(self):
@@ -98,7 +104,47 @@ class Store:
         with self.connection() as c:
             c.execute('INSERT INTO sessions VALUES (?,?,?,?,?,?)', (sid, dump(repo), None, mode, now(), now()))
             self._insert_files(c, sid, files)
+        self.refresh_index(sid)
         return sid
+
+    def refresh_index(self, sid):
+        if self.retrieval_cache is not None:
+            try:
+                with self.retrieval_cache.lifecycle(sid):
+                    # Read authoritative existence/source after acquiring the
+                    # session lifecycle lock. Do not hold the main DB lock over
+                    # a potentially minute-long parse/index build.
+                    try:
+                        files = self.files(sid)
+                    except AppError as exc:
+                        if exc.code == 'not_found':
+                            return {'status': 'removed'}
+                        raise
+                    return self.retrieval_cache.prepare(sid, files)
+            except sqlite3.OperationalError as exc:
+                if 'locked' in str(exc).lower():
+                    return {'status': 'busy'}
+                raise
+
+    def retrieve_chunks(self, sid, files, question, history):
+        try:
+            with self.retrieval_cache.lifecycle(sid):
+                with self.connection() as c:
+                    self._session(c, sid)
+                return self.retrieval_cache.retrieve(sid, files, question, history)
+        except sqlite3.OperationalError as exc:
+            if 'locked' not in str(exc).lower():
+                raise
+            # An import/index worker owns this session. Reading current source
+            # without publishing another cache is safe, even after cancellation.
+            with self.connection() as c:
+                self._session(c, sid)
+            from .retrieval import select_chunks
+            import time
+            started = time.perf_counter()
+            chunks = select_chunks(files, question, history)
+            return chunks, {'backend': 'legacy_fallback', 'reason': 'IndexBusy',
+                            'prepare_ms': 0, 'query_ms': (time.perf_counter() - started) * 1000}
 
     def _insert_files(self, c, sid, files):
         for f in files:
@@ -113,6 +159,8 @@ class Store:
             self._session(c, sid)
             self._insert_files(c, sid, files)
             c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
+
+        self.refresh_index(sid)
 
     def files(self, sid):
         with self.connection() as c:
@@ -164,15 +212,26 @@ class Store:
             return self._learning(c, sid)
 
     def delete_session(self, sid):
-        with self.connection() as c:
-            c.execute('BEGIN IMMEDIATE')
-            self._session(c, sid)
-            if c.execute("SELECT 1 FROM tasks WHERE session_id=? AND status IN ('queued','running')", (sid,)).fetchone():
-                raise AppError('busy', '当前会话还有任务正在运行。', 409)
-            c.execute('DELETE FROM answer_versions WHERE message_id IN (SELECT id FROM messages WHERE session_id=?)', (sid,))
-            for table in ['learning_state', 'messages', 'files', 'tasks']:
-                c.execute(f'DELETE FROM {table} WHERE session_id=?', (sid,))
-            c.execute('DELETE FROM sessions WHERE id=?', (sid,))
+        from .retrieval_cache import RetrievalCache
+        cache = self.retrieval_cache or RetrievalCache(self.path.parent / 'retrieval-indexes')
+        try:
+            with cache.lifecycle(sid):
+                with self.connection() as c:
+                    c.execute('BEGIN IMMEDIATE')
+                    self._session(c, sid)
+                    if c.execute("SELECT 1 FROM tasks WHERE session_id=? AND status IN ('queued','running')", (sid,)).fetchone():
+                        raise AppError('busy', '当前会话还有任务正在运行。', 409)
+                    c.execute('DELETE FROM answer_versions WHERE message_id IN (SELECT id FROM messages WHERE session_id=?)', (sid,))
+                    for table in ['learning_state', 'messages', 'files', 'tasks']:
+                        c.execute(f'DELETE FROM {table} WHERE session_id=?', (sid,))
+                    c.execute('DELETE FROM sessions WHERE id=?', (sid,))
+                    # Roll back authoritative deletion if cleanup fails, so the
+                    # session remains visible and deletion can be retried.
+                    cache.remove(sid)
+        except sqlite3.OperationalError as exc:
+            if 'locked' in str(exc).lower():
+                raise AppError('busy', '会话索引正在更新，请稍后重试删除。', 409) from None
+            raise
 
     def detail(self, sid):
         with self.connection() as c:
@@ -293,7 +352,7 @@ class Store:
             c.execute('UPDATE tasks SET status=?,result=?,error=?,updated_at=?,session_id=coalesce(?,session_id) WHERE id=?',
                       (status, dump(result) if result is not None else None, dump(error) if error else None, now(), sid, tid))
 
-    def complete_task(self, tid, result, mode):
+    def complete_task(self, tid, result, mode, *, build_index=True):
         """Save artifacts and success together: retry cannot duplicate a saved answer."""
         with self.connection() as c:
             c.execute('BEGIN IMMEDIATE')
@@ -335,3 +394,6 @@ class Store:
                 public_result = {'session_id': sid, 'message_id': mid, 'version': previous + 1}
             c.execute("UPDATE tasks SET status='succeeded',result=?,error=NULL,session_id=?,updated_at=? WHERE id=?",
                       (dump(public_result), sid, now(), tid))
+
+        if build_index and row['kind'] in {'session', 'files'}:
+            self.refresh_index(sid)

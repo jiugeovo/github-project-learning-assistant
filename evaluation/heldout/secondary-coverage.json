@@ -1,0 +1,98 @@
+[
+  {
+    "id": "heldout-schedule-cancel-isolation",
+    "mode": "legacy",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-schedule-cancel-isolation",
+    "mode": "index",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-schedule-exception-propagation",
+    "mode": "legacy",
+    "primary_recall": 0.3333333333333333,
+    "expanded_span_recall": 0.3333333333333333
+  },
+  {
+    "id": "heldout-schedule-exception-propagation",
+    "mode": "index",
+    "primary_recall": 0.3333333333333333,
+    "expanded_span_recall": 0.3333333333333333
+  },
+  {
+    "id": "heldout-schedule-parallel-policy",
+    "mode": "legacy",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-schedule-parallel-policy",
+    "mode": "index",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-schedule-runtime-unknown",
+    "mode": "legacy",
+    "primary_recall": null,
+    "expanded_span_recall": null
+  },
+  {
+    "id": "heldout-schedule-runtime-unknown",
+    "mode": "index",
+    "primary_recall": null,
+    "expanded_span_recall": null
+  },
+  {
+    "id": "heldout-deepseek-harness-timeout-default-cap",
+    "mode": "legacy",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-deepseek-harness-timeout-default-cap",
+    "mode": "index",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-deepseek-harness-duration-negative",
+    "mode": "legacy",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 1.0
+  },
+  {
+    "id": "heldout-deepseek-harness-duration-negative",
+    "mode": "index",
+    "primary_recall": 1.0,
+    "expanded_span_recall": 0.6666666666666666
+  },
+  {
+    "id": "heldout-deepseek-harness-todo-duplicate",
+    "mode": "legacy",
+    "primary_recall": 0.5,
+    "expanded_span_recall": 0.5
+  },
+  {
+    "id": "heldout-deepseek-harness-todo-duplicate",
+    "mode": "index",
+    "primary_recall": 0.5,
+    "expanded_span_recall": 0.5
+  },
+  {
+    "id": "heldout-deepseek-harness-runtime-unknown",
+    "mode": "legacy",
+    "primary_recall": null,
+    "expanded_span_recall": null
+  },
+  {
+    "id": "heldout-deepseek-harness-runtime-unknown",
+    "mode": "index",
+    "primary_recall": null,
+    "expanded_span_recall": null
+  }
+]

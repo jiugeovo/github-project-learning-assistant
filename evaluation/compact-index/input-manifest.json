@@ -1,0 +1,13 @@
+{
+  "base_commit": "1251a7a1e581c4a8e2b9ab9666bf7b223a16531e",
+  "archives": [
+    {
+      "archive": "compact-index-experiment-source.tar.gz",
+      "sha256": "b7ee672db50237d3962648d42f16c9ca517d81d436d6184c4d643510f3a37f6b"
+    },
+    {
+      "archive": "compact-index-benchmark-report(1).zip",
+      "sha256": "6d5a9190eb20a2068df2dbcc3acbbc2d7d976a24d9c9b157ed028e09725efd5b"
+    }
+  ]
+}

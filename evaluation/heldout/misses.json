@@ -1,0 +1,270 @@
+[
+  {
+    "id": "heldout-schedule-exception-propagation",
+    "mode": "legacy",
+    "missing_gold": [
+      {
+        "path": "docs/exception-handling.rst",
+        "start_line": 4,
+        "end_line": 7,
+        "needle": "Schedule doesn't catch exceptions"
+      },
+      {
+        "path": "docs/exception-handling.rst",
+        "start_line": 16,
+        "end_line": 23,
+        "needle": "return schedule.CancelJob"
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 674,
+        "end_line": 698
+      },
+      {
+        "path": "docs/parallel-execution.rst",
+        "start_line": 1,
+        "end_line": 68
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 1453,
+        "end_line": 1478
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 1387,
+        "end_line": 1425
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 819,
+        "end_line": 820
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 700,
+        "end_line": 748
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 33,
+        "end_line": 36
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 39,
+        "end_line": 43
+      },
+      {
+        "path": "docs/examples.rst",
+        "start_line": 1,
+        "end_line": 80
+      },
+      {
+        "path": "docs/examples.rst",
+        "start_line": 217,
+        "end_line": 296
+      }
+    ]
+  },
+  {
+    "id": "heldout-schedule-exception-propagation",
+    "mode": "index",
+    "missing_gold": [
+      {
+        "path": "docs/exception-handling.rst",
+        "start_line": 4,
+        "end_line": 7,
+        "needle": "Schedule doesn't catch exceptions"
+      },
+      {
+        "path": "docs/exception-handling.rst",
+        "start_line": 16,
+        "end_line": 23,
+        "needle": "return schedule.CancelJob"
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 674,
+        "end_line": 698
+      },
+      {
+        "path": "docs/parallel-execution.rst",
+        "start_line": 1,
+        "end_line": 68
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 1453,
+        "end_line": 1478
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 1387,
+        "end_line": 1425
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 819,
+        "end_line": 820
+      },
+      {
+        "path": "schedule/__init__.py",
+        "start_line": 700,
+        "end_line": 748
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 33,
+        "end_line": 36
+      },
+      {
+        "path": "test_schedule.py",
+        "start_line": 39,
+        "end_line": 43
+      },
+      {
+        "path": "docs/examples.rst",
+        "start_line": 1,
+        "end_line": 80
+      },
+      {
+        "path": "docs/examples.rst",
+        "start_line": 217,
+        "end_line": 296
+      }
+    ]
+  },
+  {
+    "id": "heldout-deepseek-harness-todo-duplicate",
+    "mode": "legacy",
+    "missing_gold": [
+      {
+        "path": "packages/todo/tool-todo/src/index.ts",
+        "start_line": 85,
+        "end_line": 90,
+        "needle": "if (seen.has(content))"
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+        "start_line": 145,
+        "end_line": 224
+      },
+      {
+        "path": "packages/todo/tool-todo/tests/integration.spec.ts",
+        "start_line": 73,
+        "end_line": 101
+      },
+      {
+        "path": "packages/todo/tool-todo/tests/integration.spec.ts",
+        "start_line": 1,
+        "end_line": 80
+      },
+      {
+        "path": "packages/client/ui-tool/tests/todo-history.client.spec.ts",
+        "start_line": 1,
+        "end_line": 73
+      },
+      {
+        "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+        "start_line": 1,
+        "end_line": 80
+      },
+      {
+        "path": "apps/cli/tests/profiles/headless/tests/todo-write.e2e.ts",
+        "start_line": 1,
+        "end_line": 58
+      },
+      {
+        "path": "packages/todo/tool-todo/tests/loader-composition.spec.ts",
+        "start_line": 73,
+        "end_line": 149
+      },
+      {
+        "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+        "start_line": 217,
+        "end_line": 296
+      },
+      {
+        "path": ".agents/notes/archived/feature/2026-06-29-todo-write-tool.zh.md",
+        "start_line": 44,
+        "end_line": 52
+      },
+      {
+        "path": ".agents/notes/archived/feature/2026-06-29-todo-write-tool.md",
+        "start_line": 44,
+        "end_line": 52
+      }
+    ]
+  },
+  {
+    "id": "heldout-deepseek-harness-todo-duplicate",
+    "mode": "index",
+    "missing_gold": [
+      {
+        "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+        "start_line": 194,
+        "end_line": 200,
+        "needle": "expect(result.isError).toBe(true)"
+      }
+    ],
+    "retrieved": [
+      {
+        "path": "packages/todo/tool-todo/src/index.ts",
+        "start_line": 80,
+        "end_line": 100
+      },
+      {
+        "path": "packages/todo/tool-todo/src/index.ts",
+        "start_line": 190,
+        "end_line": 213
+      },
+      {
+        "path": "snapshots/session/todo-write/session.v4.jsonl",
+        "start_line": 15,
+        "end_line": 20
+      },
+      {
+        "path": "snapshots/session/todo-write/session.v2.jsonl",
+        "start_line": 14,
+        "end_line": 19
+      },
+      {
+        "path": "snapshots/session/todo-write/session.v3.jsonl",
+        "start_line": 15,
+        "end_line": 20
+      },
+      {
+        "path": "snapshots/session/todo-write/session.v4.jsonl",
+        "start_line": 14,
+        "end_line": 20
+      },
+      {
+        "path": "snapshots/session/todo-write/session.v2.jsonl",
+        "start_line": 13,
+        "end_line": 19
+      },
+      {
+        "path": "snapshots/session/todo-write/session.v3.jsonl",
+        "start_line": 14,
+        "end_line": 20
+      },
+      {
+        "path": "packages/todo/README.md",
+        "start_line": 32,
+        "end_line": 41
+      },
+      {
+        "path": "packages/todo/README.zh.md",
+        "start_line": 32,
+        "end_line": 41
+      }
+    ]
+  }
+]

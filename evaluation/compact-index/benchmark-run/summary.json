@@ -1,0 +1,800 @@
+{
+  "methodology": {
+    "build_trials": 1,
+    "warm_repeats_per_case": 3,
+    "integrated_repeats_per_case": 3,
+    "cold_process_repeats_per_representative_case": 3,
+    "os_cache_flushed": false,
+    "integrated": "source reload + full fingerprint + engine + exact bounding; excludes Store session validation and lifecycle locks",
+    "model_calls": 0,
+    "quality": "first10 exact bounded chunks; source coverage recall only; answer/citation semantics and refusal unmeasured",
+    "heldout": "historically frozen 8 cases reused for regression, not newly independent test"
+  },
+  "build": [
+    {
+      "mode": "original",
+      "corpus": "schedule",
+      "build_ms": 145.99677100000008,
+      "build_peak_rss_kib": 24424,
+      "source_load_ms": 0.5041189999701601,
+      "source_loaded_rss_kib": 17812,
+      "after_build_rss_kib": 23696,
+      "idle_rss_kib": 23700,
+      "disk_bytes": {
+        "original-schedule.sqlite3": 819200
+      },
+      "dbstat_bytes": {
+        "chunks": 409600,
+        "link_source": 4096,
+        "links": 12288,
+        "metadata": 4096,
+        "search_config": 4096,
+        "search_content": 163840,
+        "search_data": 81920,
+        "search_docsize": 4096,
+        "search_idx": 4096,
+        "sqlite_autoindex_metadata_1": 4096,
+        "sqlite_autoindex_terms_1": 40960,
+        "sqlite_schema": 4096,
+        "symbol_name": 12288,
+        "symbol_qualified": 12288,
+        "symbols": 16384,
+        "terms": 40960
+      },
+      "stats": {
+        "schema_version": 3,
+        "fingerprint": "b359720dc5c7dc902a315798d34c1dd9fe2708e860d776c410c54a84cac98e56",
+        "files": 30,
+        "chunks": 234,
+        "symbols": 170,
+        "build_ms": 145.59579700005543
+      }
+    },
+    {
+      "mode": "contentless",
+      "corpus": "schedule",
+      "build_ms": 178.6571569999751,
+      "build_peak_rss_kib": 24364,
+      "source_load_ms": 0.3811039999845889,
+      "source_loaded_rss_kib": 17804,
+      "after_build_rss_kib": 23484,
+      "idle_rss_kib": 23488,
+      "disk_bytes": {
+        "contentless-schedule.sqlite3": 655360
+      },
+      "dbstat_bytes": {
+        "chunks": 409600,
+        "link_source": 4096,
+        "links": 12288,
+        "metadata": 4096,
+        "search_config": 4096,
+        "search_data": 81920,
+        "search_docsize": 4096,
+        "search_idx": 4096,
+        "sqlite_autoindex_metadata_1": 4096,
+        "sqlite_autoindex_terms_1": 40960,
+        "sqlite_schema": 4096,
+        "symbol_name": 12288,
+        "symbol_qualified": 12288,
+        "symbols": 16384,
+        "terms": 40960
+      },
+      "stats": {
+        "schema_version": 4,
+        "storage_mode": "contentless",
+        "fingerprint": "b359720dc5c7dc902a315798d34c1dd9fe2708e860d776c410c54a84cac98e56",
+        "files": 30,
+        "chunks": 234,
+        "symbols": 170,
+        "build_ms": 178.36377399999037
+      }
+    },
+    {
+      "mode": "compressed",
+      "corpus": "schedule",
+      "build_ms": 215.57278900002075,
+      "build_peak_rss_kib": 24424,
+      "source_load_ms": 0.6844409999757772,
+      "source_loaded_rss_kib": 17736,
+      "after_build_rss_kib": 23016,
+      "idle_rss_kib": 23020,
+      "disk_bytes": {
+        "compressed-schedule.sqlite3": 421888
+      },
+      "dbstat_bytes": {
+        "chunks": 176128,
+        "link_source": 4096,
+        "links": 12288,
+        "metadata": 4096,
+        "search_config": 4096,
+        "search_data": 81920,
+        "search_docsize": 4096,
+        "search_idx": 4096,
+        "sqlite_autoindex_metadata_1": 4096,
+        "sqlite_autoindex_terms_1": 40960,
+        "sqlite_schema": 4096,
+        "symbol_name": 12288,
+        "symbol_qualified": 12288,
+        "symbols": 16384,
+        "terms": 40960
+      },
+      "stats": {
+        "schema_version": 4,
+        "storage_mode": "compressed",
+        "fingerprint": "b359720dc5c7dc902a315798d34c1dd9fe2708e860d776c410c54a84cac98e56",
+        "files": 30,
+        "chunks": 234,
+        "symbols": 170,
+        "build_ms": 215.3185659999508
+      }
+    },
+    {
+      "mode": "original",
+      "corpus": "deepseek-harness",
+      "build_ms": 58464.924759000045,
+      "build_peak_rss_kib": 1164688,
+      "source_load_ms": 142.95205600001282,
+      "source_loaded_rss_kib": 213552,
+      "after_build_rss_kib": 970372,
+      "idle_rss_kib": 936160,
+      "disk_bytes": {
+        "original-deepseek-harness.sqlite3": 576872448
+      },
+      "dbstat_bytes": {
+        "chunks": 335945728,
+        "link_source": 462848,
+        "links": 876544,
+        "metadata": 4096,
+        "search_config": 4096,
+        "search_content": 146788352,
+        "search_data": 58900480,
+        "search_docsize": 1490944,
+        "search_idx": 188416,
+        "sqlite_autoindex_metadata_1": 4096,
+        "sqlite_autoindex_terms_1": 14508032,
+        "sqlite_schema": 4096,
+        "symbol_name": 1196032,
+        "symbol_qualified": 1351680,
+        "symbols": 2060288,
+        "terms": 13086720
+      },
+      "stats": {
+        "schema_version": 3,
+        "fingerprint": "a9165a555544f640e4f3c3a489d162b83ad36ff9129c2d9d67952c0d9ccd2e6b",
+        "files": 18840,
+        "chunks": 133008,
+        "symbols": 50236,
+        "build_ms": 58230.498418000025
+      }
+    },
+    {
+      "mode": "contentless",
+      "corpus": "deepseek-harness",
+      "build_ms": 51252.90814099992,
+      "build_peak_rss_kib": 1164744,
+      "source_load_ms": 160.16033400001106,
+      "source_loaded_rss_kib": 213608,
+      "after_build_rss_kib": 973056,
+      "idle_rss_kib": 939724,
+      "disk_bytes": {
+        "contentless-deepseek-harness.sqlite3": 430084096
+      },
+      "dbstat_bytes": {
+        "chunks": 335945728,
+        "link_source": 462848,
+        "links": 876544,
+        "metadata": 4096,
+        "search_config": 4096,
+        "search_data": 58900480,
+        "search_docsize": 1490944,
+        "search_idx": 188416,
+        "sqlite_autoindex_metadata_1": 4096,
+        "sqlite_autoindex_terms_1": 14508032,
+        "sqlite_schema": 4096,
+        "symbol_name": 1196032,
+        "symbol_qualified": 1351680,
+        "symbols": 2060288,
+        "terms": 13086720
+      },
+      "stats": {
+        "schema_version": 4,
+        "storage_mode": "contentless",
+        "fingerprint": "a9165a555544f640e4f3c3a489d162b83ad36ff9129c2d9d67952c0d9ccd2e6b",
+        "files": 18840,
+        "chunks": 133008,
+        "symbols": 50236,
+        "build_ms": 51061.10665400002
+      }
+    },
+    {
+      "mode": "compressed",
+      "corpus": "deepseek-harness",
+      "build_ms": 64280.36417599992,
+      "build_peak_rss_kib": 897200,
+      "source_load_ms": 191.35482000001502,
+      "source_loaded_rss_kib": 213612,
+      "after_build_rss_kib": 696812,
+      "idle_rss_kib": 663576,
+      "disk_bytes": {
+        "compressed-deepseek-harness.sqlite3": 251342848
+      },
+      "dbstat_bytes": {
+        "chunks": 157204480,
+        "link_source": 462848,
+        "links": 876544,
+        "metadata": 4096,
+        "search_config": 4096,
+        "search_data": 58900480,
+        "search_docsize": 1490944,
+        "search_idx": 188416,
+        "sqlite_autoindex_metadata_1": 4096,
+        "sqlite_autoindex_terms_1": 14508032,
+        "sqlite_schema": 4096,
+        "symbol_name": 1196032,
+        "symbol_qualified": 1351680,
+        "symbols": 2060288,
+        "terms": 13086720
+      },
+      "stats": {
+        "schema_version": 4,
+        "storage_mode": "compressed",
+        "fingerprint": "a9165a555544f640e4f3c3a489d162b83ad36ff9129c2d9d67952c0d9ccd2e6b",
+        "files": 18840,
+        "chunks": 133008,
+        "symbols": 50236,
+        "build_ms": 64045.34886100009
+      }
+    }
+  ],
+  "query": [
+    {
+      "mode": "original",
+      "corpus": "schedule",
+      "baseline_rss_kib": 17444,
+      "loaded_rss_kib": 17900,
+      "after_query_rss_kib": 19904,
+      "query_peak_rss_kib": 19852,
+      "idle_rss_kib": 19908,
+      "summary": [
+        {
+          "suite": "development",
+          "case_count": 6,
+          "answerable_count": 5,
+          "macro_recall_at_10": 1.0,
+          "warm_engine_median_ms": 6.74682050004094,
+          "warm_bounded_median_ms": 6.995930500067971,
+          "integrated_component_median_ms": 7.390123999982734
+        },
+        {
+          "suite": "frozen_heldout",
+          "case_count": 4,
+          "answerable_count": 3,
+          "macro_recall_at_10": 0.7777777777777778,
+          "warm_engine_median_ms": 7.07477349999408,
+          "warm_bounded_median_ms": 7.4871445000326275,
+          "integrated_component_median_ms": 8.21116549997214
+        }
+      ]
+    },
+    {
+      "mode": "contentless",
+      "corpus": "schedule",
+      "baseline_rss_kib": 17380,
+      "loaded_rss_kib": 17836,
+      "after_query_rss_kib": 19900,
+      "query_peak_rss_kib": 19824,
+      "idle_rss_kib": 19904,
+      "summary": [
+        {
+          "suite": "development",
+          "case_count": 6,
+          "answerable_count": 5,
+          "macro_recall_at_10": 1.0,
+          "warm_engine_median_ms": 7.258647000014662,
+          "warm_bounded_median_ms": 7.474206500091896,
+          "integrated_component_median_ms": 8.017018500027007
+        },
+        {
+          "suite": "frozen_heldout",
+          "case_count": 4,
+          "answerable_count": 3,
+          "macro_recall_at_10": 0.7777777777777778,
+          "warm_engine_median_ms": 6.762835000017731,
+          "warm_bounded_median_ms": 7.135626499973569,
+          "integrated_component_median_ms": 8.184801500021877
+        }
+      ]
+    },
+    {
+      "mode": "compressed",
+      "corpus": "schedule",
+      "baseline_rss_kib": 17376,
+      "loaded_rss_kib": 17832,
+      "after_query_rss_kib": 19572,
+      "query_peak_rss_kib": 19684,
+      "idle_rss_kib": 19512,
+      "summary": [
+        {
+          "suite": "development",
+          "case_count": 6,
+          "answerable_count": 5,
+          "macro_recall_at_10": 1.0,
+          "warm_engine_median_ms": 10.573778999969363,
+          "warm_bounded_median_ms": 10.932829499950003,
+          "integrated_component_median_ms": 9.74731100001236
+        },
+        {
+          "suite": "frozen_heldout",
+          "case_count": 4,
+          "answerable_count": 3,
+          "macro_recall_at_10": 0.7777777777777778,
+          "warm_engine_median_ms": 9.048444000029576,
+          "warm_bounded_median_ms": 9.401921500057142,
+          "integrated_component_median_ms": 9.974118000059207
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "corpus": "deepseek-harness",
+      "baseline_rss_kib": 17372,
+      "loaded_rss_kib": 213660,
+      "after_query_rss_kib": 219148,
+      "query_peak_rss_kib": 219344,
+      "idle_rss_kib": 219152,
+      "summary": [
+        {
+          "suite": "development",
+          "case_count": 4,
+          "answerable_count": 4,
+          "macro_recall_at_10": 1.0,
+          "warm_engine_median_ms": 30.967488500039053,
+          "warm_bounded_median_ms": 32.51110799999424,
+          "integrated_component_median_ms": 286.1513834999414
+        },
+        {
+          "suite": "frozen_heldout",
+          "case_count": 4,
+          "answerable_count": 3,
+          "macro_recall_at_10": 0.8333333333333334,
+          "warm_engine_median_ms": 51.965442000039275,
+          "warm_bounded_median_ms": 54.54879450002181,
+          "integrated_component_median_ms": 326.0788815000524
+        }
+      ]
+    },
+    {
+      "mode": "contentless",
+      "corpus": "deepseek-harness",
+      "baseline_rss_kib": 17388,
+      "loaded_rss_kib": 213624,
+      "after_query_rss_kib": 218624,
+      "query_peak_rss_kib": 219040,
+      "idle_rss_kib": 218628,
+      "summary": [
+        {
+          "suite": "development",
+          "case_count": 4,
+          "answerable_count": 4,
+          "macro_recall_at_10": 1.0,
+          "warm_engine_median_ms": 28.00317300000188,
+          "warm_bounded_median_ms": 29.406331000018326,
+          "integrated_component_median_ms": 274.79832649999025
+        },
+        {
+          "suite": "frozen_heldout",
+          "case_count": 4,
+          "answerable_count": 3,
+          "macro_recall_at_10": 0.8333333333333334,
+          "warm_engine_median_ms": 58.64302750001116,
+          "warm_bounded_median_ms": 61.35718099994847,
+          "integrated_component_median_ms": 293.29732650001006
+        }
+      ]
+    },
+    {
+      "mode": "compressed",
+      "corpus": "deepseek-harness",
+      "baseline_rss_kib": 17448,
+      "loaded_rss_kib": 213684,
+      "after_query_rss_kib": 218440,
+      "query_peak_rss_kib": 218660,
+      "idle_rss_kib": 218444,
+      "summary": [
+        {
+          "suite": "development",
+          "case_count": 4,
+          "answerable_count": 4,
+          "macro_recall_at_10": 1.0,
+          "warm_engine_median_ms": 39.64304449982592,
+          "warm_bounded_median_ms": 41.98317399982443,
+          "integrated_component_median_ms": 317.6558240000986
+        },
+        {
+          "suite": "frozen_heldout",
+          "case_count": 4,
+          "answerable_count": 3,
+          "macro_recall_at_10": 0.8333333333333334,
+          "warm_engine_median_ms": 54.39334200002577,
+          "warm_bounded_median_ms": 56.74971700011611,
+          "integrated_component_median_ms": 318.7843740000744
+        }
+      ]
+    }
+  ],
+  "output_equality": [
+    {
+      "mode": "original",
+      "corpus": "schedule",
+      "cases": 10,
+      "identical": 10,
+      "mismatches": []
+    },
+    {
+      "mode": "contentless",
+      "corpus": "schedule",
+      "cases": 10,
+      "identical": 10,
+      "mismatches": []
+    },
+    {
+      "mode": "compressed",
+      "corpus": "schedule",
+      "cases": 10,
+      "identical": 10,
+      "mismatches": []
+    },
+    {
+      "mode": "original",
+      "corpus": "deepseek-harness",
+      "cases": 8,
+      "identical": 8,
+      "mismatches": []
+    },
+    {
+      "mode": "contentless",
+      "corpus": "deepseek-harness",
+      "cases": 8,
+      "identical": 8,
+      "mismatches": []
+    },
+    {
+      "mode": "compressed",
+      "corpus": "deepseek-harness",
+      "cases": 8,
+      "identical": 8,
+      "mismatches": []
+    }
+  ],
+  "cold_process": [
+    {
+      "mode": "original",
+      "corpus": "schedule",
+      "case_id": "schedule-entry-periodic",
+      "engine_median_ms": 7.247166000070138,
+      "source_load_median_ms": 0.4564869998375798,
+      "peak_rss_max_kib": 16348,
+      "samples": [
+        {
+          "mode": "original",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 5,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.40936699997473625,
+          "loaded_rss_kib": 15596,
+          "engine_ms": 6.598900000199137,
+          "bound_ms": 0.30468899990410137,
+          "query_rss_kib": 16528,
+          "peak_rss_kib": 16344
+        },
+        {
+          "mode": "original",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 11,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.4564869998375798,
+          "loaded_rss_kib": 15596,
+          "engine_ms": 8.20407699984571,
+          "bound_ms": 0.28819400017709995,
+          "query_rss_kib": 16524,
+          "peak_rss_kib": 16348
+        },
+        {
+          "mode": "original",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 17,
+          "initial_rss_kib": 15200,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.4946860001382447,
+          "loaded_rss_kib": 15592,
+          "engine_ms": 7.247166000070138,
+          "bound_ms": 0.2971479998450377,
+          "query_rss_kib": 16524,
+          "peak_rss_kib": 16344
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "corpus": "deepseek-harness",
+      "case_id": "dsh-title-validation",
+      "engine_median_ms": 18.340125000122498,
+      "source_load_median_ms": 150.99760800012518,
+      "peak_rss_max_kib": 213768,
+      "samples": [
+        {
+          "mode": "original",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 6,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 150.99760800012518,
+          "loaded_rss_kib": 210452,
+          "engine_ms": 25.549515000193423,
+          "bound_ms": 1.8147539999517903,
+          "query_rss_kib": 213836,
+          "peak_rss_kib": 213764
+        },
+        {
+          "mode": "original",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 12,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 139.3843690000267,
+          "loaded_rss_kib": 210452,
+          "engine_ms": 18.340125000122498,
+          "bound_ms": 1.8190299999787385,
+          "query_rss_kib": 213840,
+          "peak_rss_kib": 213768
+        },
+        {
+          "mode": "original",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 18,
+          "initial_rss_kib": 15200,
+          "os_cache_flushed": false,
+          "source_load_ms": 155.96446799986552,
+          "loaded_rss_kib": 210448,
+          "engine_ms": 17.321852000122817,
+          "bound_ms": 1.8816849999439,
+          "query_rss_kib": 213836,
+          "peak_rss_kib": 213760
+        }
+      ]
+    },
+    {
+      "mode": "contentless",
+      "corpus": "schedule",
+      "case_id": "schedule-entry-periodic",
+      "engine_median_ms": 8.36366800012911,
+      "source_load_median_ms": 0.4267120000349678,
+      "peak_rss_max_kib": 16352,
+      "samples": [
+        {
+          "mode": "contentless",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 7,
+          "initial_rss_kib": 15208,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.4451209999842831,
+          "loaded_rss_kib": 15600,
+          "engine_ms": 8.36366800012911,
+          "bound_ms": 0.3124709999156039,
+          "query_rss_kib": 16536,
+          "peak_rss_kib": 16352
+        },
+        {
+          "mode": "contentless",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 13,
+          "initial_rss_kib": 15196,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.39048799999363837,
+          "loaded_rss_kib": 15588,
+          "engine_ms": 7.273345999919911,
+          "bound_ms": 0.2683140000954154,
+          "query_rss_kib": 16524,
+          "peak_rss_kib": 16340
+        },
+        {
+          "mode": "contentless",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 19,
+          "initial_rss_kib": 15208,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.4267120000349678,
+          "loaded_rss_kib": 15600,
+          "engine_ms": 10.870803999978307,
+          "bound_ms": 0.2937829999609676,
+          "query_rss_kib": 16536,
+          "peak_rss_kib": 16352
+        }
+      ]
+    },
+    {
+      "mode": "contentless",
+      "corpus": "deepseek-harness",
+      "case_id": "dsh-title-validation",
+      "engine_median_ms": 19.28884500011918,
+      "source_load_median_ms": 157.55621700009215,
+      "peak_rss_max_kib": 213764,
+      "samples": [
+        {
+          "mode": "contentless",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 8,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 157.55621700009215,
+          "loaded_rss_kib": 210452,
+          "engine_ms": 19.49972300008085,
+          "bound_ms": 1.8841080000129296,
+          "query_rss_kib": 213848,
+          "peak_rss_kib": 213764
+        },
+        {
+          "mode": "contentless",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 14,
+          "initial_rss_kib": 15212,
+          "os_cache_flushed": false,
+          "source_load_ms": 148.07249199998296,
+          "loaded_rss_kib": 210460,
+          "engine_ms": 19.28884500011918,
+          "bound_ms": 1.8162960000154271,
+          "query_rss_kib": 213864,
+          "peak_rss_kib": 213680
+        },
+        {
+          "mode": "contentless",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 20,
+          "initial_rss_kib": 15208,
+          "os_cache_flushed": false,
+          "source_load_ms": 159.15094000001773,
+          "loaded_rss_kib": 210440,
+          "engine_ms": 19.044866999820442,
+          "bound_ms": 1.9617450000168901,
+          "query_rss_kib": 213844,
+          "peak_rss_kib": 213748
+        }
+      ]
+    },
+    {
+      "mode": "compressed",
+      "corpus": "schedule",
+      "case_id": "schedule-entry-periodic",
+      "engine_median_ms": 8.637851000003138,
+      "source_load_median_ms": 0.39868099997875106,
+      "peak_rss_max_kib": 16348,
+      "samples": [
+        {
+          "mode": "compressed",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 9,
+          "initial_rss_kib": 15200,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.46429899998656765,
+          "loaded_rss_kib": 15592,
+          "engine_ms": 8.637851000003138,
+          "bound_ms": 0.9995360001084919,
+          "query_rss_kib": 16460,
+          "peak_rss_kib": 16344
+        },
+        {
+          "mode": "compressed",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 15,
+          "initial_rss_kib": 15196,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.39868099997875106,
+          "loaded_rss_kib": 15588,
+          "engine_ms": 8.763108999801261,
+          "bound_ms": 0.30933600010030204,
+          "query_rss_kib": 16452,
+          "peak_rss_kib": 16340
+        },
+        {
+          "mode": "compressed",
+          "corpus": "schedule",
+          "case_id": "schedule-entry-periodic",
+          "pid": 21,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 0.3936130001420679,
+          "loaded_rss_kib": 15596,
+          "engine_ms": 7.831445999954667,
+          "bound_ms": 0.3183700000590761,
+          "query_rss_kib": 16464,
+          "peak_rss_kib": 16348
+        }
+      ]
+    },
+    {
+      "mode": "compressed",
+      "corpus": "deepseek-harness",
+      "case_id": "dsh-title-validation",
+      "engine_median_ms": 18.845925999812607,
+      "source_load_median_ms": 150.54786099995,
+      "peak_rss_max_kib": 213772,
+      "samples": [
+        {
+          "mode": "compressed",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 10,
+          "initial_rss_kib": 15220,
+          "os_cache_flushed": false,
+          "source_load_ms": 174.77875899999162,
+          "loaded_rss_kib": 210456,
+          "engine_ms": 17.701523999903657,
+          "bound_ms": 1.6746620001413248,
+          "query_rss_kib": 213940,
+          "peak_rss_kib": 213764
+        },
+        {
+          "mode": "compressed",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 16,
+          "initial_rss_kib": 15204,
+          "os_cache_flushed": false,
+          "source_load_ms": 150.54786099995,
+          "loaded_rss_kib": 210452,
+          "engine_ms": 22.822678000011365,
+          "bound_ms": 1.867893999815351,
+          "query_rss_kib": 213924,
+          "peak_rss_kib": 213772
+        },
+        {
+          "mode": "compressed",
+          "corpus": "deepseek-harness",
+          "case_id": "dsh-title-validation",
+          "pid": 22,
+          "initial_rss_kib": 15208,
+          "os_cache_flushed": false,
+          "source_load_ms": 140.83262199983437,
+          "loaded_rss_kib": 210444,
+          "engine_ms": 18.845925999812607,
+          "bound_ms": 1.7278020000048855,
+          "query_rss_kib": 213928,
+          "peak_rss_kib": 213752
+        }
+      ]
+    }
+  ],
+  "corpus_validation": [
+    {
+      "corpus": "schedule",
+      "verified_blob_count": 30,
+      "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651"
+    },
+    {
+      "corpus": "deepseek-harness",
+      "verified_blob_count": 18840,
+      "commit": "22ddee3792402c3e70ec5f86a63c3e3e895a2f60"
+    }
+  ],
+  "archive_sha256": {
+    "full-corpus-evaluation.zip": "838b68a84fc5843348636f0f57bcd24e0bc1b8049463bf4762b0ee91f7e5745b",
+    "heldout-evaluation.zip": "f88c25c723697bba9eea63aec3cfb3c45a596af63866b7c5b701e0c263adeff9",
+    "full-corpus-final-comparison.zip": "912e06221d4bd1854f7fc6d9697badae6e947f9d5e1396847e95ff4cc59f29c8"
+  }
+}

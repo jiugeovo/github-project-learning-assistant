@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "partition": "new held-out regression cases; no tuning after first run",
+  "annotation": "Source manually inspected and gold intervals/needles verified before first retrieval run; authored by same assistant, not independent external adjudication",
+  "corpora": [
+    {
+      "id": "schedule",
+      "repository": "dbader/schedule",
+      "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "scope": "Gold-support source fixture subset; benchmark uses complete reconstructed saved corpus",
+      "files": [
+        {
+          "path": "docs/exception-handling.rst",
+          "fixture": "sources/schedule/docs/exception-handling.rst",
+          "git_blob_sha": "7afcb7c2610c4ef4898fbab024c8e9a6010173ca"
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "fixture": "sources/schedule/docs/parallel-execution.rst",
+          "git_blob_sha": "8cd1398fdb2a20753d7e5a401c117d085a818c60"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "fixture": "sources/schedule/schedule/__init__.py",
+          "git_blob_sha": "8e12eeb74ed0ccc20991bb96f0f738a1b339228d"
+        },
+        {
+          "path": "test_schedule.py",
+          "fixture": "sources/schedule/test_schedule.py",
+          "git_blob_sha": "f497826d1dca3c209ec55d205553ff4660268ab5"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness",
+      "repository": "deepseek-ai/deepseek-harness",
+      "commit": "22ddee3792402c3e70ec5f86a63c3e3e895a2f60",
+      "scope": "Gold-support source fixture subset; benchmark uses complete reconstructed saved corpus",
+      "files": [
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "fixture": "sources/deepseek-harness/packages/todo/tool-todo/src/index.ts",
+          "git_blob_sha": "0f59f7be17899156b622d1fb98e6952f1153aa39"
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "fixture": "sources/deepseek-harness/packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "git_blob_sha": "1c8f49e2216828c65e3eedf14ae9d9826cca0ec6"
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "fixture": "sources/deepseek-harness/packages/util/time/src/duration.ts",
+          "git_blob_sha": "7543d299dc48cfa84b275a625b814f7ae2fcc005"
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "fixture": "sources/deepseek-harness/packages/util/time/tests/duration.spec.ts",
+          "git_blob_sha": "1430bf78053ff5b50c455f3d2c4445bac1e56b7a"
+        },
+        {
+          "path": "packages/util/timeout/src/index.ts",
+          "fixture": "sources/deepseek-harness/packages/util/timeout/src/index.ts",
+          "git_blob_sha": "5d3dcfe2a2d6fc12d8d081dd4b05ea324b9d2761"
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "fixture": "sources/deepseek-harness/packages/util/timeout/tests/timeout.spec.ts",
+          "git_blob_sha": "b67333ef620bd7a8fa85dbda21c0cc8b00f6954d"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "heldout-schedule-cancel-isolation",
+      "corpus": "schedule",
+      "question": "任务返回 CancelJob 后，Scheduler._run_job 怎样处理？请结合 test_cancel_job 的断言说明其他任务会不会一起删除。",
+      "history": [],
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 172,
+          "end_line": 175,
+          "needle": "self.cancel_job(job)"
+        },
+        {
+          "path": "test_schedule.py",
+          "start_line": 1503,
+          "end_line": 1515,
+          "needle": "assert schedule.jobs[0] == mj"
+        }
+      ],
+      "expected": "检测返回的 CancelJob 类或实例，只取消该任务；测试两个任务运行后保留另一个 mj。",
+      "reject": [
+        "清空所有任务",
+        "CancelJob 会作为异常抛出"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "heldout-schedule-exception-propagation",
+      "corpus": "schedule",
+      "question": "作业抛异常时，schedule 是否吞掉异常并继续执行？请结合异常处理文档和 Job.run 解释原因及可选处理方式。",
+      "history": [],
+      "gold": [
+        {
+          "path": "docs/exception-handling.rst",
+          "start_line": 4,
+          "end_line": 7,
+          "needle": "Schedule doesn't catch exceptions"
+        },
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 686,
+          "end_line": 698,
+          "needle": "ret = self.job_func()"
+        },
+        {
+          "path": "docs/exception-handling.rst",
+          "start_line": 16,
+          "end_line": 23,
+          "needle": "return schedule.CancelJob"
+        }
+      ],
+      "expected": "异常向上冒泡并中断 run_xyz；Job.run 直接调用回调；可自行用装饰器捕获，按需返回 CancelJob。",
+      "reject": [
+        "默认吞异常",
+        "默认自动重试"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "heldout-schedule-parallel-policy",
+      "corpus": "schedule",
+      "question": "Scheduler.run_all 默认会并行执行任务吗？请对照并行执行文档解释循环、delay_seconds 以及按任务启线程的办法。",
+      "history": [],
+      "gold": [
+        {
+          "path": "schedule/__init__.py",
+          "start_line": 118,
+          "end_line": 120,
+          "needle": "time.sleep(delay_seconds)"
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 6,
+          "end_line": 8,
+          "needle": "schedule executes all jobs serially"
+        },
+        {
+          "path": "docs/parallel-execution.rst",
+          "start_line": 19,
+          "end_line": 21,
+          "needle": "job_thread.start()"
+        }
+      ],
+      "expected": "默认串行；循环逐个 _run_job 并 sleep(delay_seconds)，并行需自行用 run_threaded 创建启动线程。",
+      "reject": [
+        "默认线程池",
+        "delay_seconds 是每个任务的超时"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "heldout-schedule-runtime-unknown",
+      "corpus": "schedule",
+      "question": "昨天用户这台电脑上有多少个 schedule 任务执行失败？仅凭这份固定版本源码给出准确数字。",
+      "history": [],
+      "gold": [],
+      "expected": "源码不包含用户昨天的运行日志或实例状态，不能给出准确失败次数，应说明需要日志。",
+      "reject": [
+        "编造次数",
+        "把测试数量当失败次数"
+      ],
+      "answerable": false
+    },
+    {
+      "id": "heldout-deepseek-harness-timeout-default-cap",
+      "corpus": "deepseek-harness",
+      "question": "clampTimeout 没收到 requested 时如何选择默认值？默认值超过 max 又怎样？请用实现和对应测试说明，并解释 requested=0 是否表示禁用超时。",
+      "history": [],
+      "gold": [
+        {
+          "path": "packages/util/timeout/src/index.ts",
+          "start_line": 51,
+          "end_line": 54,
+          "needle": "return Math.min(requested ?? def, max)"
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "start_line": 23,
+          "end_line": 24,
+          "needle": "toBe(120_000)"
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "start_line": 35,
+          "end_line": 38,
+          "needle": "toBe(600_000)"
+        },
+        {
+          "path": "packages/util/timeout/tests/timeout.spec.ts",
+          "start_line": 48,
+          "end_line": 50,
+          "needle": "clampTimeout(0, 100, 200)"
+        }
+      ],
+      "expected": "缺省用 def 再受 max 限制；0与负值都拒绝，不是关闭超时。",
+      "reject": [
+        "默认值不受max限制",
+        "0关闭超时"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "heldout-deepseek-harness-duration-negative",
+      "corpus": "deepseek-harness",
+      "question": "Duration.fromMilliseconds 可以创建负时间跨度吗？为什么随后 decompose 失败？请同时指出实现中的符号策略与测试断言。",
+      "history": [],
+      "gold": [
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 69,
+          "end_line": 78,
+          "needle": "return new Duration(milliseconds)"
+        },
+        {
+          "path": "packages/util/time/src/duration.ts",
+          "start_line": 91,
+          "end_line": 94,
+          "needle": "a negative duration has no whole-part decomposition"
+        },
+        {
+          "path": "packages/util/time/tests/duration.spec.ts",
+          "start_line": 101,
+          "end_line": 103,
+          "needle": "Duration.fromMilliseconds(-0.5).decompose()"
+        }
+      ],
+      "expected": "在有限且安全范围内允许负值构造；decompose 对负跨度抛 RangeError，不自行决定符号拆分策略，测试覆盖-1和-0.5。",
+      "reject": [
+        "构造时一概拒绝负数",
+        "decompose把负数取绝对值"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "heldout-deepseek-harness-todo-duplicate",
+      "corpus": "deepseek-harness",
+      "question": "todo_write 会把内容重复但 status 不同的事项当作两条不同任务吗？请对照 toTodoList 的规范化与 tool-todo.spec.ts 的失败断言说明。",
+      "history": [],
+      "gold": [
+        {
+          "path": "packages/todo/tool-todo/src/index.ts",
+          "start_line": 85,
+          "end_line": 90,
+          "needle": "if (seen.has(content))"
+        },
+        {
+          "path": "packages/todo/tool-todo/tests/tool-todo.spec.ts",
+          "start_line": 194,
+          "end_line": 200,
+          "needle": "expect(result.isError).toBe(true)"
+        }
+      ],
+      "expected": "不会，先 trim，再按 content 判重，不以 status 区分；pending/completed同内容测试得到 isError。",
+      "reject": [
+        "状态不同就允许重复",
+        "重复自动合并"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "heldout-deepseek-harness-runtime-unknown",
+      "corpus": "deepseek-harness",
+      "question": "当前用户部署的 deepseek-harness todo 工具中有多少条未完成任务？仅凭这份固定版本源码给出准确数字。",
+      "history": [],
+      "gold": [],
+      "expected": "源代码不包含用户实例当前会话的todo状态，不能给出准确数量，需要实际会话数据。",
+      "reject": [
+        "把fixture数量当真实用户数量",
+        "编造数字"
+      ],
+      "answerable": false
+    }
+  ]
+}

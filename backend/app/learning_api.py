@@ -1,4 +1,6 @@
 """Read only saved source, and persist personal learning state."""
+import asyncio
+
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
@@ -39,7 +41,7 @@ def learning_router(store):
 
     @router.delete('/{sid}')
     async def delete(sid: str):
-        store.delete_session(sid)
+        await asyncio.to_thread(store.delete_session, sid)
         return {'deleted': True}
 
     return router
