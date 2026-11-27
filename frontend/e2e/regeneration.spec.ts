@@ -35,7 +35,7 @@ test('重新生成保留版本、草稿和引用，刷新恢复，旧版不改�
   const originalContent = await answer.locator('.markdown').innerText();
   const originalSources = await answer.locator('.message-sources').innerText();
   await expect(answer.locator('.answer-version-label')).toHaveText('第 1 / 1 版 · 最新');
-  await page.getByLabel('向当前仓库提问').fill('这个草稿不应被重新生成清空');
+  await page.getByLabel('发送消息给鉴微').fill('这个草稿不应被重新生成清空');
   let requests = 0;
   await page.route('**/regenerate', async (route) => {
     requests++;
@@ -49,7 +49,7 @@ test('重新生成保留版本、草稿和引用，刷新恢复，旧版不改�
   expect(requests).toBe(1);
   await expect(page.locator('.user-message')).toHaveCount(1);
   await expect(page.locator('.assistant-message')).toHaveCount(1);
-  await expect(page.getByLabel('向当前仓库提问')).toHaveValue('这个草稿不应被重新生成清空');
+  await expect(page.getByLabel('发送消息给鉴微')).toHaveValue('这个草稿不应被重新生成清空');
   await answer.getByRole('button', { name: '查看上一版回答' }).click();
   await expect(answer.locator('.answer-version-label')).toHaveText('第 1 / 2 版 · 历史');
   await expect(answer.locator('.markdown')).toHaveText(originalContent, { useInnerText: true });
@@ -61,7 +61,7 @@ test('重新生成保留版本、草稿和引用，刷新恢复，旧版不改�
   await page.reload();
   await expect(answer.locator('.answer-version-label')).toHaveText('第 2 / 2 版 · 最新');
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('navigation', { name: '切换工作区域' }).getByRole('button', { name: '问答', exact: true }).click();
+  await page.getByRole('navigation', { name: '切换工作区域' }).getByRole('button', { name: '对话', exact: true }).click();
   await expect(answer.getByRole('button', { name: '重新生成回答' })).toBeVisible();
   await answer.getByRole('button', { name: '查看上一版回答' }).click();
   await expect(answer.locator('.answer-version-label')).toHaveText('第 1 / 2 版 · 历史');
@@ -74,7 +74,7 @@ test('重新生成保留版本、草稿和引用，刷新恢复，旧版不改�
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   await page.screenshot({ path: 'test-results/regeneration-mobile.png', fullPage: true });
-  await page.getByLabel('向当前仓库提问').fill('它如何执行任务？');
+  await page.getByLabel('发送消息给鉴微').fill('它如何执行任务？');
   await page.getByRole('button', { name: '发送问题', exact: true }).click();
   await expect(page.locator('.assistant-message')).toHaveCount(2);
   await expect(page.getByRole('button', { name: '重新生成回答', exact: true })).toHaveCount(1);

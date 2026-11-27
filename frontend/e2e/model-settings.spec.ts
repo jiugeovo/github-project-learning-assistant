@@ -1,6 +1,55 @@
 import { expect, test } from '@playwright/test';
 import type { ModelSettings } from '../src/types';
 
+test('套餐授权完成后模型自动进入对话下拉并用于提交', async ({page}) => {
+  const account = 'a'.repeat(32);
+  const session = 'chatgpt-picker-fixture';
+  const task = {id: 'chatgpt-question', kind: 'message', session_id: session};
+  const posts: unknown[] = [];
+  let authorized = false;
+  await page.addInitScript(profile => localStorage.setItem('yuema.chatgpt.welcome.' + profile, 'shown'), account);
+  await page.route('**/api/**', async route => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (path === '/api/health') return route.fulfill({json: {status: 'ok', mode: 'live',
+      model_configured: false, chatgpt_available: true, chatgpt_question_available: true}});
+    if (path === '/api/settings/model') return route.fulfill({json: {mode: 'live', base_url: '', model: '',
+      timeout: 45, api_key_configured: false}});
+    if (path === '/api/settings/chatgpt') return route.fulfill({json: {available: true, connecting: !authorized,
+      active_profile: authorized ? account : null,
+      profiles: authorized ? [{id: account, email: 'sample@example.invalid', signed_in: true, plan_enabled: true}] : []}});
+    if (path === '/api/settings/chatgpt/models') return route.fulfill({json: {models: [{id: 'gpt-fixture', name: 'GPT 样例'}]}});
+    if (path === '/api/sessions') return route.fulfill({json: {sessions: []}});
+    if (path === '/api/sessions/' + session) return route.fulfill({json: {id: session, mode: 'live',
+      repo: {full_name: 'demo/pagination', url: '', commit: 'a'.repeat(40), default_branch: 'main', tree: [], recommended_paths: []},
+      files: [], messages: [], guide: null, active_task: null}});
+    if (path === '/api/sessions/' + session + '/messages' && request.method() === 'POST') {
+      posts.push(request.postDataJSON());
+      return route.fulfill({status: 202, json: {...task, status: 'queued'}});
+    }
+    if (path === '/api/tasks/' + task.id) return route.fulfill({json: {...task, status: 'succeeded', result: {session_id: session}}});
+    await route.abort();
+  });
+
+  await page.setViewportSize({width: 320, height: 700});
+  await page.goto('/?session=' + session);
+  await expect(page.getByRole('tab', {name: '源码阅读'})).toBeVisible();
+  await page.getByRole('button', {name: '对话', exact: true}).click();
+  const picker = page.getByRole('button', {name: '选择模型', exact: true});
+  const choice = page.getByRole('menuitemradio', {name: 'GPT 样例'});
+  await picker.click();
+  await expect(choice).toHaveCount(0);
+  authorized = true;
+  await expect(choice).toBeVisible();
+  await choice.click();
+  await expect(picker).toHaveText('GPT 样例');
+  await expect(page.getByText('消息、近期对话及用到的源码将发给 OpenAI，使用 ChatGPT 套餐额度。')).toBeVisible();
+  expect(posts).toEqual([]);
+  await page.getByLabel('发送消息给鉴微').fill('list_page 怎样切片？');
+  await page.getByRole('button', {name: '发送问题'}).click();
+  await expect.poll(() => posts).toEqual([{question: 'list_page 怎样切片？', chatgpt: {profile_id: account, model: 'gpt-fixture'}}]);
+});
+
 test('模型设置保存自定义兼容端点，密钥不回显且离线保存不触发模型请求', async ({ page, baseURL }) => {
   expect(new URL(baseURL ?? '').origin).toBe('http://127.0.0.1:8001');
   let settings: ModelSettings = {
@@ -37,6 +86,8 @@ test('模型设置保存自定义兼容端点，密钥不回显且离线保存�
         source_name: String(body.source_name ?? settings.source_name ?? ''),
         models: [...new Set([...(body.models as string[] ?? settings.models ?? []), String(body.model)])],
         base_url: String(body.base_url), model: String(body.model), timeout: Number(body.timeout),
+        max_output_tokens: 'max_output_tokens' in body ? body.max_output_tokens as number | null : settings.max_output_tokens,
+        thinking_mode: body.thinking_mode === 'off' ? 'off' : 'default',
         api_key_configured: body.clear_api_key === true ? false : Boolean(body.api_key) || settings.api_key_configured,
       };
       await route.fulfill({ json: settings });
@@ -55,14 +106,18 @@ test('模型设置保存自定义兼容端点，密钥不回显且离线保存�
   await dialog.getByLabel('API Base URL').fill('http://127.0.0.1:11434/v1');
   await dialog.getByLabel('模型名称').fill('qwen2.5-coder');
   await dialog.getByLabel('API Key').fill('local-secret-value');
+  await dialog.getByLabel('最大输出 Token', {exact: true}).fill('8192');
+  await dialog.getByLabel('思考模式', {exact: true}).selectOption('off');
   await dialog.getByRole('button', { name: '保存设置' }).click();
   await expect(dialog.getByText('模型设置已保存。')).toBeVisible();
   await expect(dialog.getByLabel('API Key')).toHaveValue('');
   await expect(page.locator('body')).not.toContainText('local-secret-value');
   expect(puts).toHaveLength(1);
   expect(puts[0]).toMatchObject({
-    base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5-coder', timeout: 45, api_key: 'local-secret-value',
+    base_url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5-coder', timeout: 45, max_output_tokens: 8192, thinking_mode: 'off', api_key: 'local-secret-value',
   });
+  await expect(dialog.getByLabel('最大输出 Token', {exact: true})).toHaveValue('8192');
+  await expect(dialog.getByLabel('思考模式', {exact: true})).toHaveValue('off');
 
   await dialog.getByLabel('API Base URL').fill('http://localhost:1234/v1');
   await dialog.getByRole('button', { name: '保存设置' }).click();
@@ -89,6 +144,15 @@ test('模型设置保存自定义兼容端点，密钥不回显且离线保存�
   await dialog.getByRole('button', {name: '关闭模型设置'}).click();
   await page.getByRole('button', {name: '模型设置', exact: true}).click();
   await expect(dialog.getByLabel('模型名称')).toHaveValue('my-custom-coder-model');
+  await dialog.getByLabel('最大输出 Token', {exact: true}).fill('');
+  await dialog.locator('#model-timeout').fill('600');
+  await dialog.getByRole('button', {name: '保存设置'}).click();
+  await expect(dialog.getByText('模型设置已保存。')).toBeVisible();
+  expect(puts[5]).toMatchObject({max_output_tokens: null, timeout: 600});
+  await page.reload();
+  await page.getByRole('button', {name: '模型设置', exact: true}).click();
+  await expect(dialog.getByLabel('最大输出 Token', {exact: true})).toHaveValue('');
+  await expect(dialog.locator('#model-timeout')).toHaveValue('600');
   expect(unexpected).toEqual([]);
 });
 
@@ -148,7 +212,7 @@ test('输入框切换模型保留草稿，来源设置维护可选列表，刷�
     unexpected.push(request.method()+' '+path); await route.abort();
   });
   await page.goto('/?session=model-picker-fixture');
-  const draft=page.getByLabel('向当前仓库提问');
+  const draft=page.getByLabel('发送消息给鉴微');
   await draft.fill('这个问题切换模型后还要保留');
   const trigger=page.getByRole('button',{name:'选择模型',exact:true});
   await expect(trigger).toContainText('coder-a');
@@ -168,7 +232,7 @@ test('输入框切换模型保留草稿，来源设置维护可选列表，刷�
   await expect(dialog.getByText('模型设置已保存。')).toBeVisible();
   await dialog.getByRole('button',{name:'关闭模型设置'}).click();
   await page.setViewportSize({width:320,height:700});
-  await page.getByRole('navigation',{name:'切换工作区域'}).getByRole('button',{name:'问答',exact:true}).click();
+  await page.getByRole('navigation',{name:'切换工作区域'}).getByRole('button',{name:'对话',exact:true}).click();
   await trigger.click();
   const custom=page.getByRole('menuitemradio',{name:'custom-coder',exact:true});
   await expect(custom).toBeVisible();
@@ -179,7 +243,7 @@ test('输入框切换模型保留草稿，来源设置维护可选列表，刷�
   await expect(trigger).toContainText('custom-coder');
   await expect(draft).toHaveValue('这个问题切换模型后还要保留');
   await page.reload();
-  await page.getByRole('navigation',{name:'切换工作区域'}).getByRole('button',{name:'问答',exact:true}).click();
+  await page.getByRole('navigation',{name:'切换工作区域'}).getByRole('button',{name:'对话',exact:true}).click();
   await expect(trigger).toContainText('custom-coder');
   expect(unexpected).toEqual([]);
   expect(writes).toHaveLength(3);

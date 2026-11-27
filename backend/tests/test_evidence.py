@@ -14,6 +14,7 @@ CHUNKS = {
     "`Scheduler.every` 返回 `Job` [C1]。",
     "`Scheduler.every` 返回 `Job`。[C1]",
     "`Scheduler.every` 返回 `Job` [C1]。\n`Job.do` 调用 `append` [C2]。",
+    "1. `Scheduler.every` 返回 `Job`。[C1]\n2. `Job.do` 调用 `append`。[C2]",
     "## 阅读位置\n- `sample.py` 第 1–2 行 [C1]",
     "`Scheduler.every` returns `Job` [C1].",
 ])
@@ -26,6 +27,7 @@ def test_claim_level_source_coverage_accepts_supported_identifiers(content):
     "`Scheduler.every` 调用 `persist_database` [C1]。",  # one matching name is not enough
     "`Job.do` 调用 `append` [C1]。\n`Scheduler.every` 返回 `Job` [C2]。",  # swapped citations
     "`Scheduler.every` 返回 `Job` [C1]。之后自动保存数据库。",  # unmarked claim
+    "1. `Scheduler.every` 返回 `Job` [C1]。\n2. 自动保存数据库。",
     "阅读 `unread.py` [C1]。",
     "答案 [C1]。",  # no lexical/source anchor
     "[C1]",

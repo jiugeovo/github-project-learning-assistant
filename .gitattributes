@@ -1,0 +1,2 @@
+# Preserve the frozen review fixture byte-for-byte.
+evaluation/review/cases.json -text whitespace=cr-at-eol

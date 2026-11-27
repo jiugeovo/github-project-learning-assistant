@@ -105,7 +105,7 @@ def test_failure_retry_and_input_validation(tmp_path):
 def test_local_origin_guard_and_health(tmp_path):
     with TestClient(create_app(Settings(data_dir=tmp_path), StubGitHub(), StubEngine())) as c:
         health = c.get('/api/health').json()
-        assert health == {'status': 'ok', 'mode': 'live', 'model_configured': False}
+        assert health == {'status': 'ok', 'mode': 'live', 'model_configured': False, 'review_source_tools': True}
         assert c.get('/api/sessions').status_code == 200
         assert c.get('/api/auth/status').status_code == 404
         assert c.post('/api/previews', headers={'Origin': 'https://bad.example'}, json={'url': 'x'}).status_code == 403
@@ -122,7 +122,7 @@ def test_model_settings_are_local_redacted_persistent_and_never_probe_provider(t
         initial = c.get('/api/settings/model')
         assert initial.status_code == 200
         assert initial.json() == {
-            'mode': 'offline', 'base_url': '', 'model': '', 'timeout': 45.0,
+            'mode': 'offline', 'base_url': '', 'model': '', 'timeout': 600.0, 'max_output_tokens': None, 'thinking_mode': 'default',
             'api_key_configured': False,
             'config_error': None, 'last_request': 'not_run',
             'source_name': '自定义来源', 'models': [],
@@ -134,7 +134,7 @@ def test_model_settings_are_local_redacted_persistent_and_never_probe_provider(t
         assert saved.status_code == 200
         assert saved.json() == {
             'mode': 'offline', 'base_url': 'http://127.0.0.1:11434/v1',
-            'model': 'qwen2.5-coder', 'timeout': 60.0, 'api_key_configured': True,
+            'model': 'qwen2.5-coder', 'timeout': 60.0, 'max_output_tokens': None, 'thinking_mode': 'default', 'api_key_configured': True,
             'config_error': None, 'last_request': 'not_run',
             'source_name': '127.0.0.1', 'models': ['qwen2.5-coder'],
         }
@@ -211,3 +211,26 @@ def test_offline_actual_components(tmp_path):
         assert len(detail['messages']) == 4
         assert all(not citation['url'] for m in detail['messages'] for citation in m['citations'])
         assert '离线样例' in c.get(f'/api/sessions/{sid}/export').text
+
+def test_model_output_budget_persists_and_old_updates_preserve_it(tmp_path):
+    settings = Settings(data_dir=tmp_path, mode='offline', model_config_path=tmp_path / 'model-settings.json')
+    with TestClient(create_app(settings, StubGitHub(), StubEngine())) as client:
+        response = client.put('/api/settings/model', json={'base_url': 'http://localhost:11434/v1',
+            'model': 'qwen', 'timeout': 600, 'max_output_tokens': 8192, 'thinking_mode': 'off'})
+        assert response.status_code == 200
+        assert response.json()['max_output_tokens'] == 8192
+        updated = client.put('/api/settings/model', json={'base_url': 'http://localhost:11434/v1',
+            'model': 'another-model', 'timeout': 600})
+        assert updated.json()['max_output_tokens'] == 8192
+        assert updated.json()['thinking_mode'] == 'off'
+        cleared = client.put('/api/settings/model', json={'base_url': 'http://localhost:11434/v1',
+            'model': 'another-model', 'timeout': 600, 'max_output_tokens': None})
+        assert cleared.status_code == 200
+        assert cleared.json()['max_output_tokens'] is None
+        legacy = client.put('/api/settings/model', json={'base_url': 'http://localhost:11434/v1',
+            'model': 'qwen', 'timeout': 600})
+        assert legacy.json()['max_output_tokens'] is None
+    with TestClient(create_app(Settings(data_dir=tmp_path, mode='offline', model_config_path=tmp_path / 'model-settings.json'))) as client:
+        assert client.get('/api/settings/model').json()['max_output_tokens'] is None
+        assert client.get('/api/settings/model').json()['timeout'] == 600
+        assert client.get('/api/settings/model').json()['thinking_mode'] == 'off'

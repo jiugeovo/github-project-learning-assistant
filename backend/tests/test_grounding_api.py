@@ -39,3 +39,23 @@ def test_grounded_response_can_be_saved_and_exported(tmp_path):
         detail = client.get(f'/api/sessions/{sid}').json()
         assert len(detail['messages']) == 2
         assert response['content'] in client.get(f'/api/sessions/{sid}/export').text
+
+
+def test_save_grounded_conclusion_with_suggestion_and_missing_evidence(tmp_path):
+    response = {
+        'content': '`hello` 返回字符串 [C1]。',
+        'citation_ids': ['C1'],
+        'suggestion': '例如可以返回下面的示例字符串。\n\n```python\nreturn "[C99]"\n```',
+        'limitations': '当前片段未包含页面调用方，页面行为待核对。',
+    }
+    model = FakeListChatModel(responses=[json.dumps(response, ensure_ascii=False)])
+    engine = AnswerEngine(Settings(), chat_model=model)
+    with TestClient(create_app(Settings(data_dir=tmp_path, mode='offline'), StubGitHub(), engine)) as client:
+        sid = session(client)
+        path = f'/api/sessions/{sid}'
+        task = wait_task(client, client.post(path + '/messages', json={'question': 'hello 怎么改？'}).json())
+        assert task['status'] == 'succeeded', task
+        answer = client.get(path).json()['messages'][-1]
+        assert [citation['id'] for citation in answer['citations']] == ['C1']
+        assert '### 修改建议' in answer['content'] and 'return "[C99]"' in answer['content']
+        assert '### 待核对' in answer['content'] and response['limitations'] in answer['content']

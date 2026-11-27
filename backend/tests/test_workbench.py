@@ -1,17 +1,20 @@
 import asyncio
 import json
+import os
 import sqlite3
 import pytest
 from fastapi.testclient import TestClient
 
 from app.config import Settings
+from app.local_secrets import read_protected_bytes
 from app.main import create_app
 from test_api import StubEngine, StubGitHub, session, wait_task
 
 
 def test_damaged_settings_recover_in_page_preserve_file_and_do_not_fall_back(tmp_path):
     path = tmp_path / 'model-settings.json'
-    path.write_text('{invalid configuration', encoding='utf-8')
+    original = b'{"api_key": "broken-fixture-secret", invalid configuration'
+    path.write_bytes(original)
     settings = Settings(data_dir=tmp_path, model_config_path=path,
                         openai_base_url='https://old.invalid/v1', openai_model='old', openai_api_key='old-secret')
     with TestClient(create_app(settings)) as c:
@@ -23,8 +26,10 @@ def test_damaged_settings_recover_in_page_preserve_file_and_do_not_fall_back(tmp
         saved = c.put('/api/settings/model', json={'base_url': 'http://localhost:11434/v1', 'model': 'qwen', 'clear_api_key': True})
         assert saved.status_code == 200
         assert saved.json()['config_error'] is None
-        assert len(list(tmp_path.glob('model-settings.corrupt-*.json'))) == 1
-        assert list(tmp_path.glob('model-settings.corrupt-*.json'))[0].read_text(encoding='utf-8') == '{invalid configuration'
+        backup, = tmp_path.glob('model-settings.corrupt-*.bin')
+        assert read_protected_bytes(backup) == original
+        if os.name == 'nt':
+            assert b'broken-fixture-secret' not in backup.read_bytes()
     with TestClient(create_app(Settings(data_dir=tmp_path, model_config_path=path))) as c:
         assert c.get('/api/settings/model').json()['model'] == 'qwen'
 
@@ -40,14 +45,18 @@ def test_endpoint_change_requires_explicit_key_choice_and_write_failure_rolls_ba
         assert c.put('/api/settings/model', json=body | {'clear_api_key': True}).status_code == 200
         assert settings.openai_api_key == ''
         assert c.put('/api/settings/model', json=body | {'api_key': 'new-secret'}).status_code == 200
-        def fail(settings):
+        existing = (tmp_path / 'model-settings.json').read_bytes()
+        stored, = (tmp_path / 'model-credentials').glob('*.bin')
+        def fail(path, data):
             raise OSError('simulated secret error')
-        monkeypatch.setattr('app.settings_api.save_model_settings', fail)
-        failed = c.put('/api/settings/model', json={'base_url': 'https://other.invalid', 'model': 'other', 'clear_api_key': True})
+        monkeypatch.setattr('app.config.write_atomic', fail)
+        failed = c.put('/api/settings/model', json={'base_url': 'https://other.invalid', 'model': 'other', 'api_key': 'replacement-fixture-key'})
         assert failed.status_code == 500
         assert 'simulated secret' not in failed.text
         assert settings.openai_model == 'new'
         assert settings.openai_api_key == 'new-secret'
+        assert (tmp_path / 'model-settings.json').read_bytes() == existing
+        assert list((tmp_path / 'model-credentials').glob('*.bin')) == [stored]
         assert c.put('/api/settings/model', json=body, headers={'Origin': 'https://evil.invalid'}).status_code == 403
 
 
@@ -75,6 +84,32 @@ def test_model_catalog_and_source_name_survive_selection_and_restart(tmp_path):
         assert restored['models'] == ['coder-a','coder-b']
         assert restored['source_name'] == '我的本地服务'
         assert restored['api_key_configured'] is True
+
+
+def test_legacy_api_key_migrates_on_startup_and_is_bound_to_its_endpoint(tmp_path):
+    config = tmp_path / 'model-settings.json'
+    key = 'synthetic-legacy-model-key'
+    config.write_text(json.dumps({'base_url': 'http://model.invalid/v1', 'model': 'fixture', 'api_key': key}),
+                      encoding='utf-8')
+    app = create_app(Settings(data_dir=tmp_path))
+    assert 'api_key' in json.loads(config.read_text(encoding='utf-8'))
+    with TestClient(app) as client:
+        result = client.get('/api/settings/model')
+        assert result.json()['api_key_configured'] and key not in result.text
+    saved = json.loads(config.read_text(encoding='utf-8'))
+    assert 'api_key' not in saved and key not in json.dumps(saved)
+    stored = tmp_path / 'model-credentials' / (saved['api_key_ref'] + '.bin')
+    assert json.loads(read_protected_bytes(stored))['api_key'] == key
+    if os.name == 'nt':
+        assert key.encode() not in stored.read_bytes()
+    else:
+        assert stored.stat().st_mode & 0o077 == 0
+    with TestClient(create_app(Settings(data_dir=tmp_path))) as restarted:
+        assert restarted.app.state.settings.openai_api_key == key
+    config.write_text(json.dumps(saved | {'base_url': 'http://other.invalid/v1'}), encoding='utf-8')
+    with TestClient(create_app(Settings(data_dir=tmp_path))) as changed:
+        assert changed.get('/api/settings/model').json()['api_key_configured'] is False
+        assert changed.get('/api/health').json()['model_configured'] is False
 
 
 def test_snapshot_reader_and_learning_survive_restart_export_and_isolation(tmp_path):

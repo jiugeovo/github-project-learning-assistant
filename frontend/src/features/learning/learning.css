@@ -1,0 +1,82 @@
+.learning-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(230px, 1fr);
+  gap: 18px;
+  margin: 22px 0 28px;
+}
+.learning-launch, .learning-practice {
+  position: relative;
+  min-width: 0;
+  padding: clamp(22px, 3.2vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.learning-launch {
+  background: radial-gradient(circle at 97% 0%, #dfdcff, transparent 55%), #fff;
+  box-shadow: 0 10px 30px #1821440a;
+}
+.learning-launch-copy { position: relative; margin-bottom: 26px; }
+.learning-launch-icon, .learning-practice-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+}
+.learning-launch-icon { color: var(--accent-dark); background: #eeecff; }
+.learning-launch h1 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+}
+.learning-launch-copy p { color: var(--muted); line-height: 1.75; }
+.learning-launch .repo-form { position: relative; margin: 0; }
+.learning-launch .repo-input-wrap { padding: 7px 7px 7px 13px; border-radius: 12px; }
+.learning-launch .repo-input-wrap input { font-size: 14px; }
+.learning-launch .try-example { margin-top: 13px; }
+
+.learning-practice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: radial-gradient(ellipse at 100% 0%, #47428b, transparent 72%), #1c2440;
+  border-color: #343b65;
+  color: #f2f4ff;
+}
+.learning-practice-icon { color: #ddd9ff; background: #ffffff18; }
+.learning-practice h2 { margin: 3px 0 8px; font-size: clamp(18px, 1.7vw, 24px); }
+.learning-practice p { margin-bottom: 22px; color: #cad0ec; line-height: 1.75; }
+.learning-practice button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 10px 13px;
+  border: 1px solid #ffffff47;
+  border-radius: 9px;
+  color: #fff;
+  background: #ffffff13;
+  font-weight: 650;
+}
+.learning-practice button:hover { background: #ffffff24; }
+.learning-materials { min-width: 0; }
+
+@media (min-width: 1101px) {
+  .learning-focus > .workspace-panel { padding: 28px 34px 34px; }
+  .learning-focus .learning-view-switch, .learning-focus .learning-materials, .learning-focus .prediction-exercise {
+    max-width: 1180px; margin-right: auto; margin-left: auto;
+  }
+  .learning-focus .repo-form { max-width: 760px; }
+}
+
+@media (max-width: 740px) {
+  .learning-start { grid-template-columns: minmax(0, 1fr); gap: 13px; margin-top: 15px; }
+  .learning-launch, .learning-practice { padding: 20px; border-radius: 17px; }
+  .learning-launch-copy { margin-bottom: 19px; }
+  .learning-launch-icon, .learning-practice-icon { width: 40px; height: 40px; margin-bottom: 13px; }
+  .learning-launch .repo-input-wrap input { font-size: 13px; }
+}

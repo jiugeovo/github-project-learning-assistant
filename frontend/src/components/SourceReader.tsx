@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api, errorMessage, safeExternalUrl } from '../api';
+import { inEditor } from '../workbenchHost';
+import { EditorSourceButton } from './HostActions';
 import type { Citation, SessionDetail, SourceFile } from '../types';
 
 export function SourceReader({ session, target, busy, onPosition, onAsk }: {
@@ -66,15 +68,16 @@ export function SourceReader({ session, target, busy, onPosition, onAsk }: {
     if (text.length > 3200) { setError('选中的代码过长，请减少到 3200 字符以内。'); return; }
     onAsk(`请解释 \`${path}\` L${range[0]}–L${range[1]} 的这段代码：\n\n\`\`\`\n${text}\n\`\`\``);
   }
-  const github = source && session.mode !== 'offline' ? safeExternalUrl(`${session.repo.url}/blob/${source.commit}/${path.split('/').map(encodeURIComponent).join('/')}#L${range[0]}-L${range[1]}`) : undefined;
+  const github = source && session.repo?.url && session.mode !== 'offline' ? safeExternalUrl(`${session.repo.url}/blob/${source.commit}/${path.split('/').map(encodeURIComponent).join('/')}#L${range[0]}-L${range[1]}`) : undefined;
   return <section className="source-reader" aria-label="源码阅读">
     <label className="reader-file">已保存的文件<select aria-label="选择源码文件" value={path} onChange={event => { setPath(event.target.value); setRange([1, 1]); setJump({ line: 1 }); }}>
       {session.files.map(file => <option key={file.path} value={file.path}>{file.path}</option>)}
     </select></label>
-    <div className="reader-toolbar"><span>固定版本 {session.repo.commit.slice(0, 8)} · {source?.line_count ?? '…'} 行</span>
+    <div className="reader-toolbar"><span>固定版本 {session.repo?.commit.slice(0, 8)} · {source?.line_count ?? '…'} 行</span>
+      {source && <EditorSourceButton path={`/sessions/${encodeURIComponent(session.id)}/source?path=${encodeURIComponent(path)}`} line={range[0]}/>}
       {github && <a href={github} target="_blank" rel="noopener noreferrer">在 GitHub 查看</a>}
     </div>
-    <p className="reader-help">点击行号选择一行，Shift 点击选择范围；拖选代码会选择对应的完整行。</p>
+    {!inEditor && <p className="reader-help">点击行号选择一行，Shift 点击选择范围；拖选代码会选择对应的完整行。</p>}
     {loading && <p role="status">正在读取本机快照…</p>}
     {error && <p className="field-error" role="alert">{error}</p>}
     {invalidRange && <p className="field-error" role="alert">引用行号超出当前快照范围，请核对来源。已打开对应文件。</p>}

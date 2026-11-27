@@ -83,8 +83,9 @@ async def test_base_url_required_even_when_key_and_model_exist():
     assert "test-secret" not in caught.value.message
 
 
-def test_local_compatible_endpoint_uses_placeholder_key_without_user_secret(monkeypatch):
-    from app import model as module
+@pytest.mark.parametrize('budget', [8192, None])
+def test_local_compatible_endpoint_uses_placeholder_key_without_user_secret(monkeypatch, budget):
+    from app import model_client as module
 
     captured = {}
 
@@ -93,10 +94,16 @@ def test_local_compatible_endpoint_uses_placeholder_key_without_user_secret(monk
             captured.update(kwargs)
 
     monkeypatch.setattr(module, "ChatOpenAI", ModelStub)
-    engine = AnswerEngine(Settings(openai_base_url="http://127.0.0.1:11434/v1", openai_model="qwen"))
+    engine = AnswerEngine(Settings(openai_base_url="http://127.0.0.1:11434/v1", openai_model="qwen", model_max_output_tokens=budget, model_thinking_mode='off'))
     assert engine._live_model() is engine._live_model()
     assert captured["api_key"] == "ollama"
     assert captured["base_url"] == "http://127.0.0.1:11434/v1"
+    if budget is None:
+        assert 'max_tokens' not in captured
+    else:
+        assert captured['max_tokens'] == budget
+    assert captured['timeout'] == 600
+    assert captured['extra_body'] == {'chat_template_kwargs': {'enable_thinking': False}}
 
 
 @pytest.mark.asyncio
@@ -247,3 +254,20 @@ def run_pending():
     assert "class Job:" in combined
     assert "def run_pending():" in combined
     assert any(chunk["path"].startswith("tests/") for chunk in chunks)
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('budget', [1800, None])
+async def test_truncated_model_output_is_actionable_and_not_retried(budget):
+    from langchain_core.messages import AIMessage
+    from langchain_core.runnables import RunnableLambda
+    calls = []
+    response = AIMessage(content='', response_metadata={'finish_reason': 'length'},
+        usage_metadata={'input_tokens': 20, 'output_tokens': 1800, 'total_tokens': 1820})
+    engine = AnswerEngine(Settings(model_max_output_tokens=budget), chat_model=RunnableLambda(lambda _: response))
+    with pytest.raises(AppError) as caught:
+        await engine.invoke_json('Return JSON', {}, {}, calls=calls, purpose='code_review')
+    assert caught.value.code == 'model_output_truncated'
+    assert ('服务端' if budget is None else str(budget)) in caught.value.message
+    assert len(calls) == 1
+    assert calls[0]['output_tokens'] == 1800
+    assert engine.settings.model_last_request == 'failed'

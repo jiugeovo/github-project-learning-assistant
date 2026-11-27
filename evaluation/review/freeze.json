@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-12",
+  "cases_sha256": "6c8f6ac1ece2bacc77f7ffa7279f6501d5611df86914a42db3ee1277a5fb3cb5",
+  "development": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "acceptance": [
+    "H01",
+    "H02",
+    "H03",
+    "H04"
+  ],
+  "m1_prompt_source_sha256": "8554ba2740f32561b5d878c127fbfa9833095ea4b9884ca10eea553718420757",
+  "origin": "All cases are constructed, not historical project bugs."
+}

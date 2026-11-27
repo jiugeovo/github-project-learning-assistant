@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { LearningState, SessionDetail } from '../types';
+import { confirmWorkbench } from '../workbenchHost';
 
 export const emptyLearning: LearningState = { title: '', archived: false, current_path: '', current_line: 1, completed: [], notes: [] };
 
@@ -23,7 +24,7 @@ export function LearningPanel({ session, busy, onSave, onDelete }: {
   }
   return <details className="learning-panel"><summary>学习记录与会话管理</summary>
     <form onSubmit={event => { event.preventDefault(); void run(() => onSave({ title })); }}>
-      <label>会话名称<input aria-label="会话名称" maxLength={120} value={title} onChange={event => setTitle(event.target.value)} placeholder={session.repo.full_name} /></label>
+      <label>会话名称<input aria-label="会话名称" maxLength={120} value={title} onChange={event => setTitle(event.target.value)} placeholder={session.repo?.full_name || '开发对话'} /></label>
       <button type="submit" disabled={busy || saving}>保存名称</button>
     </form>
     <p>阅读进度：{learning.completed.length} / {session.guide?.steps.length ?? 0} 步</p>
@@ -34,10 +35,10 @@ export function LearningPanel({ session, busy, onSave, onDelete }: {
     </form>
     {learning.notes.map((note, index) => <article className="learning-note" key={index}>
       <small>{note.path || '项目笔记'}</small><p>{note.text}</p>
-      <button type="button" disabled={busy || saving} onClick={() => { if (window.confirm('删除这条笔记？')) void run(() => onSave({ notes: learning.notes.filter((_, i) => i !== index) })); }}>删除笔记</button>
+      <button type="button" disabled={busy || saving} onClick={async () => { if (await confirmWorkbench('删除这条笔记？')) void run(() => onSave({ notes: learning.notes.filter((_, i) => i !== index) })); }}>删除笔记</button>
     </article>)}
     <div className="session-actions"><button type="button" disabled={busy || saving} onClick={() => void run(() => onSave({ archived: !learning.archived }))}>{learning.archived ? '恢复会话' : '归档会话'}</button>
-      <button type="button" className="danger" disabled={busy || saving} onClick={() => { if (window.confirm('永久删除当前会话、源码快照、所有回答版本和笔记？此操作不能撤销。')) void run(onDelete); }}>删除会话</button></div>
+      <button type="button" className="danger" disabled={busy || saving} onClick={async () => { if (await confirmWorkbench('永久删除当前对话？\n该对话的问答、审阅、源码快照和笔记将被删除。项目记忆可单独管理。')) void run(onDelete); }}>删除会话</button></div>
     <p role="status">{status}</p>
   </details>;
 }

@@ -1,0 +1,12 @@
+.finding-recheck-entry { margin-top:9px; border-top:1px solid var(--edge); padding-top:7px; }
+.finding-recheck-entry details { margin-top:4px; font-size:12px; color:var(--quiet); }
+.finding-recheck-entry details button, .finding-recheck-model > button { display:block; margin:4px 0; color:var(--accent); text-align:left; }
+.finding-recheck-detail { display:grid; gap:10px; }
+.finding-recheck-detail > p, .source-basis p { margin-top:4px; overflow-wrap:anywhere; }
+.finding-recheck-caption { font-size:12px; color:var(--quiet); }
+.recheck-verdict { margin:8px 0; padding:9px 12px; border-left:2px solid #829e87; background:var(--green-wash); }
+.recheck-verdict strong { font-size:13px; color:var(--accent); }
+.finding-recheck-path { font-family:var(--mono); }.finding-recheck-excerpt pre { padding:7px; }
+.finding-recheck-model, .recheck-edit { padding-top:8px; border-top:1px solid var(--edge); }
+.finding-recheck-detail :is(form,label) { display:grid; gap:6px; margin:5px 0; }
+.finding-recheck-decision [role=status] { color:var(--quiet); font-size:12px; }

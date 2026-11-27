@@ -3,21 +3,16 @@ from __future__ import annotations
 
 import ast
 import asyncio
-import json
 import re
 import time
-from typing import Any
 from urllib.parse import quote
-
-from langchain_core.language_models.fake_chat_models import FakeListChatModel
-from langchain_core.messages import SystemMessage
-from langchain_core.output_parsers import JsonOutputParser
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
 
 from .config import Settings
 from .domain import AppError
-from .evidence import citations_cover_content
+from .evidence import citation_markers, citations_cover_content
+from .conversation import CONVERSATION_PROMPT, MAX_NEW_CHUNKS, conversation_history, names_source, offline_reply
+from .review_guard import check_question_payload
+from .model_client import ModelClient, _invalid
 from .retrieval import select_chunks
 
 
@@ -28,26 +23,6 @@ SAFETY = """你是公开代码仓库学习助手。用简洁中文帮助用户�
 引用只返回本轮片段的 id，不得生成文件路径、行号或 URL。
 仅返回要求的 JSON 对象，不要包含 Markdown 围栏或其他字段。"""
 
-ANSWER_PROMPT = SAFETY + """
-回答当前问题，可以利用历史理解代词，但每次回答依据本轮源码片段。
-返回 {"content": "回答正文", "citation_ids": ["C1"], "insufficient": false}。
-在正文中用 [C1] 标记使用的片段。citation_ids 必须包含全部使用的 id。
-资料不能支持问题时，说明还需要读取的内容，insufficient 为 true，
-不要使用常识猜测该仓库的实现。正常回答必须至少有一个来源。
-每个确定性结论单独成句，并标注其直接来源，例如“`Scheduler.every` 创建 `Job` [C1]。”。
-结论中保留对应的真实类名、函数名或代码标识符；多步调用分别引用，不把无关结论附在同一个引用后。
-只回答当前问题，通常 2–5 句，不额外扩展无关 API。每句提到的代码标识符必须出现在该句引用的片段或其 symbols / enclosing_symbols 中。
-enclosing_symbols 表示该片段所属的函数，不表示片段包含整个函数。涉及多个片段的结论要引用所有相关片段。
-不要因为整个上下文中出现过某个类名，就把它写进不包含这个类的片段所支持的句子。
-源码不足时只说明缺少什么；仍然给出的确定性结论也必须有对应引用。
-"""
-
-REWRITE_PROMPT = SAFETY + """
-你现在只负责生成检索词，不回答问题。结合当前问题和最近对话解析“它”等指代。
-保留相关文件名、类名和函数名，将问题改写为可用于关键词检索的一句文本。
-不得引入历史和当前问题中没有出现的新事实。返回 {"query": "检索问题"}。
-"""
-
 GUIDE_PROMPT = SAFETY + """
 根据片段给项目初学者生成至多 8 步的源码阅读顺序。
 先了解 README 和依赖/打包入口，再看公共 API、关键类和测试。
@@ -57,158 +32,77 @@ GUIDE_PROMPT = SAFETY + """
 """
 
 
-class AnswerEngine:
-    def __init__(self, settings: Settings, *, chat_model: Any = None):
-        self.settings = settings
-        self._chat_model = chat_model
+class AnswerEngine(ModelClient):
+    def __init__(self, settings, *, chat_model=None, model_client=None):
+        super().__init__(settings, chat_model=chat_model)
+        self.model_client = model_client
 
-    def update_settings(self, settings: Settings):
-        self.settings = settings
-        self._chat_model = None
-
-    def _live_model(self):
-        if self._chat_model is not None:
-            return self._chat_model
-        missing = [
-            name for name, value in (
-                ("OPENAI_BASE_URL", self.settings.openai_base_url),
-                ("OPENAI_MODEL", self.settings.openai_model),
-            ) if not value.strip()
-        ]
-        if missing:
-            raise AppError(
-                "model_not_configured",
-                "请在页面右上角模型设置中配置服务，或填写 .env：" + "、".join(missing) + "。",
-                503,
-            )
-        self._chat_model = ChatOpenAI(
-            model=self.settings.openai_model,
-            api_key=self.settings.openai_api_key or "ollama",
-            base_url=self.settings.openai_base_url,
-            timeout=self.settings.model_timeout,
-            max_retries=0,
-            max_tokens=1800,
-            temperature=0,
-        )
-        return self._chat_model
-
-    async def _invoke(self, instructions: str, payload: dict, offline_response: dict, *, calls: list, purpose: str) -> dict:
-        # Offline responses still traverse the exact prompt/model/parser chain.
-        model = (
-            FakeListChatModel(responses=[json.dumps(offline_response, ensure_ascii=False)])
-            if self.settings.mode == "offline" else self._live_model()
-        )
-        prompt = ChatPromptTemplate.from_messages([
-            SystemMessage(content=instructions), ("human", "{payload}"),
-        ])
-        chain = prompt | model
-        call = {"purpose": purpose, "status": "failed", "duration_ms": 0,
-                "input_tokens": None, "output_tokens": None, "cache_read_tokens": None,
-                "mode": self.settings.mode}
-        calls.append(call)
-        started = time.perf_counter()
-        try:
-            response = await asyncio.wait_for(
-                chain.ainvoke({"payload": json.dumps(payload, ensure_ascii=False)}),
-                timeout=self.settings.model_timeout,
-            )
-            call.update(_usage(response))
-            result = JsonOutputParser().invoke(response)
-            call['status'] = 'succeeded'
-            if self.settings.mode == 'live':
-                self.settings.model_last_request = 'succeeded'
-        except (TimeoutError, asyncio.TimeoutError):
-            if self.settings.mode == 'live':
-                self.settings.model_last_request = 'failed'
-            raise AppError("model_timeout", "模型请求超时，请手动重试。", 504) from None
-        except Exception as exc:
-            if self.settings.mode == 'live':
-                self.settings.model_last_request = 'failed'
-            # Never send raw upstream exceptions (which may include credentials) to the client.
-            name = type(exc).__name__
-            if name in {"APITimeoutError", "ReadTimeout", "ConnectTimeout"}:
-                raise AppError("model_timeout", "模型请求超时，请手动重试。", 504) from None
-            if name in {"AuthenticationError", "PermissionDeniedError"}:
-                raise AppError("model_auth", "模型服务认证失败，请检查密钥和模型权限。", 502) from None
-            if name == "RateLimitError":
-                raise AppError("model_rate_limited", "模型服务限流或额度不足，请检查后手动重试。", 429) from None
-            if name in {"OutputParserException", "JSONDecodeError"}:
-                raise AppError("model_invalid_response", "模型未返回有效 JSON，请手动重试。", 502) from None
-            raise AppError("model_failed", "模型请求失败，请检查服务配置和连接后手动重试。", 502) from None
-        finally:
-            call['duration_ms'] = round((time.perf_counter() - started) * 1000)
-        if not isinstance(result, dict):
-            _invalid()
-        return result
-
-    async def answer(self, repo: dict, files: list[dict], question: str, history: list[dict], *, retriever=None) -> dict:
+    async def answer(self, repo: dict | None, files: list[dict], question: str, history: list[dict], *,
+                     retriever=None, require_sources=False) -> dict:
         if not isinstance(question, str) or not question.strip() or len(question) > 4000:
             raise AppError("invalid_question", "问题不能为空，且不能超过 4000 字。")
         question = question.strip()
-        recent = _recent_history(history)
-        query = question
-        generation = {"strategy": "direct", "calls": [], "warnings": []}
-        if self._should_rewrite(question, recent):
-            offline_query = (" ".join(item["content"][:300] for item in recent[-2:]) + " " + question)[-4000:]
+        recent, remembered = conversation_history(history, files if not require_sources else ())
+        generation = {"strategy": "direct", "calls": [], "warnings": [], "chunk_count": 0, "context_chars": 0}
+        client = self.model_client or self
+        base = {'question': question, 'history': recent}
+        if repo is not None:
+            base['repo'] = _repo_context(repo)
+        check_question_payload(base)
+
+        async def lookup(query):
+            started = time.perf_counter()
+            selected = await self._retrieve_chunks(files, query, recent, generation, retriever=retriever)
+            chunks = _bounded_chunks(files, selected)
+            generation['retrieval']['total_ms'] = (time.perf_counter() - started) * 1000
+            return chunks
+
+        chunks = None
+        # A first question naming an actual symbol can be answered in one call.
+        # With previous answers, let the same prompt reuse them or request a fresh lookup.
+        if repo is not None and (require_sources or not any(m['role'] == 'assistant' for m in recent)
+                                 and not self._should_rewrite(question, recent)):
+            chunks = await lookup(question)
+        if not require_sources and (chunks is None or not names_source(question, chunks)):
+            can_search = repo is not None and bool(files)
+            payload = {**base, 'can_search': can_search}
+            fallback = offline_reply(question, recent, can_search)
             try:
-                rewrite = await self._invoke(
-                    REWRITE_PROMPT, {"question": question, "history": recent}, {"query": offline_query},
-                    calls=generation['calls'], purpose='rewrite',
-                )
-                if set(rewrite) != {"query"} or not isinstance(rewrite.get("query"), str):
-                    _invalid()
-                rewritten = rewrite["query"].strip()
-                if not rewritten or len(rewritten) > 4000:
-                    _invalid()
-                query = question + "\n" + rewritten
-                generation['strategy'] = 'rewritten'
+                result = await client.invoke_json(CONVERSATION_PROMPT, payload, fallback,
+                                                  calls=generation['calls'], purpose='answer')
+                if 'query' in result or 'content' not in result:
+                    query = result.get('query')
+                    if not can_search or set(result) != {'query'} or not isinstance(query, str) or not 0 < len(query.strip()) <= 4000:
+                        _invalid()
             except AppError as exc:
-                # Bad optional query formatting must not block local retrieval.
-                # Real connectivity/auth/timeout failures remain visible, with
-                # no automatic retry or second paid request on that failure.
-                if exc.code != 'model_invalid_response':
+                if exc.code != 'model_invalid_response' or not can_search:
                     raise
+                query = question
                 generation['strategy'] = 'local_fallback'
-                generation['warnings'].append('检索词改写格式无效，已使用原问题与近期对话进行本地检索。')
+                generation['warnings'].append('补读请求格式无效，已用原问题检索。')
                 if generation['calls']:
                     generation['calls'][-1]['status'] = 'invalid_response'
-        retrieval_started = time.perf_counter()
-        selected = await self._retrieve_chunks(files, query, recent, generation, retriever=retriever)
-        chunks = _bounded_chunks(files, selected)
-        generation['retrieval']['total_ms'] = (time.perf_counter() - retrieval_started) * 1000
-        generation.update(chunk_count=len(chunks), context_chars=sum(len(c['text']) for c in chunks))
+            else:
+                if 'query' not in result:
+                    generation.update(strategy='history' if remembered else 'conversation',
+                                      context_chars=sum(len(m['content']) for m in recent))
+                    return _conversation_reply(result, repo, [], remembered, generation, require_sources=False)
+                query = result['query'].strip()
+                generation['strategy'] = 'rewritten'
+                if generation['calls']:
+                    generation['calls'][-1]['purpose'] = 'lookup_request'
+            if chunks is None or query != question:
+                chunks = await lookup(question if query == question else question + '\n' + query)
+
         if not chunks:
-            return {
-                "content": _offline_prefix(self.settings) + "当前已读取的文件中没有找到相关片段，请补充相关文件或明确类名、函数名。",
-                "citations": [], "insufficient": True, "generation": generation,
-            }
-        result = await self._invoke(
-            ANSWER_PROMPT,
-            {"repo": _repo_context(repo), "question": question, "history": recent, "chunks": chunks},
-            _offline_answer(chunks, question, recent),
-            calls=generation['calls'], purpose='answer',
-        )
-        if set(result) - {"content", "citation_ids", "insufficient"}:
-            _invalid()
-        content = result.get("content")
-        ids = result.get("citation_ids")
-        insufficient = result.get("insufficient", False)
-        if (not isinstance(content, str) or not content.strip() or len(content) > 16000
-                or not isinstance(ids, list) or len(ids) > 12
-                or not all(isinstance(item, str) for item in ids)
-                or not isinstance(insufficient, bool)):
-            _invalid()
-        cited = set(ids)
-        if not cited and not insufficient:
-            raise AppError("citation_invalid", "模型回答没有提供源码出处，请手动重试。", 502)
-        markers = set(re.findall(r"\[(C\d+)\]", content))
-        if markers != cited:
-            raise AppError("citation_invalid", "回答中的来源标记没有对应引用，请手动重试。", 502)
-        by_id = {chunk["id"]: chunk for chunk in chunks}
-        if not citations_cover_content(content, by_id, insufficient=insufficient):
-            raise AppError("citation_invalid", "回答缺少逐句来源，或代码标识与对应引用不匹配，请手动重试。", 502)
-        citations = [_citation(repo, by_id, item) for item in dict.fromkeys(ids)]
-        return {"content": content.strip(), "citations": citations, "insufficient": insufficient, "generation": generation}
+            return {'content': _offline_prefix(self.settings) + '当前快照没有找到所需的源码片段，可补充文件或具体符号。',
+                    'citations': [], 'insufficient': True, 'generation': generation}
+        generation.update(chunk_count=len(chunks), context_chars=sum(len(c['text']) for c in chunks))
+        payload = {**base, 'chunks': chunks, 'can_search': False}
+        check_question_payload(payload)
+        result = await client.invoke_json(CONVERSATION_PROMPT, payload, _offline_answer(chunks, question, recent),
+                                          calls=generation['calls'], purpose='answer')
+        return _conversation_reply(result, repo, chunks, remembered, generation, require_sources=True)
 
     def _should_rewrite(self, question: str, recent: list[dict]) -> bool:
         return bool(recent) and _needs_rewrite(question)
@@ -231,7 +125,7 @@ class AnswerEngine:
                       'context_chars': sum(len(c['text']) for c in chunks)}
         if not chunks:
             return {"steps": [], "insufficient": True, "generation": generation}
-        result = await self._invoke(
+        result = await self.invoke_json(
             GUIDE_PROMPT, {"repo": _repo_context(repo), "chunks": chunks}, _offline_guide(chunks),
             calls=generation['calls'], purpose='guide',
         )
@@ -266,28 +160,30 @@ def _needs_rewrite(question: str) -> bool:
     return bool(re.search(r'它|他们|上述|前面|刚才|上面|这个|那个|还有呢|继续|^(为什么|怎么回事)[？?]?\s*$|\b(it|its|this|that|they|them|those|these)\b', question, re.I))
 
 
-def _usage(response) -> dict:
-    """Only provider-reported counters; unknown is null, never an estimate."""
-    usage = getattr(response, 'usage_metadata', None) or {}
-    metadata = getattr(response, 'response_metadata', None) or {}
-    raw = metadata.get('token_usage') or {}
-    details = usage.get('input_token_details') or {}
-    raw_details = raw.get('prompt_tokens_details') or {}
-    values = {
-        'input_tokens': usage.get('input_tokens', raw.get('prompt_tokens')),
-        'output_tokens': usage.get('output_tokens', raw.get('completion_tokens')),
-        'cache_read_tokens': details.get('cache_read', raw_details.get('cached_tokens')),
-    }
-    return {key: value if type(value) is int and value >= 0 else None for key, value in values.items()}
-
-
-def _invalid():
-    raise AppError("model_invalid_response", "模型返回内容不符合预期格式，请手动重试。", 502)
-
-
-def _recent_history(history: list[dict]) -> list[dict]:
-    return [{"role": item["role"], "content": str(item.get("content", ""))[:1500]}
-            for item in history[-6:] if item.get("role") in {"user", "assistant"}]
+def _conversation_reply(result, repo, chunks, remembered, generation, *, require_sources):
+    if set(result) - {'content', 'citation_ids', 'insufficient', 'suggestion', 'limitations'}:
+        _invalid()
+    content, ids = result.get('content'), result.get('citation_ids', [])
+    insufficient = result.get('insufficient', False)
+    notes = [('修改建议', result.get('suggestion', '')), ('待核对', result.get('limitations', ''))]
+    if (not isinstance(content, str) or not content.strip() or not isinstance(ids, list) or len(ids) > 12
+            or not all(isinstance(key, str) for key in ids) or not isinstance(insufficient, bool)
+            or any(not isinstance(text, str) for _, text in notes)):
+        _invalid()
+    fresh = {chunk['id']: chunk for chunk in chunks}
+    evidence = {**remembered, **fresh}
+    cited = set(ids)
+    if (set(citation_markers(content)) != cited or not cited <= evidence.keys()
+            or any(citation_markers(text) for _, text in notes)):
+        raise AppError('citation_invalid', '回答中的来源标记与本轮可用证据不符。', 502)
+    if require_sources and not cited and not insufficient:
+        raise AppError('citation_invalid', '项目实现的结论缺少源码出处。', 502)
+    if not citations_cover_content(content, evidence, insufficient=insufficient, allow_prose=not require_sources):
+        raise AppError('citation_invalid', '回答的源码结论和对应引用不匹配。', 502)
+    citations = [remembered[key]['location'] if key in remembered else _citation(repo, fresh, key)
+                 for key in dict.fromkeys(ids)]
+    sections = [content.strip(), *(f'### {title}\n\n{text.strip()}' for title, text in notes if text.strip())]
+    return {'content': '\n\n'.join(sections), 'citations': citations, 'insufficient': insufficient, 'generation': generation}
 
 
 def _repo_context(repo: dict) -> dict:
@@ -325,7 +221,7 @@ def _bounded_chunks(files: list[dict], chunks: list[dict]) -> list[dict]:
                        "enclosing_symbols": chunk.get('enclosing_symbols', []),
                        "symbols": [name for name in chunk.get("symbols", []) if name.rsplit(".", 1)[-1] in defined]})
         remaining -= length
-        if len(result) == 10 or remaining < 100:
+        if len(result) == MAX_NEW_CHUNKS or remaining < 100:
             break
     return result
 
@@ -336,7 +232,7 @@ def _citation(repo: dict, chunks: dict, chunk_id: str) -> dict:
     chunk = chunks[chunk_id]
     path, start, end = chunk["path"], chunk["start_line"], chunk["end_line"]
     url = ""
-    if repo.get("mode") != "offline" and not repo.get("synthetic"):
+    if repo.get("mode") != "offline" and not repo.get("synthetic") and repo.get("source") != "local":
         full_name, commit = repo.get("full_name", ""), repo.get("commit", "")
         if (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", full_name)
                 or not re.fullmatch(r"[a-fA-F0-9]{40}", commit)):

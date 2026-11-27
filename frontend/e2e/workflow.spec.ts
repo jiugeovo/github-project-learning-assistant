@@ -5,24 +5,25 @@ test('仓库、阅读建议、连续问答、刷新与导出', async ({ page }) 
   page.on('pageerror', err => errors.push(err.message));
   await page.goto('/');
   await expect(page.locator('.service-pill')).toHaveText('离线样例');
+  await page.getByRole('button', {name: '选择仓库', exact: true}).click();
   await page.getByLabel('GitHub 仓库地址').fill('https://github.com/dbader/schedule');
   await page.getByRole('button', { name: '载入仓库', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'dbader/schedule', exact: true })).toBeVisible();
   const reading = page.waitForRequest(request => request.method() === 'POST' && request.url().endsWith('/api/sessions'));
   await page.getByRole('button', { name: '读取整个仓库', exact: true }).click();
   expect((await reading).postDataJSON().all_files).toBe(true);
-  await expect(page.getByLabel('向当前仓库提问')).toBeEnabled();
+  await expect(page.getByLabel('发送消息给鉴微')).toBeEnabled();
   await expect(page.getByRole('button', { name: '整仓已读取', exact: true })).toBeDisabled();
-  await expect(page.getByRole('button', { name: '新的学习会话' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: '新对话' })).toBeEnabled();
   await page.getByRole('tab', { name: '阅读路径', exact: true }).click();
   await page.getByRole('button', { name: '生成阅读路径', exact: true }).click();
   await expect(page.getByRole('button', { name: '重新生成', exact: true })).toBeEnabled();
   await expect(page.locator('.guide-steps > li').first()).toBeVisible();
   for (const question of ['Scheduler 是什么？', '它如何执行任务？']) {
-    await page.getByLabel('向当前仓库提问').fill(question);
+    await page.getByLabel('发送消息给鉴微').fill(question);
     await page.getByRole('button', { name: '发送问题', exact: true }).click();
-    await expect(page.getByLabel('向当前仓库提问')).toBeEnabled();
-    await expect(page.getByLabel('向当前仓库提问')).toHaveValue('');
+    await expect(page.getByLabel('发送消息给鉴微')).toBeEnabled();
+    await expect(page.getByLabel('发送消息给鉴微')).toHaveValue('');
   }
   await expect(page.locator('.assistant-message')).toHaveCount(2);
   const usage = page.locator('.assistant-message .generation-details');
@@ -36,23 +37,24 @@ test('仓库、阅读建议、连续问答、刷新与导出', async ({ page }) 
   await expect(page.locator('.assistant-message')).toHaveCount(2);
   await expect(page.locator('.assistant-message .generation-details')).toHaveCount(2);
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('link', { name: '导出 Markdown 学习记录' }).click();
+  await page.getByRole('link', { name: '导出 Markdown 对话记录' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/learning-.+\.md$/);
   const markdown = await page.request.get(new URL(page.url()).searchParams.get('session') ? `/api/sessions/${new URL(page.url()).searchParams.get('session')}/export` : '');
   expect(await markdown.text()).toContain('Scheduler 是什么？');
   await page.screenshot({ path: 'test-results/desktop-session.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const panel of ['资料', '问答', '历史']) {
+  for (const panel of ['资料', '对话', '历史']) {
     await page.getByRole('navigation', { name: '切换工作区域' }).getByRole('button', { name: panel, exact: true }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
-    await page.screenshot({ path: `test-results/mobile-${panel === '资料' ? 'workspace' : panel === '问答' ? 'chat' : 'history'}.png`, fullPage: true });
+    await page.screenshot({ path: `test-results/mobile-${panel === '资料' ? 'workspace' : panel === '对话' ? 'chat' : 'history'}.png`, fullPage: true });
   }
   expect(errors).toEqual([]);
 });
 
 test('错误显示和会话之间互不混入', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', {name: '选择仓库', exact: true}).click();
   await page.getByLabel('GitHub 仓库地址').fill('https://example.com/not-github');
   await page.getByRole('button', { name: '载入仓库', exact: true }).click();
   await expect(page.getByRole('button', { name: '重试', exact: true })).toBeVisible();
@@ -60,9 +62,9 @@ test('错误显示和会话之间互不混入', async ({ page }) => {
   await page.getByRole('button', { name: '载入仓库', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'pypa/sampleproject', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '读取整个仓库', exact: true }).click();
-  await expect(page.getByLabel('向当前仓库提问')).toBeEnabled();
+  await expect(page.getByLabel('发送消息给鉴微')).toBeEnabled();
   await expect(page.locator('.assistant-message')).toHaveCount(0);
-  await page.getByLabel('向当前仓库提问').fill('main 入口在哪里？');
+  await page.getByLabel('发送消息给鉴微').fill('main 入口在哪里？');
   await page.getByRole('button', { name: '发送问题', exact: true }).click();
   await expect(page.locator('.assistant-message')).toHaveCount(1);
   expect(await page.locator('.assistant-message').innerText()).not.toContain('Scheduler');

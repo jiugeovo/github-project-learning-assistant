@@ -3,6 +3,7 @@ import { ArrowRight, Check, FileCode2, FileText, Search, X } from 'lucide-react'
 import type { Citation, RepoFile, RepoPreview, SessionDetail } from '../types';
 import { bytesLabel } from '../sessionStorage';
 import { MAX_FILE_BYTES } from '../limits';
+import { inEditor } from '../workbenchHost';
 export function FilePanel({ session, repo, busy, recommend, fileSearchInput, filter, setFilter, setVisibleFiles, tree, fileScope, setFileScope, loadedPaths, visibleFiles, selected, setSelected, totalCount, totalBytes, readFiles, selectedFiles, limitExceeded, openSource }: { session: SessionDetail | null; repo: RepoPreview; busy: boolean; recommend: () => void; fileSearchInput: RefObject<HTMLInputElement | null>; filter: string; setFilter: Dispatch<SetStateAction<string>>; setVisibleFiles: Dispatch<SetStateAction<number>>; tree: RepoFile[]; fileScope: 'all' | 'loaded' | 'recommended'; setFileScope: Dispatch<SetStateAction<'all' | 'loaded' | 'recommended'>>; loadedPaths: Set<string>; visibleFiles: number; selected: string[]; setSelected: Dispatch<SetStateAction<string[]>>; totalCount: number; totalBytes: number; readFiles: (allFiles?: boolean) => void; selectedFiles: RepoFile[]; limitExceeded: boolean; openSource: (citation: Citation) => void; }) {
   const readableCount = repo.tree.filter(file => file.supported && file.size <= MAX_FILE_BYTES).length;
   const imported = repo.import_summary;
@@ -13,20 +14,20 @@ export function FilePanel({ session, repo, busy, recommend, fileSearchInput, fil
       aria-labelledby="files-tab"
       className="files-panel"
     >
-      <div className="section-description">
-        <p>
-          {session
+      {(!inEditor || repo.source !== 'local') && <div className="section-description">
+        {!inEditor && <p>
+          {repo.source === 'local' ? '以下是载入时的本地 Git 提交。' : session
             ? "整仓读取会补全当前固定版本，已有问答和笔记保留。"
             : "默认读取整个仓库的源码、文档和配置，问答时按需检索。"}
-        </p>
-        <button
+        </p>}
+        {repo.source !== 'local' && <button
           className="text-button"
           onClick={recommend}
           disabled={busy}
         >
           恢复推荐
-        </button>
-      </div>
+        </button>}
+      </div>}
       <div className="file-search">
         <Search size={15} />
         <input
@@ -129,11 +130,12 @@ export function FilePanel({ session, repo, busy, recommend, fileSearchInput, fil
         </button>
       </div>
       <div className="repository-read-info">
-        <p>读取当前固定版本的可读文本；跳过图片、构建目录、子模块及超过 4 MiB 的文件。仅下载和保存，不调用模型。</p>
+        {!inEditor && <p>{repo.source === 'local' ? '保存当前提交中的可读文本，跳过本地敏感配置及超出读取预算的文件。' :
+          '读取当前固定版本的可读文本，跳过图片、构建目录、子模块及超过 4 MiB 的文件。'}</p>}
         {!imported && <button type="button" className="text-button" onClick={() => readFiles(false)} disabled={busy || !selectedFiles.length || limitExceeded}>只读取所选文件（{selectedFiles.length}）</button>}
-        {!!imported?.skipped.length && <details><summary>已跳过 {imported.skipped.length.toLocaleString()} 个文件，查看原因</summary>
+        {!!imported?.skipped.length && <details><summary>已跳过 {(imported.skipped_count ?? imported.skipped.length).toLocaleString()} 个文件，查看原因</summary>
           <ul>{imported.skipped.slice(0, 50).map(item => <li key={item.path}><code>{item.path}</code>：{item.reason}</li>)}</ul>
-          {imported.skipped.length > 50 && <p>仅显示前 50 条，其他文件可在目录中查看。</p>}
+          {imported.skipped.length > 50 && <p>显示前 50 条跳过记录。</p>}
         </details>}
       </div>
       {limitExceeded && (

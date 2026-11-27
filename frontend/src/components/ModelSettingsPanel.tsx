@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent, KeyboardEvent, Dispatch, SetStateAction } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { Settings2, X, LoaderCircle, CircleAlert, Check } from "lucide-react";
-import { api, apiPut, errorMessage } from "../api";
-import type { ModelSettings, ModelSettingsUpdate, Health } from "../types";
-export function ModelSettingsPanel({ busy, onHealth, onSettings, settingsOpen, setSettingsOpen }: {
-  busy: boolean; onHealth: Dispatch<SetStateAction<Health | null>>;
-  onSettings: (settings: ModelSettings) => void;
+import { errorMessage } from "../api";
+import { useModelConfiguration } from "../modelConfiguration";
+import { ChatGPTSettings } from "./ChatGPTSettings";
+import { inEditor } from "../workbenchHost";
+import type { ModelSettings, ModelSettingsUpdate } from "../types";
+export function ModelSettingsPanel({ busy, settingsOpen, setSettingsOpen }: {
+  busy: boolean;
   settingsOpen: boolean; setSettingsOpen: (open: boolean) => void;
 }) {
-  const [modelSettings, setModelSettings] = useState<ModelSettings | null>(null);
+  const {model: modelSettings, loadSettings, saveSettings, chatgpt} = useModelConfiguration();
   const [settingsDraft, setSettingsDraft] = useState<ModelSettings | null>(null);
   const [apiKeyInput, setApiKeyInput] = useState("");
   const [clearApiKey, setClearApiKey] = useState(false);
@@ -19,13 +21,12 @@ export function ModelSettingsPanel({ busy, onHealth, onSettings, settingsOpen, s
   const settingsDialog = useRef<HTMLElement>(null);
   const endpointChanged = !!modelSettings && !!settingsDraft && settingsDraft.base_url.trim().replace(/\/$/, "") !== modelSettings.base_url.replace(/\/$/, "");
   async function openModelSettings() {
+    chatgpt.refreshStatus();
     setSettingsLoading(true);
     setSettingsError("");
     setSettingsNotice("");
     try {
-      const saved = await api<ModelSettings>("/settings/model");
-      setModelSettings(saved);
-      onSettings(saved);
+      const saved = await loadSettings();
       setSettingsDraft({ ...saved });
       setApiKeyInput("");
       setClearApiKey(false);
@@ -57,21 +58,17 @@ export function ModelSettingsPanel({ busy, onHealth, onSettings, settingsOpen, s
       base_url: settingsDraft.base_url.trim(),
       model: settingsDraft.model.trim(),
       timeout: Number(settingsDraft.timeout),
+      max_output_tokens: settingsDraft.max_output_tokens ?? null,
+      thinking_mode: settingsDraft.thinking_mode ?? 'default',
       source_name: settingsDraft.source_name?.trim() ?? '',
       models: settingsDraft.models ?? [],
       ...(enteredApiKey ? { api_key: enteredApiKey } : clearApiKey ? { clear_api_key: true } : {}),
     };
     try {
-      const saved = await apiPut<ModelSettings>("/settings/model", payload);
-      setModelSettings(saved);
-      onSettings(saved);
+      const saved = await saveSettings(payload);
       setSettingsDraft({ ...saved });
       setApiKeyInput("");
       setClearApiKey(false);
-      onHealth((current) => current ? {
-        ...current,
-        model_configured: saved.mode === "offline" || Boolean(saved.base_url && saved.model),
-      } : current);
       setSettingsNotice("模型设置已保存。");
     } catch (cause) {
       setSettingsError(errorMessage(cause));
@@ -123,7 +120,7 @@ export function ModelSettingsPanel({ busy, onHealth, onSettings, settingsOpen, s
         <section ref={settingsDialog} className="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-busy={settingsLoading || settingsSaving} onKeyDown={containSettingsFocus}>
           <div className="settings-heading">
             <div>
-              <span className="eyebrow">LOCAL SERVICE</span>
+              {!inEditor && <span className="eyebrow">LOCAL SERVICE</span>}
               <h2 id="settings-title">模型设置</h2>
             </div>
             <button type="button" className="icon-button" aria-label="关闭模型设置" onClick={() => setSettingsOpen(false)} disabled={settingsSaving}>
@@ -135,15 +132,16 @@ export function ModelSettingsPanel({ busy, onHealth, onSettings, settingsOpen, s
           ) : settingsDraft ? (
             <form className="settings-form" onSubmit={saveModelSettings}>
               {modelSettings?.config_error && <div className="settings-message error" role="alert">{modelSettings.config_error}</div>}
-              <p className="settings-state">{modelSettings?.last_request === "succeeded" ? "最近请求成功" : modelSettings?.last_request === "failed" ? "最近请求失败，请检查配置" : "配置已保存状态不代表已连接；尚未验证"}</p>
+              <p className="settings-state">{modelSettings?.last_request === "succeeded" ? "最近请求成功" : modelSettings?.last_request === "failed" ? "最近请求失败，请检查配置" : inEditor ? "尚未验证连接" : "配置已保存状态不代表已连接；尚未验证"}</p>
               <div className={`settings-mode-status ${settingsDraft.mode}`}>
                 <span className="status-dot" />
                 <span><strong>{settingsDraft.mode === "offline" ? "当前为离线样例模式" : "当前为真实仓库模式"}</strong>
-                  <small>{settingsDraft.mode === "offline"
+                  {!inEditor && <small>{settingsDraft.mode === "offline"
                     ? "本次保存仅更新本地配置，不会请求模型服务。运行模式由启动参数控制。"
-                    : "使用配置的模型，本地与远程端点均可。保存不发送请求。"}</small>
+                    : "使用配置的模型，本地与远程端点均可。保存不发送请求。"}</small>}
                 </span>
               </div>
+              <ChatGPTSettings busy={busy || settingsSaving}/>
               <h3 className="settings-section-title">模型来源</h3>
               <label className="settings-field" htmlFor="model-source-name">
                 <span>来源名称</span>
@@ -159,28 +157,43 @@ export function ModelSettingsPanel({ busy, onHealth, onSettings, settingsOpen, s
                 <span>API Key</span>
                 <input id="model-api-key" type="password" autoComplete="new-password" placeholder={modelSettings?.api_key_configured ? "已保存密钥 · 留空则保留" : "输入服务商提供的 API Key"}
                   value={apiKeyInput} onChange={(event) => { setApiKeyInput(event.target.value); if (event.target.value) setClearApiKey(false); }} />
-                <small>{modelSettings?.api_key_configured ? "密钥已保存在本机服务，不会回显；本机免鉴权服务可移除密钥。" : "密钥只发送到本机服务并保存在本地配置中；本机免鉴权服务可留空。"}</small>
+                {!inEditor && <small>{modelSettings?.api_key_configured ? "密钥由本机凭证存储保管，界面只显示保存状态。" : "密钥保存在本机凭证存储。本机免鉴权服务可留空。"}</small>}
                 {(modelSettings?.api_key_configured || endpointChanged) && <button type="button" className={`settings-clear-key ${clearApiKey ? "selected" : ""}`} onClick={() => { setClearApiKey((value) => !value); setApiKeyInput(""); }}>
                   {clearApiKey ? "已选择无密钥" : endpointChanged ? "使用无密钥服务" : "移除已保存密钥"}
                 </button>}
               </label>
               <label className="settings-field settings-timeout" htmlFor="model-timeout">
                 <span>请求超时</span>
-                <div><input id="model-timeout" type="number" min="1" max="300" step="1" required
+                <div><input id="model-timeout" type="number" min="1" max="600" step="1" required
                   value={settingsDraft.timeout} onChange={(event) => setSettingsDraft({ ...settingsDraft, timeout: Number(event.target.value) })} /><span>秒</span></div>
+              </label>
+              <label className="settings-field" htmlFor="model-max-output-tokens">
+                <span>最大输出 Token</span>
+                <input id="model-max-output-tokens" aria-label="最大输出 Token" type="number" min="256" max="32768" step="1" placeholder="留空，由服务端决定"
+                  value={settingsDraft.max_output_tokens ?? ''} onChange={event => setSettingsDraft({...settingsDraft, max_output_tokens: event.target.value === '' ? null : Number(event.target.value)})} />
+                {!inEditor && <small>留空时不额外限制输出长度，沿用服务端上限；也可手动设置。思考模型的推理与最终回答通常共用输出预算。</small>}
+              </label>
+              <label className="settings-field" htmlFor="model-thinking-mode">
+                <span>思考模式</span>
+                <select id="model-thinking-mode" aria-label="思考模式" value={settingsDraft.thinking_mode ?? 'default'}
+                  onChange={event => setSettingsDraft({...settingsDraft, thinking_mode: event.target.value as 'default' | 'off'})}>
+                  <option value="default">沿用服务端默认</option>
+                  <option value="off">关闭 · Qwen 兼容服务</option>
+                </select>
+                {!inEditor && <small>默认沿用服务端设置。支持该参数的 Qwen 兼容服务可关闭思考，直接返回最终回答。</small>}
               </label>
               <h3 className="settings-section-title">可选模型</h3>
               <label className="settings-field" htmlFor="model-name">
                 <span>默认模型</span>
                 <input id="model-name" aria-label="模型名称" type="text" autoComplete="off" placeholder="例如 gpt-6.1-sol" required={settingsDraft.mode === "live"}
                   value={settingsDraft.model} onChange={(event) => setSettingsDraft({ ...settingsDraft, model: event.target.value })} />
-                <small>填写服务商提供的模型 ID；日常使用可在问答输入框底部切换。</small>
+                {!inEditor && <small>填写服务商提供的模型 ID；日常使用可在问答输入框底部切换。</small>}
               </label>
               <label className="settings-field" htmlFor="model-options">
                 <span>可选模型列表</span>
                 <textarea id="model-options" rows={3} maxLength={10000} placeholder="每行一个模型 ID"
                   value={(settingsDraft.models ?? []).join('\n')} onChange={event => setSettingsDraft({...settingsDraft, models: event.target.value.split('\n')})} />
-                <small>每行一个当前来源支持的模型 ID。默认模型会自动加入列表，保存不调用模型。</small>
+                {!inEditor && <small>每行一个当前来源支持的模型 ID。默认模型会自动加入列表，保存不调用模型。</small>}
               </label>
               {settingsError && <div className="settings-message error" role="alert"><CircleAlert size={15} /><span>{settingsError}</span></div>}
               {settingsNotice && <div className="settings-message success" role="status"><Check size={15} /><span>{settingsNotice}</span></div>}

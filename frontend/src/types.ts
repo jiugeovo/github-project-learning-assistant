@@ -1,9 +1,17 @@
+import type { ProjectReviewHistory } from './features/review/types';
+
+export type ReviewReference = {review_id: string; finding_id: string};
+export type ReviewQuestion = ReviewReference & {title: string};
+
 export type Citation = {
   id?: string;
   path: string;
   start_line: number;
   end_line: number;
   url: string;
+  review_id?: string;
+  finding_id?: string;
+  side?: 'old' | 'new';
 };
 export type RepoFile = {
   path: string;
@@ -13,6 +21,8 @@ export type RepoFile = {
   reason?: string;
 };
 export type RepoPreview = {
+  source?: 'local';
+  local_path?: string;
   full_name: string;
   url: string;
   description: string | null;
@@ -24,13 +34,17 @@ export type RepoPreview = {
     loaded_files: number;
     loaded_bytes: number;
     skipped: {path: string; reason: string}[];
+    skipped_count?: number;
   };
 };
+export type TaskStatus = "queued" | "running" | "succeeded" | "failed" | "interrupted";
+export type ProjectActivity = {kind: 'message' | 'review'; id: string};
+
 export type Task = {
   id: string;
   kind: string;
   session_id: string | null;
-  status: "queued" | "running" | "succeeded" | "failed" | "interrupted";
+  status: TaskStatus;
   result: (Partial<RepoPreview> & { session_id?: string }) | null;
   error: { code: string; message: string } | null;
 };
@@ -40,6 +54,7 @@ export type Guide = {
   generation?: Generation | null;
 };
 export type Generation = {
+  review?: ReviewQuestion;
   strategy: string;
   context_chars: number;
   chunk_count: number;
@@ -83,7 +98,7 @@ export type SessionSummary = {
 };
 export type SessionDetail = {
   id: string;
-  repo: RepoPreview;
+  repo: RepoPreview | null;
   files: { path: string; size: number; line_count: number }[];
   guide: Guide | null;
   messages: Message[];
@@ -93,17 +108,24 @@ export type SessionDetail = {
   last_task?: Task | null;
   mode: string;
   learning?: LearningState;
+  project_reviews?: ProjectReviewHistory;
+  activity?: ProjectActivity[];
 };
 export type Health = {
   status: string;
   mode: string;
   model_configured: boolean;
+  chatgpt_available?: boolean;
+  chatgpt_question_available?: boolean;
+  review_source_tools?: boolean;
 };
 export type ModelSettings = {
   mode: "live" | "offline";
   base_url: string;
   model: string;
   timeout: number;
+  max_output_tokens?: number | null;
+  thinking_mode?: 'default' | 'off';
   api_key_configured: boolean;
   config_error?: string | null;
   last_request?: 'not_run' | 'succeeded' | 'failed';
@@ -120,6 +142,8 @@ export type LearningState = {
 };
 export type SourceFile = {path: string; content: string; size: number; sha: string; commit: string; line_count: number};
 export type ModelSettingsUpdate = Pick<ModelSettings, "base_url" | "model" | "timeout"> & {
+  max_output_tokens?: number | null;
+  thinking_mode?: 'default' | 'off';
   api_key?: string;
   clear_api_key?: boolean;
   source_name?: string;

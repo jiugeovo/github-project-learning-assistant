@@ -1,3 +1,5 @@
+import { requestWorkbench } from './workbenchHost';
+
 export class ApiError extends Error {
   constructor(message: string, public status: number, public code: string) {
     super(message);
@@ -22,11 +24,7 @@ async function checkResponse(response: Response): Promise<Response> {
 }
 
 export async function apiResponse(path: string, body?: unknown): Promise<Response> {
-  return checkResponse(await fetch(`/api${path}`, {
-    method: body === undefined ? "GET" : "POST",
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  }));
+  return checkResponse(await requestWorkbench(body === undefined ? 'GET' : 'POST', path, body));
 }
 
 export async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -34,12 +32,16 @@ export async function api<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export async function apiPut<T>(path: string, body: unknown): Promise<T> {
-  const response = await fetch(`/api${path}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  const response = await requestWorkbench('PUT', path, body);
   return (await checkResponse(response)).json() as Promise<T>;
+}
+
+export async function apiPatch<T>(path: string, body: unknown): Promise<T> {
+  return (await checkResponse(await requestWorkbench('PATCH', path, body))).json() as Promise<T>;
+}
+
+export async function apiDelete(path: string): Promise<void> {
+  await checkResponse(await requestWorkbench('DELETE', path));
 }
 
 export function safeExternalUrl(value?: string): string | undefined {

@@ -1,0 +1,93 @@
+{
+  "id": "review-navigation",
+  "title": "切换页面后，记录还能恢复吗？",
+  "initial_hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_date": "2026-11-12",
+  "source_label": "鉴微导航逻辑的历史固定样例",
+  "steps": [
+    "打开一条审阅记录",
+    "切换到学习页面",
+    "返回审阅页面",
+    "刷新后读取记录 ID"
+  ],
+  "versions": [
+    {
+      "id": "defect_single",
+      "label": "原始实现",
+      "code": "  const initialReview = location.hash.startsWith('#review');\n  const [screen, setScreen] = useState<'learning' | 'review'>(initialReview ? 'review' : 'learning');\n  const [visited, setVisited] = useState({learning: !initialReview, review: initialReview});\n  function navigate(next: 'learning' | 'review') {\n    setVisited(value => ({...value, [next]: true})); setScreen(next);\n    window.history.replaceState(null, '', `${location.pathname}${location.search}${next === 'review' ? '#review' : ''}`);\n  }",
+      "start_line": 56,
+      "path": "frontend/src/App.tsx",
+      "reader": "    if (!mounted.current) {\n      const id = location.hash.match(/^#review\\/([a-f0-9]{32})$/)?.[1];\n      if (id) void api<Review>(`/reviews/${id}`).then(detail => {if (!cancelled) {mounted.current = true; acceptReview(detail);}})\n        .catch(cause => {if (!cancelled) {mounted.current = true; setError(errorMessage(cause));}});\n      else mounted.current = true;\n    }",
+      "reader_start_line": 93,
+      "reader_path": "frontend/src/components/ReviewWorkspace.tsx",
+      "trace": [
+        {
+          "operation": "initial render",
+          "screen": "review",
+          "hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "saved_hash": null
+        },
+        {
+          "operation": "navigate(learning)",
+          "screen": "learning",
+          "hash": "",
+          "saved_hash": null
+        },
+        {
+          "operation": "navigate(review)",
+          "screen": "review",
+          "hash": "#review",
+          "saved_hash": null
+        },
+        {
+          "operation": "fresh render after reload",
+          "screen": "review",
+          "hash": "#review",
+          "saved_hash": null,
+          "restored_id": null
+        }
+      ],
+      "explanation": "组件在页面内保留，不代表地址里的记录 ID 也保留。返回时地址被写成 #review，刷新后正则读不到原记录 ID。",
+      "input_sha256": "fdf43bfcf5b9ab0c0c3fab82aa84035943ea7144651b344e8bf12eaaf033faef"
+    },
+    {
+      "id": "fixed_single",
+      "label": "保留地址的实现",
+      "code": "  const initialReview = location.hash.startsWith('#review'); const reviewHash = useRef(initialReview ? location.hash : '#review');\n  const [screen, setScreen] = useState<'learning' | 'review'>(initialReview ? 'review' : 'learning');\n  const [visited, setVisited] = useState({learning: !initialReview, review: initialReview});\n  function navigate(next: 'learning' | 'review') {\n    if (screen === 'review') reviewHash.current = location.hash; setVisited(value => ({...value, [next]: true})); setScreen(next);\n    window.history.replaceState(null, '', `${location.pathname}${location.search}${next === 'review' ? reviewHash.current : ''}`);\n  }",
+      "start_line": 56,
+      "path": "frontend/src/App.tsx",
+      "reader": "    if (!mounted.current) {\n      const id = location.hash.match(/^#review\\/([a-f0-9]{32})$/)?.[1];\n      if (id) void api<Review>(`/reviews/${id}`).then(detail => {if (!cancelled) {mounted.current = true; acceptReview(detail);}})\n        .catch(cause => {if (!cancelled) {mounted.current = true; setError(errorMessage(cause));}});\n      else mounted.current = true;\n    }",
+      "reader_start_line": 93,
+      "reader_path": "frontend/src/components/ReviewWorkspace.tsx",
+      "trace": [
+        {
+          "operation": "initial render",
+          "screen": "review",
+          "hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "saved_hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "operation": "navigate(learning)",
+          "screen": "learning",
+          "hash": "",
+          "saved_hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "operation": "navigate(review)",
+          "screen": "review",
+          "hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "saved_hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "operation": "fresh render after reload",
+          "screen": "review",
+          "hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "saved_hash": "#review/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "restored_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "explanation": "离开审阅前把完整地址保存到 ref，返回时写回它。刷新虽然会重建内存状态，地址仍包含原记录 ID，因此初始化能读回它。",
+      "input_sha256": "90ae0af59726157249b095be63cfe46d7b7d466376cf64875a6240cb7374584f"
+    }
+  ]
+}

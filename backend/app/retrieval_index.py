@@ -269,3 +269,78 @@ class SnapshotIndex:
                 seen.add(chunk_id)
                 length += len(chunk['text'])
             return chosen
+
+
+    def review_context(self, changed_ranges):
+        """Find definitions, direct dependencies, callers and lexical references."""
+        seeds, candidates, names = {}, [], set()
+        with self._connection() as c:
+            for change in changed_ranges:
+                rows = c.execute('''SELECT DISTINCT s.qualified,s.name,s.chunk_id
+                    FROM symbols s JOIN chunks root ON root.id=s.chunk_id
+                    LEFT JOIN links continuation ON continuation.source=root.id AND continuation.kind='continuation'
+                    LEFT JOIN chunks body ON body.id=continuation.target
+                    WHERE root.path=? AND ((root.start_line<=? AND root.end_line>=?)
+                        OR (body.start_line<=? AND body.end_line>=?))
+                    ORDER BY s.chunk_id,s.qualified LIMIT 32''',
+                    (change['path'], change['end_line'], change['start_line'], change['end_line'], change['start_line']))
+                for row in rows:
+                    seeds[(row['qualified'], row['chunk_id'])] = dict(row)
+                    names.add(row['name'])
+            seeds = list(seeds.values())[:16]
+            root_ids = sorted({seed['chunk_id'] for seed in seeds})
+            if not root_ids:
+                return {'symbols': [], 'chunks': [], 'candidate_count': 0}
+            for root in root_ids:
+                candidates.append((root, 'definition'))
+            # A changed caller can break state restored by its direct dependency.
+            # Prefer one definition per cross-file dependency before distant callers
+            # consume the evidence budget. Existing links resolve snapshot imports.
+            placeholders = ','.join('?' for _ in root_ids)
+            dependencies = c.execute('''SELECT DISTINCT link.target,link.source,link.position
+                FROM links link JOIN chunks origin ON origin.id=link.source
+                JOIN chunks dependency ON dependency.id=link.target
+                JOIN symbols symbol ON symbol.chunk_id=dependency.id
+                WHERE link.kind='related' AND link.source IN (''' + placeholders + ''')
+                    AND origin.path!=dependency.path
+                ORDER BY link.source,link.position,link.target LIMIT 32''', root_ids)
+            candidates.extend((row['target'], 'dependency') for row in dependencies)
+            targets = list(root_ids)
+            for root in root_ids:
+                targets.extend(r[0] for r in c.execute("SELECT target FROM links WHERE source=? AND kind='continuation' ORDER BY position", (root,)))
+            for depth in range(2):
+                if not targets:
+                    break
+                placeholders = ','.join('?' for _ in targets)
+                callers = [r[0] for r in c.execute(
+                    "SELECT DISTINCT source FROM links WHERE kind='related' AND target IN (" + placeholders + ') ORDER BY source LIMIT 64', targets)]
+                for caller in callers:
+                    row = c.execute('SELECT path FROM chunks WHERE id=?', (caller,)).fetchone()
+                    test = bool(re.search(r'(^|/)(tests?|test_[^/]*)(/|\.)|\.(test|spec)\.', row['path']))
+                    if depth == 1 and not test:
+                        continue
+                    kind = 'test' if test else 'caller'
+                    candidates.append((caller, kind))
+                    candidates.extend((r[0], kind) for r in c.execute("SELECT target FROM links WHERE source=? AND kind='continuation' ORDER BY position", (caller,)))
+                    names.update(r[0] for r in c.execute('SELECT name FROM symbols WHERE chunk_id=?', (caller,)))
+                targets = callers
+            # Type/interface definitions mentioned by the changed definition.
+            for root in root_ids:
+                chunk = self._decode(c.execute('SELECT payload FROM chunks WHERE id=?', (root,)).fetchone()[0])
+                type_names = sorted(set(re.findall(r'\b[A-Z][A-Za-z_0-9]*\b', chunk['text'])))[:16]
+                for name in type_names:
+                    candidates.extend((r[0], 'interface') for r in c.execute('SELECT chunk_id FROM symbols WHERE name=? ORDER BY chunk_id LIMIT 8', (name,)))
+            chosen, seen = [], set()
+            for chunk_id, kind in candidates:
+                if chunk_id in seen:
+                    continue
+                row = c.execute('SELECT payload FROM chunks WHERE id=?', (chunk_id,)).fetchone()
+                chosen.append({**self._decode(row[0]), 'kind': kind})
+                seen.add(chunk_id)
+        for chunk in self.select_chunks(' '.join(sorted(names)) + ' 测试'):
+            key = (chunk['path'], chunk['start_line'], chunk['end_line'])
+            if any((item['path'], item['start_line'], item['end_line']) == key for item in chosen):
+                continue
+            test = bool(re.search(r'(^|/)(tests?|test_[^/]*)(/|\.)|\.(test|spec)\.', chunk['path']))
+            chosen.append({**chunk, 'kind': 'test_reference' if test else 'reference'})
+        return {'symbols': seeds, 'chunks': chosen, 'candidate_count': len(chosen)}

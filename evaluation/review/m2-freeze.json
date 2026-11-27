@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-12",
+  "purpose": "M2 retrieval and prompt frozen before acceptance cases",
+  "sources": {
+    "backend/app/review.py": "77998d9f481988650bd179ef1032e6a89110ef31eb1505b718f0d4d77c30a353",
+    "backend/app/review_context.py": "f067f74ed0abcb8c8ddf656861f96422a7be35437bef0b7fe9f0b8d774702ffd",
+    "backend/app/retrieval_index.py": "7c8564a8c6af00cad9d2e96e833af1fba43e088895aa7f4abf9c788e35a36357",
+    "backend/app/local_repository.py": "7dbf8a3fa38ad3cdae09174c7731bb61b779251b3343437e972d3f78f4f00e06"
+  }
+}

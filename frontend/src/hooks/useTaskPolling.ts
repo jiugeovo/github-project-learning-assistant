@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import { api, errorMessage } from '../api';
-import { isPending, store } from '../sessionStorage';
+import { isPending, pollUntil } from '../pollUntil';
+import { store } from '../sessionStorage';
 import type { Task } from '../types';
 
 export function useTaskPolling(task: Task | null, setTask: Dispatch<SetStateAction<Task | null>>, mode: MutableRefObject<string>, onComplete: (task: Task, isCurrent: () => boolean) => Promise<void>) {
@@ -13,25 +14,23 @@ export function useTaskPolling(task: Task | null, setTask: Dispatch<SetStateActi
   useEffect(() => {
     setPollError('');
     if (!task) { setSyncing(false); return; }
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
     const id = task.id;
-    async function poll() {
-      try {
-        const next = await api<Task>(`/tasks/${encodeURIComponent(id)}`);
-        if (cancelled) return;
+    return pollUntil(
+      () => api<Task>(`/tasks/${encodeURIComponent(id)}`),
+      async (next, isCurrent) => {
         setTask(next);
         setPollError('');
-        if (isPending(next)) { timer = setTimeout(() => void poll(), 1000); return; }
+        if (isPending(next)) return true;
         store(`yuema.${mode.current}.pending-task`, null);
-        if (next.status !== 'succeeded') return;
-        setSyncing(true);
-        await complete.current(next, () => !cancelled);
-      } catch (cause) { if (!cancelled) setPollError(errorMessage(cause)); }
-      finally { if (!cancelled) setSyncing(false); }
-    }
-    void poll();
-    return () => { cancelled = true; if (timer) clearTimeout(timer); };
+        if (next.status === 'succeeded') {
+          setSyncing(true);
+          try { await complete.current(next, isCurrent); }
+          finally { if (isCurrent()) setSyncing(false); }
+        }
+        return false;
+      },
+      cause => setPollError(errorMessage(cause)),
+    );
     // One immutable task ID owns one polling lifecycle.
   }, [task?.id, revision, mode, setTask]);
   return { pollError, syncing, retryPolling: () => setRevision(value => value + 1) };

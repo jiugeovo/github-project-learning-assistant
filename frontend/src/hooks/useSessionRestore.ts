@@ -1,47 +1,40 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { Dispatch, SetStateAction, MutableRefObject } from 'react';
 import { api, errorMessage } from '../api';
 import { readStored, store } from '../sessionStorage';
-import type { Health, SessionDetail, Task } from '../types';
+import { inEditor, replaceWorkbenchLocation, workbenchSessionId } from '../workbenchHost';
+import type { SessionDetail, Task } from '../types';
 
 type Options = {
   serviceMode: MutableRefObject<string>;
-  setHealth: Dispatch<SetStateAction<Health | null>>;
-  setHealthError: Dispatch<SetStateAction<boolean>>;
+  mode: string | null;
   setError: Dispatch<SetStateAction<string>>;
-  setWorkspaceTab: Dispatch<SetStateAction<'files' | 'source' | 'guide'>>;
-  refreshHistory: () => Promise<void>;
+  onRestored: (session: SessionDetail) => void;
   acceptSession: (session: SessionDetail) => void;
   trackTask: (task: Task) => void;
 };
-export function useSessionRestore({ serviceMode, setHealth, setHealthError, setError, setWorkspaceTab, refreshHistory, acceptSession, trackTask }: Options) {
+export function useSessionRestore({ serviceMode, mode, setError, onRestored, acceptSession, trackTask }: Options) {
+  const [restoredMode, setRestoredMode] = useState<string | null>(null);
   useEffect(() => {
+    if (mode === null) return;
     let cancelled = false;
+    const currentMode = mode;
     async function initialize() {
-      const healthResult = await api<Health>("/health").catch(() => null);
-      if (cancelled) return;
-      setHealth(healthResult);
-      setHealthError(!healthResult);
-      serviceMode.current = healthResult?.mode ?? "live";
+      serviceMode.current = currentMode;
       const previousMode = readStored("yuema.last-mode");
-      if (previousMode && previousMode !== serviceMode.current) {
-        const address = new URL(window.location.href);
-        address.searchParams.delete("session");
-        window.history.replaceState(null, "", address);
-      }
-      store("yuema.last-mode", serviceMode.current);
+      if (previousMode && previousMode !== currentMode) replaceWorkbenchLocation({session: null});
+      store("yuema.last-mode", currentMode);
       try {
-        await refreshHistory();
         const id =
-          new URL(window.location.href).searchParams.get("session") ||
-          readStored(`yuema.${serviceMode.current}.session`);
+          workbenchSessionId() ||
+          (inEditor ? readStored(`yuema.${currentMode}.session`) : null);
         if (id) {
           const saved = await api<SessionDetail>(
             `/sessions/${encodeURIComponent(id)}`,
           );
           if (cancelled) return;
           acceptSession(saved);
-          setWorkspaceTab(saved.learning?.current_path ? "source" : saved.guide ? "guide" : "files");
+          onRestored(saved);
           if (saved.active_task) {
             const active =
               typeof saved.active_task === "string"
@@ -57,7 +50,7 @@ export function useSessionRestore({ serviceMode, setHealth, setHealthError, setE
             trackTask(saved.last_task);
           }
         }
-        const pending = readStored(`yuema.${serviceMode.current}.pending-task`);
+        const pending = readStored(`yuema.${currentMode}.pending-task`);
         if (pending && !cancelled) {
           try {
             const restored = await api<Task>(
@@ -65,17 +58,20 @@ export function useSessionRestore({ serviceMode, setHealth, setHealthError, setE
             );
             if (!cancelled) trackTask(restored);
           } catch {
-            store(`yuema.${serviceMode.current}.pending-task`, null);
+            if (!cancelled) store(`yuema.${currentMode}.pending-task`, null);
           }
         }
       } catch (cause) {
         if (!cancelled) setError(errorMessage(cause));
+      } finally {
+        if (!cancelled) setRestoredMode(currentMode);
       }
     }
     void initialize();
     return () => {
       cancelled = true;
     };
-  }, [acceptSession, refreshHistory, trackTask]);
+  }, [mode, serviceMode, setError, acceptSession, trackTask, onRestored]);
 
+  return mode === null || restoredMode !== mode;
 }

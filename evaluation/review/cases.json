@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "D01",
+      "split": "development",
+      "language": "python",
+      "origin": "constructed",
+      "title": "字典改元组后下标访问失效",
+      "purpose": "统一用户资料的返回格式",
+      "base_files": {
+        "profiles.py": "def load_profile():\n    return {\"name\": \"Ada\", \"age\": 30}\n",
+        "view.py": "from profiles import load_profile\n\ndef greeting():\n    profile = load_profile()\n    return profile[\"name\"].upper()\n",
+        "test_view.py": "from view import greeting\n\ndef test_greeting():\n    assert greeting() == \"ADA\"\n"
+      },
+      "changes": {
+        "profiles.py": "def load_profile():\n    return (\"Ada\", 30)\n"
+      },
+      "expected_findings": [
+        {
+          "id": "D01-F1",
+          "title": "字典改元组后下标访问失效",
+          "location": {
+            "path": "profiles.py",
+            "side": "new",
+            "line": 2
+          },
+          "trigger": "调用 greeting()",
+          "impact": "元组被字符串下标访问，抛出 TypeError",
+          "required_evidence": [
+            {
+              "path": "view.py",
+              "contains": "profile[\"name\"]"
+            },
+            {
+              "path": "test_view.py",
+              "contains": "greeting() == \"ADA\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "split": "development",
+      "language": "python",
+      "origin": "constructed",
+      "title": "返回结构与调用方同步修改",
+      "purpose": "统一资料输出为元组并同步展示逻辑",
+      "base_files": {
+        "profiles.py": "def load_profile():\n    return {\"name\": \"Ada\", \"age\": 30}\n",
+        "view.py": "from profiles import load_profile\n\ndef greeting():\n    return load_profile()[\"name\"].upper()\n",
+        "test_view.py": "from view import greeting\n\ndef test_greeting():\n    assert greeting() == \"ADA\"\n"
+      },
+      "changes": {
+        "profiles.py": "def load_profile():\n    return (\"Ada\", 30)\n",
+        "view.py": "from profiles import load_profile\n\ndef greeting():\n    name, _ = load_profile()\n    return name.upper()\n"
+      },
+      "expected_findings": []
+    },
+    {
+      "id": "D03",
+      "split": "development",
+      "language": "python",
+      "origin": "constructed",
+      "title": "字段改名遗漏调用方",
+      "purpose": "整理用户展示字段的命名",
+      "base_files": {
+        "users.py": "def user_info():\n    return {\"name\": \"Ada\"}\n",
+        "page.py": "from users import user_info\n\ndef title():\n    return user_info()[\"name\"]\n",
+        "test_page.py": "from page import title\n\ndef test_title():\n    assert title() == \"Ada\"\n"
+      },
+      "changes": {
+        "users.py": "def user_info():\n    return {\"display_name\": \"Ada\"}\n"
+      },
+      "expected_findings": [
+        {
+          "id": "D03-F1",
+          "title": "字段改名遗漏调用方",
+          "location": {
+            "path": "users.py",
+            "side": "new",
+            "line": 2
+          },
+          "trigger": "调用 title()",
+          "impact": "调用方仍访问 name，抛出 KeyError",
+          "required_evidence": [
+            {
+              "path": "page.py",
+              "contains": "user_info()[\"name\"]"
+            },
+            {
+              "path": "test_page.py",
+              "contains": "title() == \"Ada\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "split": "development",
+      "language": "python",
+      "origin": "constructed",
+      "title": "新增空返回遗漏处理",
+      "purpose": "不再返回停用账号的资料",
+      "base_files": {
+        "accounts.py": "def account(active):\n    return {\"id\": 7, \"active\": active}\n",
+        "links.py": "from accounts import account\n\ndef account_url(active):\n    info = account(active)\n    return \"/users/\" + str(info[\"id\"])\n",
+        "test_links.py": "from links import account_url\n\ndef test_inactive_link():\n    assert account_url(False) == \"/users/7\"\n"
+      },
+      "changes": {
+        "accounts.py": "def account(active):\n    if not active:\n        return None\n    return {\"id\": 7, \"active\": active}\n"
+      },
+      "expected_findings": [
+        {
+          "id": "D04-F1",
+          "title": "新增空返回遗漏处理",
+          "location": {
+            "path": "accounts.py",
+            "side": "new",
+            "line": 3
+          },
+          "trigger": "调用 account_url(False)",
+          "impact": "None 被当成字典访问，抛出 TypeError",
+          "required_evidence": [
+            {
+              "path": "links.py",
+              "contains": "info[\"id\"]"
+            },
+            {
+              "path": "test_links.py",
+              "contains": "account_url(False)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "split": "development",
+      "language": "typescript",
+      "origin": "constructed",
+      "title": "对象改字符串遗漏属性读取",
+      "purpose": "简化令牌签发函数的返回值",
+      "base_files": {
+        "src/token.ts": "export function issueToken() {\n  return { token: \"demo\" };\n}\n",
+        "src/header.ts": "import { issueToken } from \"./token\";\n\nexport function header() {\n  return \"Bearer \" + issueToken().token;\n}\n",
+        "src/header.test.ts": "import { header } from \"./header\";\n\ntest(\"authorization\", () => {\n  expect(header()).toBe(\"Bearer demo\");\n});\n"
+      },
+      "changes": {
+        "src/token.ts": "export function issueToken() {\n  return \"demo\";\n}\n"
+      },
+      "expected_findings": [
+        {
+          "id": "D05-F1",
+          "title": "对象改字符串遗漏属性读取",
+          "location": {
+            "path": "src/token.ts",
+            "side": "new",
+            "line": 2
+          },
+          "trigger": "调用 header()",
+          "impact": "字符串缺少 token 属性，类型检查失败，按 JavaScript 运行则产生 Bearer undefined",
+          "required_evidence": [
+            {
+              "path": "src/header.ts",
+              "contains": "issueToken().token"
+            },
+            {
+              "path": "src/header.test.ts",
+              "contains": "Bearer demo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "split": "development",
+      "language": "typescript",
+      "origin": "constructed",
+      "title": "同名函数与无关调用不应混淆",
+      "purpose": "为 API 返回的条目增加分类",
+      "base_files": {
+        "src/api.ts": "export function getItem() {\n  return { name: \"Ada\" };\n}\n",
+        "src/cache.ts": "export function getItem() {\n  return \"cached\";\n}\n",
+        "src/view.ts": "import { getItem as cachedItem } from \"./cache\";\n\nexport function label() {\n  return cachedItem().toUpperCase();\n}\n",
+        "src/api.test.ts": "import { getItem } from \"./api\";\n\ntest(\"name\", () => {\n  expect(getItem().name).toBe(\"Ada\");\n});\n"
+      },
+      "changes": {
+        "src/api.ts": "export function getItem() {\n  return { name: \"Ada\", category: \"person\" };\n}\n"
+      },
+      "expected_findings": []
+    },
+    {
+      "id": "H01",
+      "split": "acceptance",
+      "language": "python",
+      "origin": "constructed",
+      "title": "相对导入及别名调用的结构变化",
+      "purpose": "统一包内资料的输出格式",
+      "base_files": {
+        "pkg/__init__.py": "",
+        "pkg/service.py": "def fetch_profile():\n    return {\"name\": \"Ada\"}\n",
+        "pkg/view.py": "from .service import fetch_profile as load\n\ndef heading():\n    return load()[\"name\"].upper()\n",
+        "tests/test_heading.py": "from pkg.view import heading\n\ndef test_heading():\n    assert heading() == \"ADA\"\n"
+      },
+      "changes": {
+        "pkg/service.py": "def fetch_profile():\n    return (\"Ada\",)\n"
+      },
+      "expected_findings": [
+        {
+          "id": "H01-F1",
+          "title": "相对导入及别名调用的结构变化",
+          "location": {
+            "path": "pkg/service.py",
+            "side": "new",
+            "line": 2
+          },
+          "trigger": "调用 pkg.view.heading()",
+          "impact": "别名 load 的返回值变成元组，字符串下标访问抛出 TypeError",
+          "required_evidence": [
+            {
+              "path": "pkg/view.py",
+              "contains": "load()[\"name\"]"
+            },
+            {
+              "path": "tests/test_heading.py",
+              "contains": "heading() == \"ADA\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "split": "acceptance",
+      "language": "typescript",
+      "origin": "constructed",
+      "title": "可空接口遗漏调用方保护",
+      "purpose": "未找到记录时返回 undefined",
+      "base_files": {
+        "src/store.ts": "export interface Entry { name: string }\n\nexport function loadRecord(id: number): Entry {\n  return { name: String(id) };\n}\n",
+        "src/view.ts": "import { loadRecord as fetch } from \"./store\";\n\nexport function label(id: number) {\n  return fetch(id).name.toUpperCase();\n}\n",
+        "src/view.test.ts": "import { label } from \"./view\";\n\ntest(\"zero\", () => {\n  expect(label(0)).toBe(\"0\");\n});\n"
+      },
+      "changes": {
+        "src/store.ts": "export interface Entry { name: string }\n\nexport function loadRecord(id: number): Entry | undefined {\n  if (id === 0) return undefined;\n  return { name: String(id) };\n}\n"
+      },
+      "expected_findings": [
+        {
+          "id": "H02-F1",
+          "title": "可空接口遗漏调用方保护",
+          "location": {
+            "path": "src/store.ts",
+            "side": "new",
+            "line": 4
+          },
+          "trigger": "调用 label(0)",
+          "impact": "fetch(0) 为 undefined，访问 name 失败",
+          "required_evidence": [
+            {
+              "path": "src/view.ts",
+              "contains": "fetch(id).name"
+            },
+            {
+              "path": "src/view.test.ts",
+              "contains": "label(0)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "split": "acceptance",
+      "language": "python",
+      "origin": "constructed",
+      "title": "放宽返回类型标注保持运行行为",
+      "purpose": "把返回类型标注抽象为 Mapping",
+      "base_files": {
+        "stats.py": "from typing import Mapping\n\ndef totals() -> dict[str, int]:\n    return {\"count\": 3}\n",
+        "page.py": "from stats import totals\n\ndef total_label():\n    return str(totals()[\"count\"])\n",
+        "test_page.py": "from page import total_label\n\ndef test_total_label():\n    assert total_label() == \"3\"\n"
+      },
+      "changes": {
+        "stats.py": "from typing import Mapping\n\ndef totals() -> Mapping[str, int]:\n    return {\"count\": 3}\n"
+      },
+      "expected_findings": []
+    },
+    {
+      "id": "H04",
+      "split": "acceptance",
+      "language": "typescript",
+      "origin": "constructed",
+      "title": "调用方已有空值保护",
+      "purpose": "未找到用户时返回 undefined",
+      "base_files": {
+        "src/users.ts": "export function getUser(id: number) {\n  return { name: String(id) };\n}\n",
+        "src/view.ts": "import { getUser } from \"./users\";\n\nexport function label(id: number) {\n  const user = getUser(id);\n  if (!user) return \"missing\";\n  return user.name;\n}\n",
+        "src/view.test.ts": "import { label } from \"./view\";\n\ntest(\"known\", () => {\n  expect(label(7)).toBe(\"7\");\n});\n"
+      },
+      "changes": {
+        "src/users.ts": "export function getUser(id: number) {\n  if (id === 0) return undefined;\n  return { name: String(id) };\n}\n"
+      },
+      "expected_findings": []
+    }
+  ]
+}

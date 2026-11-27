@@ -1,0 +1,93 @@
+import { expect, test } from '@playwright/test';
+import type { APIRequestContext } from '@playwright/test';
+import type { Task } from '../src/types';
+
+async function finished(api: APIRequestContext, task: Task) {
+  let latest = task;
+  await expect.poll(async () => {
+    latest = await (await api.get(`/api/tasks/${task.id}`)).json();
+    return latest.status;
+  }).toBe('succeeded');
+  return latest;
+}
+
+test('固定练习先预测再核对，两版结果、逐步源码与手机布局可用且不发写请求', async ({page}) => {
+  const writes: string[] = [];
+  const errors: string[] = [];
+  page.on('request', request => { if (request.url().includes('/api/') && request.method() !== 'GET') writes.push(request.url()); });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.getByRole('button', {name: '选择仓库', exact: true}).click();
+  const start = page.getByRole('region', {name: '选择开始方式'});
+  await expect(start.getByLabel('GitHub 仓库地址')).toBeVisible();
+  await expect(start.getByRole('button', {name: '本地 Git', exact: true})).toBeVisible();
+  await start.getByRole('button', {name: '开始预测练习'}).click();
+  const exercise = page.getByRole('region', {name: '代码预测练习', exact: true});
+  await expect(exercise).toBeVisible();
+  await expect(page.locator('.chat-panel')).toBeHidden();
+  const codeBounds = await exercise.locator('.prediction-code-area').boundingBox();
+  const answerBounds = await exercise.locator('.prediction-answer-area').boundingBox();
+  expect(answerBounds!.x).toBeGreaterThan(codeBounds!.x);
+  const submitBounds = await exercise.getByRole('button', {name: '核对预测', exact: true}).boundingBox();
+  expect(submitBounds!.y + submitBounds!.height).toBeLessThanOrEqual(1000);
+  await exercise.getByRole('button', {name: '给我一个提示', exact: true}).click();
+  await expect(exercise.locator('.prediction-hint')).toContainText('分开追踪');
+  await expect(exercise.getByRole('button', {name: '核对预测', exact: true})).toBeDisabled();
+  await expect(exercise.getByRole('region', {name: '预测核对结果'})).toHaveCount(0);
+  await exercise.getByRole('radio', {name: '保留原记录地址', exact: true}).check();
+  await exercise.getByRole('radio', {name: '能读回原记录 ID', exact: true}).check();
+  await exercise.getByRole('button', {name: '核对预测', exact: true}).click();
+  await expect(exercise.getByRole('status')).toHaveText('两项预测答对 0 / 2 项。');
+  await exercise.getByRole('radio', {name: '只保留审阅入口', exact: true}).check();
+  await exercise.getByRole('radio', {name: '读不到记录 ID', exact: true}).check();
+  await exercise.getByRole('button', {name: '核对预测', exact: true}).click();
+  await expect(exercise.getByRole('status')).toHaveText('两项预测答对 2 / 2 项。');
+  await exercise.getByRole('button', {name: '4. 刷新后读取记录 ID', exact: true}).click();
+  await expect(exercise.locator('.prediction-state')).toContainText('null');
+  await expect(exercise.locator('.prediction-reader')).toHaveAttribute('open', '');
+  await expect(exercise.locator('.prediction-code-line.active')).not.toHaveCount(0);
+  await exercise.getByRole('button', {name: '换一个版本再预测', exact: true}).click();
+  await expect(exercise.getByRole('button', {name: '保留地址的实现', exact: true})).toHaveAttribute('aria-pressed', 'true');
+  await expect(exercise.getByRole('region', {name: '预测核对结果'})).toHaveCount(0);
+  await expect(exercise.getByRole('radio', {checked: true})).toHaveCount(0);
+  await exercise.getByRole('radio', {name: '保留原记录地址', exact: true}).check();
+  await exercise.getByRole('radio', {name: '能读回原记录 ID', exact: true}).check();
+  await exercise.getByRole('button', {name: '核对预测', exact: true}).click();
+  await expect(exercise.getByRole('status')).toHaveText('两项预测答对 2 / 2 项。');
+  await exercise.getByRole('button', {name: '4. 刷新后读取记录 ID', exact: true}).click();
+  await expect(exercise.locator('.prediction-state')).toContainText('a'.repeat(32));
+  await page.screenshot({path: 'test-results/prediction-desktop.png'});
+  await page.setViewportSize({width: 320, height: 760});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await expect(exercise.getByRole('button', {name: '重新预测', exact: true})).toBeVisible();
+  await page.screenshot({path: 'test-results/prediction-mobile.png', fullPage: true});
+  expect(writes).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('打开审阅再返回保留草稿和阅读位置，预测练习状态独立', async ({page}) => {
+  const preview = await finished(page.request, await (await page.request.post('/api/previews', {data: {url: 'https://github.com/dbader/schedule'}})).json());
+  const created = await finished(page.request, await (await page.request.post('/api/sessions', {data: {preview_id: preview.id, paths: preview.result!.recommended_paths}})).json());
+  const sid = created.result!.session_id!;
+  await page.goto(`/?session=${sid}`);
+  await page.getByLabel('发送消息给鉴微').fill('保留这个问题草稿');
+  await page.getByRole('tab', {name: '源码阅读', exact: true}).click();
+  await page.getByLabel('选择源码文件').selectOption('schedule/__init__.py');
+  await page.getByRole('button', {name: '选择第 4 行', exact: true}).click();
+  await page.getByRole('button', {name: '审阅改动', exact: true}).click();
+  await expect(page.getByRole('dialog', {name: '当前项目审阅'})).toBeVisible();
+  await page.getByRole('button', {name: '返回对话', exact: true}).click();
+  await page.getByRole('button', {name: '预测练习', exact: true}).click();
+  const exercise = page.getByRole('region', {name: '代码预测练习', exact: true});
+  await exercise.getByRole('radio', {name: '只保留审阅入口', exact: true}).check();
+  await page.getByRole('button', {name: '项目资料', exact: true}).click();
+  await page.getByRole('button', {name: '预测练习', exact: true}).click();
+  await expect(exercise).toBeVisible();
+  await expect(exercise.getByRole('radio', {name: '只保留审阅入口', exact: true})).toBeChecked();
+  await exercise.getByRole('button', {name: '返回项目资料', exact: true}).click();
+  await expect(page.getByLabel('发送消息给鉴微')).toHaveValue('保留这个问题草稿');
+  await expect(page.getByLabel('选择源码文件')).toHaveValue('schedule/__init__.py');
+  await expect(page.locator('.source-line.highlighted')).toHaveCount(1);
+  expect(new URL(page.url()).searchParams.get('session')).toBe(sid);
+  await expect(page.getByRole('button', {name: '预测练习', exact: true})).toBeFocused();
+});

@@ -1,0 +1,15 @@
+{
+  "id": "missing-user",
+  "purpose": "让用户查询在找不到账号时返回 None。已有账号仍显示姓名，找不到账号时页面应显示“用户不存在”。",
+  "base_files": {
+    "users.py": "USERS = {'ada': {'name': 'Ada'}}\n\n\ndef find_user(username):\n    return USERS.get(username, {'name': '用户不存在'})\n",
+    "page.py": "from users import find_user\n\n\ndef display_name(username):\n    user = find_user(username)\n    return user['name']\n",
+    "test_page.py": "from page import display_name\n\n\ndef test_existing_user():\n    assert display_name('ada') == 'Ada'\n\n\ndef test_missing_user():\n    assert display_name('missing') == '用户不存在'\n"
+  },
+  "changes": {
+    "users.py": "USERS = {'ada': {'name': 'Ada'}}\n\n\ndef find_user(username):\n    return USERS.get(username)\n"
+  },
+  "fix": {
+    "page.py": "from users import find_user\n\n\ndef display_name(username):\n    user = find_user(username)\n    if user is None:\n        return '用户不存在'\n    return user['name']\n"
+  }
+}

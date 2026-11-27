@@ -13,9 +13,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $projectPath 'frontend\dist\index.ht
     throw 'Build the frontend first: cd frontend, npm ci, npm run build.'
 }
 $previousMode = [Environment]::GetEnvironmentVariable('APP_MODE','Process')
+$previousWebPort = [Environment]::GetEnvironmentVariable('JIANWEI_WEB_PORT','Process')
 $browserJob = $null
 try {
     $env:APP_MODE = if ($Offline) { 'offline' } else { 'live' }
+    $env:JIANWEI_WEB_PORT = [string]$Port
     $address = "http://127.0.0.1:$Port"
     $existing = $null
     try { $existing = Invoke-RestMethod "$address/api/health" -TimeoutSec 2 } catch { }
@@ -38,7 +40,7 @@ try {
         }
     }
     Write-Host "Open http://127.0.0.1:$Port . Press Ctrl+C to stop."
-    & $pythonPath -m uvicorn app.main:app --app-dir (Join-Path $projectPath 'backend') --host 127.0.0.1 --port $Port
+    & $pythonPath -m uvicorn app.main:app --app-dir (Join-Path $projectPath 'backend') --host 127.0.0.1 --port $Port --no-access-log
     if ($LASTEXITCODE -ne 0) { throw "Server stopped with exit code $LASTEXITCODE. Check the port and .env settings." }
 } finally {
     if ($browserJob) {
@@ -46,4 +48,5 @@ try {
         Remove-Job $browserJob -Force -ErrorAction SilentlyContinue
     }
     [Environment]::SetEnvironmentVariable('APP_MODE', $previousMode, 'Process')
+    [Environment]::SetEnvironmentVariable('JIANWEI_WEB_PORT', $previousWebPort, 'Process')
 }

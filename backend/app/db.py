@@ -89,23 +89,36 @@ class Store:
             raise AppError('not_found', '会话不存在。', 404)
         return row
 
+    def repository(self, sid):
+        with self.connection() as c:
+            return json.loads(self._session(c, sid)['repo'])
+
+    def message_order(self, sid):
+        with self.connection() as c:
+            return [dict(row) for row in c.execute('SELECT id,created_at FROM messages WHERE session_id=? ORDER BY seq', (sid,))]
+
     def list_sessions(self, archived=False):
         with self.connection() as c:
-            rows = c.execute('''SELECT s.*,coalesce(l.title,'') AS title,coalesce(l.archived,0) AS archived,
+            rows = c.execute('''SELECT s.id,s.created_at,s.updated_at,coalesce(l.title,'') AS title,coalesce(l.archived,0) AS archived,
+                coalesce(json_extract(s.repo,'$.full_name'),'开发对话') AS full_name,
+                coalesce(json_extract(s.repo,'$.commit'),'') AS commit_sha,
                 (SELECT count(*) FROM files f WHERE f.session_id=s.id) AS file_count FROM sessions s
                 LEFT JOIN learning_state l ON l.session_id=s.id
                 WHERE coalesce(l.archived,0)=? ORDER BY updated_at DESC''', (int(archived),)).fetchall()
-            return [dict(id=r['id'], full_name=json.loads(r['repo'])['full_name'], commit=json.loads(r['repo'])['commit'],
+            return [dict(id=r['id'], full_name=r['full_name'], commit=r['commit_sha'],
                          created_at=r['created_at'], updated_at=r['updated_at'], file_count=r['file_count'],
                          title=r['title'], archived=bool(r['archived'])) for r in rows]
 
     def create_session(self, repo, files, mode, session_id=None):
         sid = session_id or uuid.uuid4().hex
         with self.connection() as c:
-            c.execute('INSERT INTO sessions VALUES (?,?,?,?,?,?)', (sid, dump(repo), None, mode, now(), now()))
-            self._insert_files(c, sid, files)
+            self._insert_session(c, sid, repo, files, mode)
         self.refresh_index(sid)
         return sid
+
+    def _insert_session(self, c, sid, repo, files, mode):
+        c.execute('INSERT INTO sessions VALUES (?,?,?,?,?,?)', (sid, dump(repo), None, mode, now(), now()))
+        self._insert_files(c, sid, files)
 
     def refresh_index(self, sid):
         if self.retrieval_cache is not None:
@@ -157,10 +170,15 @@ class Store:
     def add_files(self, sid, files):
         with self.connection() as c:
             self._session(c, sid)
-            self._insert_files(c, sid, files)
-            c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
+            self._add_files(c, sid, files)
 
         self.refresh_index(sid)
+
+    def _add_files(self, c, sid, files, repo=None):
+        self._insert_files(c, sid, files)
+        if repo is not None:
+            c.execute('UPDATE sessions SET repo=? WHERE id=?', (dump(repo), sid))
+        c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
 
     def files(self, sid):
         with self.connection() as c:
@@ -211,7 +229,7 @@ class Store:
             c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
             return self._learning(c, sid)
 
-    def delete_session(self, sid):
+    def delete_session(self, sid, *, delete_reviews=None):
         from .retrieval_cache import RetrievalCache
         cache = self.retrieval_cache or RetrievalCache(self.path.parent / 'retrieval-indexes')
         try:
@@ -221,6 +239,8 @@ class Store:
                     self._session(c, sid)
                     if c.execute("SELECT 1 FROM tasks WHERE session_id=? AND status IN ('queued','running')", (sid,)).fetchone():
                         raise AppError('busy', '当前会话还有任务正在运行。', 409)
+                    if delete_reviews:
+                        delete_reviews(c, sid)
                     c.execute('DELETE FROM answer_versions WHERE message_id IN (SELECT id FROM messages WHERE session_id=?)', (sid,))
                     for table in ['learning_state', 'messages', 'files', 'tasks']:
                         c.execute(f'DELETE FROM {table} WHERE session_id=?', (sid,))
@@ -263,14 +283,17 @@ class Store:
     def save_guide(self, sid, guide):
         with self.connection() as c:
             self._session(c, sid)
-            c.execute('UPDATE sessions SET guide=?,updated_at=? WHERE id=?', (dump(guide), now(), sid))
-            c.execute("UPDATE learning_state SET completed='[]' WHERE session_id=?", (sid,))
+            self._replace_guide(c, sid, guide)
+
+    @staticmethod
+    def _replace_guide(c, sid, guide):
+        c.execute('UPDATE sessions SET guide=?,updated_at=? WHERE id=?', (dump(guide), now(), sid))
+        c.execute("UPDATE learning_state SET completed='[]' WHERE session_id=?", (sid,))
 
     def save_answer(self, sid, question, answer):
         with self.connection() as c:
             self._session(c, sid)
             self._insert_answer(c, sid, question, answer)
-            c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
 
     @staticmethod
     def _message(row):
@@ -285,6 +308,7 @@ class Store:
             if role == 'assistant':
                 c.execute('INSERT INTO answer_versions(message_id,version,content,citations,created_at,generation) VALUES (?,?,?,?,?,?)',
                           (mid, 1, content, dump(citations), created, dump(answer.get('generation'))))
+        c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
 
     def _regeneration_context(self, c, sid, mid, expected_version):
         self._session(c, sid)
@@ -294,8 +318,9 @@ class Store:
         latest = c.execute('SELECT id FROM messages WHERE session_id=? ORDER BY seq DESC LIMIT 1', (sid,)).fetchone()
         if target['role'] != 'assistant' or latest['id'] != mid:
             raise AppError('not_last_answer', '只能重新生成最后一轮回答。', 409)
-        version = c.execute('SELECT max(version) FROM answer_versions WHERE message_id=?', (mid,)).fetchone()[0]
-        if type(expected_version) is not int or expected_version != version:
+        latest_version = c.execute('SELECT version,generation FROM answer_versions WHERE message_id=? ORDER BY version DESC LIMIT 1',
+                                   (mid,)).fetchone()
+        if type(expected_version) is not int or latest_version is None or expected_version != latest_version['version']:
             raise AppError('stale_answer', '回答版本已更新，请刷新后再重新生成。', 409)
         question = c.execute('SELECT * FROM messages WHERE session_id=? AND seq<? ORDER BY seq DESC LIMIT 1',
                              (sid, target['seq'])).fetchone()
@@ -304,7 +329,11 @@ class Store:
         # Exclude the current question and ALL its answer versions from the history.
         history = [self._message(row) for row in c.execute(
             'SELECT * FROM messages WHERE session_id=? AND seq<? ORDER BY seq', (sid, question['seq']))]
-        return {'question': question['content'], 'history': history}
+        generation = json.loads(latest_version['generation']) if latest_version['generation'] else {}
+        generation = generation or {}
+        return {'question': question['content'], 'history': history, 'review': generation.get('review'),
+                'repository_available': generation.get('repository_available', generation.get('strategy') != 'general'),
+                'before': question['created_at']}
 
     def regeneration_context(self, sid, mid, expected_version):
         with self.connection() as c:
@@ -324,7 +353,7 @@ class Store:
                 raise AppError('not_found', '任务不存在。', 404)
             return self._task_dict(row, internal)
 
-    def new_task(self, kind, payload, sid=None, retry_of=None):
+    def new_task(self, kind, payload, sid=None, retry_of=None, *, chat_mode=None):
         tid = uuid.uuid4().hex
         with self.connection() as c:
             c.execute('BEGIN IMMEDIATE')
@@ -334,8 +363,20 @@ class Store:
                     raise AppError('not_retryable', '只能重试失败或中断的任务。', 409)
                 if c.execute('SELECT 1 FROM tasks WHERE retry_of=?', (retry_of,)).fetchone():
                     raise AppError('already_retried', '该任务已重试，请查看最新任务。', 409)
+            if kind == 'message' and sid is None and chat_mode is not None:
+                sid = uuid.uuid4().hex
+                self._insert_session(c, sid, None, [], chat_mode)
+                title = ' '.join(payload['question'].split())[:48]
+                c.execute('INSERT INTO learning_state(session_id,title) VALUES (?,?)', (sid, title))
             if sid:
-                self._session(c, sid)
+                repo = json.loads(self._session(c, sid)['repo'])
+                if repo is None:
+                    if kind in {'files', 'guide'} or payload.get('repository_available') is True or payload.get('review'):
+                        raise AppError('repository_required', '请先为这条对话选择仓库。', 409)
+                    if kind == 'message':
+                        payload = {**payload, 'repository_available': False}
+                elif kind in {'session', 'preview'}:
+                    raise AppError('repository_attached', '这条对话已有固定仓库，请新建对话选择其他仓库。', 409)
                 active = c.execute("SELECT 1 FROM tasks WHERE session_id=? AND status IN ('queued','running')", (sid,)).fetchone()
                 if active:
                     raise AppError('busy', '当前会话正在处理，请等待完成。', 409)
@@ -363,23 +404,23 @@ class Store:
             sid = row['session_id']
             public_result = result
             if row['kind'] == 'session':
-                sid = uuid.uuid4().hex
-                c.execute('INSERT INTO sessions VALUES (?,?,?,?,?,?)', (sid, dump(result['repo']), None, mode, now(), now()))
-                self._insert_files(c, sid, result['files'])
+                if sid:
+                    self._add_files(c, sid, result['files'], result['repo'])
+                else:
+                    sid = uuid.uuid4().hex
+                    self._insert_session(c, sid, result['repo'], result['files'], mode)
                 public_result = {'session_id': sid}
             elif row['kind'] == 'files':
-                self._insert_files(c, sid, result['files'] if isinstance(result, dict) else result)
                 if isinstance(result, dict):
-                    c.execute('UPDATE sessions SET repo=? WHERE id=?', (dump(result['repo']), sid))
-                c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
+                    self._add_files(c, sid, result['files'], result['repo'])
+                else:
+                    self._add_files(c, sid, result)
                 public_result = {'session_id': sid}
             elif row['kind'] == 'guide':
-                c.execute("UPDATE learning_state SET completed='[]' WHERE session_id=?", (sid,))
-                c.execute('UPDATE sessions SET guide=?,updated_at=? WHERE id=?', (dump(result), now(), sid))
+                self._replace_guide(c, sid, result)
                 public_result = {'session_id': sid}
             elif row['kind'] == 'message':
                 self._insert_answer(c, sid, payload['question'], result)
-                c.execute('UPDATE sessions SET updated_at=? WHERE id=?', (now(), sid))
                 public_result = {'session_id': sid}
             elif row['kind'] == 'regenerate':
                 mid, previous = payload['message_id'], payload['expected_version']

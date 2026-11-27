@@ -28,7 +28,7 @@ test('源码快照、引用高亮、选中代码草稿、阅读位置和手机�
   const detail: SessionDetail = await (await page.request.get(`/api/sessions/${sid}`)).json();
   const citation = detail.messages.at(-1)!.citations[0];
   await page.goto(`/?session=${sid}`);
-  await page.getByLabel('向当前仓库提问').fill('先保留我的问题');
+  await page.getByLabel('发送消息给鉴微').fill('先保留我的问题');
   await page.locator('.assistant-message .source-link').first().click();
   const reader = page.getByRole('region', { name: '源码阅读', exact: true });
   await expect(reader.getByLabel('选择源码文件')).toHaveValue(citation.path);
@@ -47,12 +47,12 @@ test('源码快照、引用高亮、选中代码草稿、阅读位置和手机�
   await reader.locator('.source-lines').dispatchEvent('pointerup');
   await expect(reader).toContainText('已选 L4–L6');
   await reader.getByRole('button', { name: '用选中代码提问' }).click();
-  await expect(page.getByLabel('向当前仓库提问')).toHaveValue(/先保留我的问题[\s\S]*schedule\/__init__.py.*L4–L6[\s\S]*self.interval/);
+  await expect(page.getByLabel('发送消息给鉴微')).toHaveValue(/先保留我的问题[\s\S]*schedule\/__init__.py.*L4–L6[\s\S]*self.interval/);
   await expect(page.locator('.user-message')).toHaveCount(1);
   await expect.poll(async () => (await learning(page, sid)).current_path).toBe('schedule/__init__.py');
   await expect.poll(async () => (await learning(page, sid)).current_line).toBe(4);
   await page.getByRole('button', { name: '查看归档', exact: true }).click();
-  await expect(page.getByLabel('向当前仓库提问')).toHaveValue(/先保留我的问题/);
+  await expect(page.getByLabel('发送消息给鉴微')).toHaveValue(/先保留我的问题/);
   await expect(reader.getByLabel('选择源码文件')).toHaveValue('schedule/__init__.py');
   await page.reload();
   await expect(reader.getByLabel('选择源码文件')).toHaveValue('schedule/__init__.py');
@@ -109,7 +109,7 @@ test('学习进度、名称、笔记导出、归档恢复、删除确认和会�
   expect((await page.request.get(`/api/sessions/${sid}`)).status()).toBe(200);
   page.once('dialog', dialog => dialog.accept());
   await panel.getByRole('button', { name: '删除会话', exact: true }).click();
-  await expect(page.getByLabel('GitHub 仓库地址')).toBeVisible();
+  await expect(page.getByLabel('发送消息给鉴微')).toBeVisible();
   expect((await page.request.get(`/api/sessions/${sid}`)).status()).toBe(404);
   const isolated: SessionDetail = await (await page.request.get(`/api/sessions/${other}`)).json();
   expect(isolated.learning!.notes).toEqual([]);
@@ -170,7 +170,7 @@ test('历史直接删除支持取消，删除其他对话保留草稿，手机�
   await page.request.put(`/api/sessions/${current}/learning`, {data: {title: '当前对话入口检查'}});
   await page.request.put(`/api/sessions/${other}/learning`, {data: {title: '待删除对话入口检查'}});
   await page.goto(`/?session=${current}`);
-  const draft = page.getByLabel('向当前仓库提问');
+  const draft = page.getByLabel('发送消息给鉴微');
   await draft.fill('保留这段尚未发送的问题');
   const deleteOther = page.getByRole('button', {name: '删除对话 待删除对话入口检查', exact: true});
   await expect(deleteOther).toBeVisible();
@@ -189,6 +189,6 @@ test('历史直接删除支持取消，删除其他对话保留草稿，手机�
   await expect(deleteCurrent).toBeVisible();
   page.once('dialog', dialog => dialog.accept());
   await deleteCurrent.click();
-  await expect(page.getByLabel('GitHub 仓库地址')).toBeVisible();
+  await expect(page.getByLabel('发送消息给鉴微')).toBeVisible();
   expect((await page.request.get(`/api/sessions/${current}`)).status()).toBe(404);
 });

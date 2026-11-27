@@ -25,8 +25,8 @@ class AcceptanceEngine(AnswerEngine):
         super().__init__(settings)
         self.outputs = []
 
-    async def _invoke(self, instructions, payload, offline_response, **kwargs):
-        result = await super()._invoke(instructions, payload, offline_response, **kwargs)
+    async def invoke_json(self, instructions, payload, offline_response, **kwargs):
+        result = await super().invoke_json(instructions, payload, offline_response, **kwargs)
         self.outputs.append({'purpose': kwargs['purpose'], 'result': result,
                              'sources': [{key: c.get(key, []) for key in ('id', 'path', 'start_line', 'end_line', 'symbols', 'enclosing_symbols')}
                                          for c in payload.get('chunks', [])]})

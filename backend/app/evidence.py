@@ -4,13 +4,22 @@ from __future__ import annotations
 import re
 
 
-MARKER = re.compile(r"\[(C\d+)\]")
+_MARKDOWN_REFERENCE = re.compile(r"```[\s\S]*?```|`[^`\n]+`|\[(C\d+)\]")
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 PATH = re.compile(r"(?:[A-Za-z_0-9.-]+/)*[A-Za-z_0-9.-]+\.(?:pyi?|md|rst|toml|txt|cfg|jsonl?|tsx?|jsx?|mjs|cjs|css|scss|html|vue|svelte|sh|bash|rs|go|cpp|hpp|c|h|java|kt|sql|xml|ya?ml|ini)(?![A-Za-z_0-9])")
 GENERIC = {"python", "github", "api", "json", "markdown", "readme", "true", "false", "none", "self", "cls"}
 
 
-def _claims(content: str) -> list[str]:
+def citation_markers(content: str) -> list[str]:
+    return [match[1] for match in _MARKDOWN_REFERENCE.finditer(content) if match[1]]
+
+
+def replace_citation_markers(content, replace):
+    """Leave examples of a citation inside inline or fenced code as written."""
+    return _MARKDOWN_REFERENCE.sub(lambda match: replace(match[1]) if match[1] else match[0], content)
+
+
+def claim_units(content: str) -> list[str]:
     # Accept both 'claim [C1].' and 'claim. [C1]'. Never split Scheduler.every,
     # paths or inline code on dots. A code block is one claim, not many lines.
     content = re.sub(r"([。！？!?]|\.(?![A-Za-z_0-9]))[ \t]*((?:\[C\d+\][ \t]*)+)", r" \2\1", content)
@@ -24,6 +33,8 @@ def _claims(content: str) -> list[str]:
                 units.append(block)
             continue
         for line in block.splitlines():
+            # Strip Markdown list markers before splitting the claims.
+            line = re.sub(r"^[ \t]*[0-9]{1,9}[.)][ \t]+", "", line)
             if not line.strip():
                 continue
             if units and re.fullmatch(r"\s*(?:\[C\d+\]\s*)+[。.]?\s*", line):
@@ -42,31 +53,39 @@ def _claims(content: str) -> list[str]:
     return units
 
 
-def citations_cover_content(content: str, by_id: dict[str, dict], *, insufficient: bool) -> bool:
+def citations_cover_content(content: str, by_id: dict[str, dict], *, insufficient: bool, allow_prose=False) -> bool:
     """Reject missing sentence citations, wrong-source symbols and paths.
 
     Matching an identifier only proves that the source mentions it. Whether
     a claim correctly describes its behavior is evaluated separately against
     fixed questions and reviewed source expectations.
     """
-    units = _claims(content)
+    units = claim_units(content)
     if not units:
         return False
     known = set()
     established = set()
+    history_names, history_paths = set(), set()
     for chunk in by_id.values():
+        if 'location' in chunk:
+            history_paths.update((chunk['path'], chunk['path'].rsplit('/', 1)[-1]))
+            history_names.update(re.findall(r"`([A-Za-z_]\w*(?:\.\w+)*)`", chunk['text']))
         for name in [*chunk.get("symbols", []), *chunk.get('enclosing_symbols', [])]:
             known.update(IDENTIFIER.findall(name))
         known.update(re.findall(r"(?:def|class)\s+([A-Za-z_]\w*)", chunk["text"]))
     for unit in units:
-        ids = MARKER.findall(unit)
-        claim = MARKER.sub("", unit).strip()
+        ids = citation_markers(unit)
+        claim = replace_citation_markers(unit, lambda _: '').strip()
         if not ids:
             # Headings/questions/explicit information gaps make no code claim.
             if (not claim or re.fullmatch(r"#{1,6}\s+[^。！？!?]{1,60}", claim)
                     or claim.endswith(("：", ":", "？", "?"))
                     or (insufficient and re.search(r"无法(?:确认|判断|确定|回答)|不能确定|资料.{0,12}(?:不足|没有|缺少|未提供)|(?:没有|缺少|未提供|未找到).{0,40}(?:实现|源码|文件|资料|定义)|(?:请|需要)(?:提供|补充|读取).{0,80}(?:实现|源码|文件|资料|定义|代码)|请补充", claim))):
                 continue
+            if allow_prose:
+                names = set(re.findall(r"`([A-Za-z_]\w*(?:\.\w+)*)`", claim))
+                if not (names & history_names or set(PATH.findall(claim)) & history_paths):
+                    continue
             return False
         if not claim or any(item not in by_id for item in ids):
             return False
@@ -111,7 +130,7 @@ def citations_cover_content(content: str, by_id: dict[str, dict], *, insufficien
         # claim, with its own citation to the SAME AST owner and source file.
         continuation = bool(owners & established and re.search(
             r'它|该(?:函数|方法|实例|对象)|随后|之后|最后|接着', prose))
-        if not (anchored or continuation):
+        if not (anchored or continuation or allow_prose):
             return False
         if anchored:
             established.update(owners)

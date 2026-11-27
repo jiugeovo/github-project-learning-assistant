@@ -1,0 +1,344 @@
+/* The VS Code sidebar uses editor colors and a single, resizable column. */
+body:has(.editor-workbench) {
+  padding: 0;
+  background: var(--vscode-sideBar-background, #1f1f1f);
+}
+.editor-workbench {
+  --editor-bg: var(--vscode-sideBar-background, #1f1f1f);
+  --editor-ink: var(--vscode-sideBar-foreground, var(--vscode-foreground, #ccc));
+  --editor-muted: var(--vscode-descriptionForeground, #a0a0a0);
+  --editor-surface: var(--vscode-input-background, #2c2c2c);
+  --editor-line: var(--vscode-contrastBorder, var(--vscode-widget-border, var(--vscode-input-border, #ffffff24)));
+  --editor-hover: var(--vscode-list-hoverBackground, #ffffff10);
+  --editor-selected: var(--vscode-list-inactiveSelectionBackground, var(--editor-hover));
+  --editor-link: var(--vscode-textLink-foreground, #7bbcf1);
+  --editor-focus: var(--vscode-focusBorder, var(--editor-link));
+  --editor-error: var(--vscode-errorForeground, #f48771);
+  --editor-warning: var(--vscode-editorWarning-foreground, #cca700);
+  --editor-button: var(--vscode-button-background, #0078d4);
+  --editor-button-hover: var(--vscode-button-hoverBackground, #026ec1);
+  --editor-button-ink: var(--vscode-button-foreground, #fff);
+  font: var(--vscode-font-size, 13px)/1.5 var(--vscode-font-family, "Segoe UI", sans-serif);
+}
+.editor-workbench .workbench-frame {
+  --ink: var(--editor-ink);
+  --muted: var(--editor-muted);
+  --line: var(--editor-line);
+  --accent: var(--editor-link);
+  --accent-dark: var(--editor-link);
+  --accent-soft: var(--editor-selected);
+  --surface: var(--editor-surface);
+  --workbench-canvas: var(--editor-bg);
+  --workbench-rail: var(--editor-bg);
+  --workbench-rail-ink: var(--ink);
+  --workbench-rail-muted: var(--muted);
+  --workbench-rail-line: var(--line);
+  --workbench-rail-hover: var(--editor-hover);
+}
+.editor-workbench * {
+  scrollbar-color: var(--vscode-scrollbarSlider-background, #8886) transparent;
+}
+.editor-workbench :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 1px solid var(--editor-focus);
+  outline-offset: -1px;
+}
+.editor-workbench :is(input, textarea)::placeholder { color: var(--vscode-input-placeholderForeground, var(--muted)); }
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 5px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--editor-line);
+}
+.editor-toolbar > div { display: flex; align-items: center; gap: 2px; }
+.editor-toolbar .mobile-navigation {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.editor-toolbar .mobile-navigation button {
+  min-height: 0;
+  padding: 0 7px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--editor-muted);
+  white-space: nowrap;
+}
+.editor-workbench .editor-toolbar .mobile-navigation button.active {
+  border-color: var(--editor-link);
+  color: var(--editor-ink);
+  background: transparent;
+}
+.editor-workbench :is(.icon-button, .settings-trigger) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+}
+.editor-workbench .settings-trigger span { display: none; }
+.editor-workbench .workbench-frame :is(.icon-button, .settings-trigger, .mobile-navigation button):not(:disabled):hover {
+  background: var(--editor-hover);
+  color: var(--ink);
+}
+.editor-workbench .status-region { flex: none; padding: 6px 9px 0; }
+.editor-workbench .status-region:empty { padding: 0; }
+.editor-workbench .banner {
+  margin-bottom: 6px;
+  padding: 5px 7px;
+  border-color: var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+.editor-workbench :is(.banner.warning, .review-message.warning) { color: var(--editor-warning); }
+.editor-workbench :is(.banner.error, .field-error, .model-picker-error) { color: var(--editor-error); }
+
+.editor-workbench .app-grid { display: block; }
+.editor-workbench .app-grid > :is(.chat-panel, .workspace-panel) {
+  display: none;
+  height: 100%;
+  border: 0;
+  background: var(--editor-bg);
+}
+.editor-workbench .app-grid > .chat-panel.mobile-visible { display: flex; padding: 0 8px 8px; }
+.editor-workbench .app-grid > .workspace-panel.mobile-visible { display: block; padding: 10px 9px; }
+.editor-workbench .chat-heading {
+  min-height: 35px;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.editor-workbench .chat-heading .editor-project-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-workbench .messages { padding: 9px 2px; }
+.editor-workbench .editor-history { flex: 1; min-height: 0; width: min(100%, 820px); margin: 0 auto; padding: 8px 2px; }
+.editor-workbench .editor-history > .history-panel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.editor-workbench .history-panel :is(.panel-eyebrow, .archive-filter) { margin: 0; padding: 3px 6px; font-size: 12px; }
+.editor-workbench .history-search {
+  min-height: 31px;
+  margin: 0 0 4px;
+  border-color: var(--line);
+  background: var(--surface);
+}
+.editor-workbench .history-search input { font-size: 12px; }
+.editor-workbench .history-search:focus-within { border-color: var(--editor-focus); box-shadow: none; }
+.editor-workbench .history-entry { display: grid; grid-template-columns: minmax(0, 1fr) 27px; }
+.editor-workbench .history-item {
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin: 0;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+.editor-workbench .history-item > svg { margin: 0; }
+.editor-workbench .history-item > span { display: flex; align-items: center; gap: 5px; }
+.editor-workbench .history-item strong { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; }
+.editor-workbench .history-item time { margin: 0; padding: 0; white-space: nowrap; }
+.editor-workbench .history-item[aria-current="page"] {
+  border-color: var(--line);
+  background: var(--editor-selected);
+  box-shadow: none;
+}
+.editor-workbench .history-delete {
+  position: static;
+  justify-content: center;
+  min-height: 27px;
+  padding: 0;
+  color: var(--muted);
+}
+.editor-workbench .history-delete:not(:disabled):hover { background: var(--editor-hover); color: var(--editor-error); }
+.editor-workbench .sidebar-bottom { margin-top: 4px; padding: 5px 6px 0; }
+
+.editor-workbench .composer { padding: 7px 7px 5px; }
+.editor-workbench .workbench-frame :is(.composer, .review-compose-box) {
+  border-color: var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.editor-workbench :is(.composer, .review-compose-box):focus-within { border-color: var(--editor-focus); }
+.editor-workbench .composer textarea {
+  display: block;
+  min-height: 38px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.editor-workbench .composer-bottom { justify-content: flex-start; gap: 4px; }
+.editor-workbench .composer-model { flex: 0 1 auto; max-width: 55%; }
+.editor-workbench :is(.model-picker-trigger, .composer-review) {
+  min-height: 28px;
+  padding: 3px 4px;
+  border-color: transparent;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+}
+.editor-workbench :is(.model-picker-trigger, .composer-review):hover { color: var(--ink); background: var(--editor-hover); }
+.editor-workbench .send-button { width: 28px; height: 28px; margin-left: auto; border-radius: 5px; }
+.editor-workbench :is(.send-button, .primary-button, .review-send, .review-preview-button) {
+  background: var(--editor-button);
+  color: var(--editor-button-ink);
+}
+.editor-workbench :is(.send-button, .primary-button, .review-send, .review-preview-button):not(:disabled):hover {
+  background: var(--editor-button-hover);
+}
+.editor-workbench .send-button:disabled { background: var(--editor-hover); color: var(--vscode-disabledForeground, var(--muted)); }
+.editor-workbench .model-menu {
+  max-width: calc(100vw - 24px);
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--vscode-menu-background, var(--surface));
+  box-shadow: 0 4px 12px var(--vscode-widget-shadow, #0005);
+}
+.editor-workbench .model-menu :is(button, .model-menu-heading) { color: var(--ink); padding: 6px; border-color: var(--line); }
+.editor-workbench .model-menu button:is(:hover, :focus-visible, [aria-checked="true"]) { background: var(--editor-selected); }
+
+.editor-workbench .message { margin-bottom: 13px; }
+.editor-workbench .workbench-frame .assistant-message { padding: 5px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.editor-workbench .message-topline { margin-bottom: 6px; }
+.editor-workbench .markdown { color: var(--ink); font-size: 13px; line-height: 1.65; }
+.editor-workbench .markdown :is(h1, h2, h3, h4, strong) { color: var(--ink); }
+.editor-workbench .markdown p { margin-bottom: 8px; }
+.editor-workbench .markdown pre { padding: 8px; }
+.editor-workbench .user-message > .markdown { padding: 7px 9px; border: 0; border-radius: 6px; background: var(--editor-selected); }
+.editor-workbench :is(.user-avatar, .assistant-avatar) { background: var(--editor-hover); color: var(--muted); }
+.editor-workbench :is(.message-label, .message-time, .source-link small, .generation-details summary, .generation-details p, .answer-version-label, .answer-version-note) { color: var(--muted); }
+.editor-workbench :is(.message-label small, .project-review-entry > header span) {
+  border-color: var(--line);
+  background: var(--editor-selected);
+  color: var(--muted);
+}
+.editor-workbench :is(.message-sources, .answer-actions) { margin-top: 8px; padding-top: 6px; border-color: var(--line); }
+.editor-workbench :is(.copy-answer, .regenerate-answer, .answer-versions button, .source-link) {
+  min-height: 26px;
+  color: var(--accent);
+  background: transparent;
+  border-color: var(--line);
+}
+.editor-workbench :is(.copy-answer, .regenerate-answer, .answer-versions button, .source-link):not(:disabled):hover { background: var(--editor-hover); }
+.editor-workbench .source-link :is(strong, svg) { color: var(--accent); }
+
+.editor-workbench .learning-view-switch { margin-bottom: 10px; padding-bottom: 6px; border-color: var(--line); }
+.editor-workbench .learning-view-switch button { padding: 4px 6px; color: var(--muted); }
+.editor-workbench :is(.learning-view-switch, .file-scopes, .repo-kind) button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--editor-selected);
+  color: var(--ink);
+}
+.editor-workbench .workbench-frame :is(.repo-card, .learning-panel, .project-review-entry, .review-finding, .project-memory-preview, .review-memory-use) {
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--editor-bg);
+  box-shadow: none;
+}
+.editor-workbench .repo-card { margin-bottom: 8px; padding: 6px 7px; }
+.editor-workbench .repo-card-title h2 { font-size: 13px; }
+.editor-workbench .repo-meta { margin-top: 4px; color: var(--muted); }
+.editor-workbench .workspace-tabs { gap: 4px; margin-bottom: 7px; }
+.editor-workbench .workspace-tabs > button { min-height: 30px; padding: 4px; }
+.editor-workbench :is(.repo-form, .section-description, .learning-panel) { margin-bottom: 9px; }
+.editor-workbench .file-scopes { flex-wrap: wrap; }
+.editor-workbench .file-scopes button { min-height: 26px; }
+.editor-workbench .file-row { min-height: 38px; padding: 3px 6px; border-color: var(--line); }
+.editor-workbench .file-row.loaded { background: transparent; }
+.editor-workbench .file-row:is(:hover, :has(input:checked):not(.loaded)) { background: var(--editor-hover); }
+.editor-workbench :is(.file-basename, .settings-section-title, .settings-heading h2, .settings-mode-status strong, .guide-steps h3, .file-selection-footer strong) { color: var(--ink); }
+.editor-workbench :is(.file-directory, .file-size, .file-scopes button, .repo-form > label, .settings-field, .reader-file, .reader-toolbar, .reader-actions, .learning-panel summary, .workspace-tabs > button) { color: var(--muted); }
+.editor-workbench :is(.repo-meta > span:nth-child(2), .file-state, .workspace-tabs > button > span, .learning-note, .markdown :not(pre) > code, .markdown th) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.editor-workbench :is(.guide-steps li > div, .project-review-entry li, .repo-kind button, .repo-input-wrap, .file-search, .reader-file select, .settings-field :is(input, textarea, select), .learning-panel :is(input, textarea), .review-setup :is(input:not([type="checkbox"]), select), .manual-finding-dialog :is(input, textarea, select), .review-file-toolbar select, .source-basis :is(input, select), .remember-source input) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.editor-workbench .workbench-frame :is(.repo-input-wrap, .file-search, .settings-field :is(input, textarea, select)):focus-within {
+  border-color: var(--editor-focus);
+  box-shadow: none;
+}
+.editor-workbench .settings-backdrop { align-items: center; padding: 5px; background: #0006; }
+.editor-workbench .settings-dialog {
+  max-height: calc(100dvh - 10px);
+  padding: 11px;
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--editor-bg);
+  box-shadow: none;
+}
+.editor-workbench .settings-heading { align-items: center; padding-bottom: 6px; }
+.editor-workbench .settings-heading h2 { font-size: 15px; }
+.editor-workbench .settings-form { gap: 9px; padding-top: 8px; }
+.editor-workbench .settings-mode-status { padding: 5px 6px; border-color: var(--line); background: transparent; }
+.editor-workbench :is(.settings-mode-status, .settings-section-title, .settings-footer) { border-color: var(--line); }
+.editor-workbench .settings-footer { flex-wrap: wrap; }
+.editor-workbench :is(.secondary-button, .settings-reset, .chatgpt-controls button, .settings-state) {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.editor-workbench .workbench-header {
+  min-height: 35px;
+  gap: 4px;
+  padding: 5px 8px;
+  background: var(--editor-bg);
+}
+.editor-workbench .workbench-header .workbench-brand strong { font-size: 14px; }
+.editor-workbench .workbench-header .workbench-mark { display: none; }
+.editor-workbench .workbench-header .archive-return { padding: 0; font-size: 12px; }
+.editor-workbench .workbench-tools .service-pill:not(.disconnected):not(.offline) { display: none; }
+.editor-workbench .review-workspace {
+  --paper: var(--editor-bg);
+  --rail: var(--editor-hover);
+  --green-wash: var(--editor-selected);
+  --thread-inset: 9px;
+  font-size: 13px;
+}
+.editor-workbench .review-workspace .review-sidebar { background: var(--editor-bg); }
+.editor-workbench .review-sidebar .new-review { background: var(--editor-button); border-color: var(--editor-button); }
+.editor-workbench .review-header { min-height: 35px; padding: 2px 8px; }
+.editor-workbench .review-transcript { gap: 9px; padding-top: 10px; }
+.editor-workbench .review-inspector { background: var(--editor-bg); }
+.editor-workbench .thread-heading h1 { font-size: 16px; }
+.editor-workbench :is(.review-setup, .review-welcome) { gap: 9px; padding: 0; border: 0; background: none; }
+.editor-workbench .project-review-dialog { width: 100%; height: 100dvh; border: 0; border-radius: 0; background: var(--editor-bg); }
+.editor-workbench .review-compose-actions .model-picker-trigger { border-color: transparent; background: transparent; }
+.editor-workbench .review-compose-actions .model-menu { max-width: calc(100vw - 30px); }
+.editor-workbench .review-send { min-height: 28px; padding: 4px 6px; border-radius: 5px; }
+.editor-workbench .compose-cost { color: var(--editor-ink); font-size: 12px; }
+.editor-workbench .review-message.warning { background: var(--surface); border-color: var(--editor-warning); }
+.editor-workbench .review-message.error {
+  background: var(--surface);
+  border-color: var(--editor-error);
+  color: var(--editor-error);
+}

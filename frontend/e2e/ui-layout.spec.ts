@@ -217,14 +217,14 @@ async function assertLayout(page: Page) {
   // Code blocks and Markdown tables may scroll locally; the main regions may not.
   await assertContained(page.getByRole('banner'), width);
   await assertContained(page.getByRole('main'), width);
-  await assertContained(page.getByRole('complementary', { name: '学习历史' }), width);
-  await assertContained(page.getByRole('region', { name: '源码问答' }), width);
+  await assertContained(page.getByRole('complementary', { name: '项目对话历史' }), width);
+  await assertContained(page.getByRole('region', { name: '项目对话' }), width);
   await assertContained(page.getByRole('navigation', { name: '切换工作区域' }), width);
   await assertContained(page.getByRole('tabpanel'), width);
   await assertContained(page.locator('.messages, .file-list'), width);
 }
 
-async function switchArea(page: Page, area: '资料' | '问答' | '历史') {
+async function switchArea(page: Page, area: '资料' | '对话' | '历史') {
   const navigation = page.getByRole('navigation', { name: '切换工作区域' });
   if (await navigation.isVisible()) {
     await navigation.getByRole('button', { name: area, exact: true }).click();
@@ -236,6 +236,9 @@ for (const width of [1440, 1024, 768, 390, 320]) {
   test(`${width}px：空状态、长内容与各工作区域无横向溢出`, async ({ page, ui }) => {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 1000 });
     await page.goto('/');
+    await expect(page.getByLabel('发送消息给鉴微')).toBeVisible();
+    await assertLayout(page);
+    await page.getByRole('button', {name: '选择仓库', exact: true}).click();
     await expect(page.getByLabel('GitHub 仓库地址', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: '载入仓库', exact: true })).toBeDisabled();
     await assertLayout(page);
@@ -252,17 +255,17 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await page.getByRole('tab', { name: '阅读路径', exact: true }).click();
     await assertLayout(page);
     await page.screenshot({ path: `test-results/ui-layout-${width}-guide.png`, fullPage: true });
-    await switchArea(page, '问答');
-    const chat = page.getByRole('region', { name: '源码问答' });
+    await switchArea(page, '对话');
+    const chat = page.getByRole('region', { name: '项目对话' });
     await expect.poll(() => chat.locator('.messages').evaluate((element) => element.scrollTop),
       { message: 'Restoring an existing conversation starts at its first message' }).toBe(0);
     await expect(chat.getByRole('table')).toBeVisible();
     await expect(chat.locator('pre')).toBeVisible();
-    await expect(page.getByLabel('向当前仓库提问', { exact: true })).toBeEnabled();
+    await expect(page.getByLabel('发送消息给鉴微', { exact: true })).toBeEnabled();
     await assertLayout(page);
     await page.screenshot({ path: `test-results/ui-layout-${width}-chat.png`, fullPage: true });
     await switchArea(page, '历史');
-    await expect(page.getByRole('complementary', { name: '学习历史' })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: '项目对话历史' })).toBeVisible();
     await assertLayout(page);
     await page.screenshot({ path: `test-results/ui-layout-${width}-history.png`, fullPage: true });
     expect(ui.writes).toEqual([]);
@@ -272,6 +275,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
 test('键盘可以载入仓库、调整文件选择并开始学习', async ({ page, ui }) => {
   ui.startEmpty();
   await page.goto('/');
+  await page.getByRole('button', {name: '选择仓库', exact: true}).click();
   const address = page.getByLabel('GitHub 仓库地址', { exact: true });
   await address.fill('https://github.com/example-organization/layout-fixture');
   await address.press('Tab');
@@ -284,7 +288,7 @@ test('键盘可以载入仓库、调整文件选择并开始学习', async ({ pa
   await expect(checkbox).toBeChecked();
   await page.getByRole('button', { name: '只读取所选文件（2）', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByLabel('向当前仓库提问', { exact: true })).toBeEnabled();
+  await expect(page.getByLabel('发送消息给鉴微', { exact: true })).toBeEnabled();
   expect(ui.writes.map((request) => request.path)).toEqual(['/api/previews', '/api/sessions']);
   expect(ui.writes[1].body.paths).toEqual([LONG_FILE, EXTRA_FILE]);
 });
@@ -384,15 +388,15 @@ test('手机区域切换、跳转链接和历史搜索可由键盘操作', async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/?session=${SESSION_ID}`);
   const navigation = page.getByRole('navigation', { name: '切换工作区域' });
-  for (const area of ['问答', '历史'] as const) {
+  for (const area of ['对话', '历史'] as const) {
     const button = navigation.getByRole('button', { name: area, exact: true });
     await button.focus();
     await page.keyboard.press('Enter');
     await expect(button).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('main')).toBeHidden();
-    const activePanel = area === '问答'
-      ? page.getByRole('region', { name: '源码问答' })
-      : page.getByRole('complementary', { name: '学习历史' });
+    const activePanel = area === '对话'
+      ? page.getByRole('region', { name: '项目对话' })
+      : page.getByRole('complementary', { name: '项目对话历史' });
     await expect(activePanel).toBeVisible();
     // A hidden destination must become visible before focus moves to main.
     const skipLink = page.locator('a[href="#main-content"]');
@@ -403,8 +407,8 @@ test('手机区域切换、跳转链接和历史搜索可由键盘操作', async
     await expect(navigation.getByRole('button', { name: '资料', exact: true })).toHaveAttribute('aria-current', 'page');
   }
   await switchArea(page, '历史');
-  const history = page.getByRole('complementary', { name: '学习历史' });
-  const search = page.getByLabel('搜索学习历史', { exact: true });
+  const history = page.getByRole('complementary', { name: '项目对话历史' });
+  const search = page.getByLabel('搜索项目对话', { exact: true });
   await search.fill('secondary-searchable-repository');
   await expect(history.getByRole('button', { name: /secondary-searchable-repository/ })).toHaveCount(1);
   await expect(history.getByRole('button', { name: /very-long-repository-name/ })).toHaveCount(0);
@@ -418,7 +422,7 @@ test('手机区域切换、跳转链接和历史搜索可由键盘操作', async
 
 test('复制请求尚未完成时切换版本，旧请求不能将当前版本标记为已复制', async ({ page, ui }) => {
   await page.goto(`/?session=${SESSION_ID}`);
-  const chat = page.getByRole('region', { name: '源码问答' });
+  const chat = page.getByRole('region', { name: '项目对话' });
   const copy = chat.getByRole('button', { name: '复制回答', exact: true });
   await expect(copy).toBeVisible();
   await page.evaluate(() => {
@@ -448,7 +452,7 @@ test('复制请求尚未完成时切换版本，旧请求不能将当前版本�
 
 test('复制内容跟随当前回答版本，Shift+Enter 换行且 Enter 只发送一次', async ({ page, ui }) => {
   await page.goto(`/?session=${SESSION_ID}`);
-  const chat = page.getByRole('region', { name: '源码问答' });
+  const chat = page.getByRole('region', { name: '项目对话' });
   const copy = chat.getByRole('button', { name: '复制回答', exact: true });
   await expect(copy).toBeVisible();
   await copy.focus();
@@ -461,7 +465,7 @@ test('复制内容跟随当前回答版本，Shift+Enter 换行且 Enter 只发�
   await expect.poll(() => page.evaluate(() => (window as ClipboardFixtureWindow).uiCopiedTexts.at(-1)))
     .toBe(OLD_ANSWER);
   expect(ui.writes).toEqual([]);
-  const question = page.getByLabel('向当前仓库提问', { exact: true });
+  const question = page.getByLabel('发送消息给鉴微', { exact: true });
   await question.fill('第一行');
   await question.press('Shift+Enter');
   await page.keyboard.type('第二行');

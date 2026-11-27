@@ -9,8 +9,9 @@ from langchain_core.messages import AIMessage
 from app.config import Settings
 from app.db import Store
 from app.domain import AppError
-from app.main import export_markdown
-from app.model import AnswerEngine, _needs_rewrite, _usage
+from app.project_views import export_markdown
+from app.model import AnswerEngine, _needs_rewrite
+from app.model_client import _usage
 from test_model import FILES, REPO
 from test_store import FILE, REPO as STORE_REPO
 

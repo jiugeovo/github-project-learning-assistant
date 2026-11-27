@@ -1,0 +1,64 @@
+{
+  "name": "yuema-workbench",
+  "displayName": "鉴微 · 程序员的 AI 助手",
+  "description": "在同一条开发对话中讨论实现、补查源码和整理结论，也可审阅本地 Git 改动和复查意见。",
+  "version": "0.4.3",
+  "publisher": "yuema-local",
+  "engines": {"vscode": "^1.106.0"},
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "files": ["extension.js", "backend.js", "workbench.svg", "backend/", "web/"],
+  "extensionKind": ["ui"],
+  "activationEvents": ["onWebviewPanel:yuema.workbench"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "鉴微使用本机 Python 服务和 Git，需要可信工作区。"
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {"id": "jianwei", "title": "鉴微", "icon": "workbench.svg"}
+      ]
+    },
+    "views": {
+      "jianwei": [
+        {"id": "yuema.workbenchView", "name": "鉴微", "type": "webview", "icon": "workbench.svg"}
+      ]
+    },
+    "commands": [
+      {
+        "command": "yuema.openWorkbench",
+        "category": "鉴微",
+        "title": "打开项目工作台",
+        "icon": {"light": "web/favicon.svg", "dark": "web/favicon.svg"}
+      },
+      {"command": "yuema.previewWorkspace", "category": "鉴微", "title": "预览当前工作区改动"}
+    ],
+    "menus": {
+      "editor/title": [
+        {"command": "yuema.openWorkbench", "group": "navigation@5"}
+      ]
+    },
+    "configuration": {
+      "title": "鉴微",
+      "properties": {
+        "yuema.pythonPath": {
+          "type": "string", "default": "", "scope": "application",
+          "description": "安装了鉴微依赖的 Python 可执行文件。留空使用 PATH 中的 python。"
+        },
+        "yuema.backendUrl": {
+          "type": "string", "default": "", "scope": "application",
+          "description": "可选。已运行的本机鉴微 V2 地址，例如 http://127.0.0.1:8000。留空由扩展启动独立服务。"
+        },
+        "yuema.mode": {
+          "type": "string", "enum": ["live", "offline"], "default": "live", "scope": "application",
+          "enumDescriptions": ["使用真实仓库及在鉴微中设置的模型。", "使用固定样例和模拟结果进行演练。"],
+          "description": "扩展自行启动的鉴微服务所用的模式。"
+        }
+      }
+    }
+  }
+}

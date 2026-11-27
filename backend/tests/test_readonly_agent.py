@@ -134,7 +134,7 @@ async def test_total_deadline_stops_planning(monkeypatch):
     agent = engine({'finish': True}, total_timeout=0.01)
     async def slow(*args, **kwargs):
         await asyncio.sleep(1)
-    monkeypatch.setattr(agent, '_invoke', slow)
+    monkeypatch.setattr(agent, 'invoke_json', slow)
     with pytest.raises(AppError) as exc:
         await agent.answer(REPO, FILES, 'Scheduler', [])
     assert exc.value.code == 'agent_timeout'

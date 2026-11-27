@@ -1,12 +1,22 @@
 import type { Dispatch, FormEvent, ReactNode, RefObject, SetStateAction } from 'react';
-import { ArrowUp, Code2, LoaderCircle } from 'lucide-react';
-import type { SessionDetail } from '../types';
-export function Composer({ question, setQuestion, questionInput, session, busy, modelAvailable, ask, modelSelector }: { question: string; setQuestion: Dispatch<SetStateAction<string>>; questionInput: RefObject<HTMLTextAreaElement | null>; session: SessionDetail | null; busy: boolean; modelAvailable: boolean; ask: (event: FormEvent) => void; modelSelector: ReactNode; }) {
+import { ArrowUp, LoaderCircle } from 'lucide-react';
+import { inEditor } from '../workbenchHost';
+
+type Props = {
+  question: string; setQuestion: Dispatch<SetStateAction<string>>; questionInput: RefObject<HTMLTextAreaElement | null>;
+  busy: boolean; modelAvailable: boolean; ask: (event: FormEvent) => void;
+  modelSelector: ReactNode; projectAction?: ReactNode; context?: ReactNode; providerNotice?: string;
+};
+export function Composer({question, setQuestion, questionInput, busy, modelAvailable, ask,
+  modelSelector, projectAction, context, providerNotice}: Props) {
   return (
     <form className="composer" onSubmit={ask}>
-      <div className="composer-topline"><span><Code2 size={14} />{session ? "基于已读取的源码" : "等待载入仓库"}</span><span>{question.length} / 4000</span></div>
+      {(!inEditor || context) && <div className="composer-topline">
+        {context}
+        {!inEditor && <span>{question.length} / 4000</span>}
+      </div>}
       <label className="sr-only" htmlFor="question">
-        向当前仓库提问
+        发送消息给鉴微
       </label>
       <textarea
         ref={questionInput}
@@ -14,13 +24,9 @@ export function Composer({ question, setQuestion, questionInput, session, busy, 
         value={question}
         onChange={(event) => setQuestion(event.target.value)}
         placeholder={
-          !session
-            ? "先载入一个仓库…"
-            : !modelAvailable
-              ? "配置聊天模型后开始提问…"
-              : "关于这段源码，你想了解什么？"
+          !modelAvailable ? "选择或配置模型后开始提问…" : "描述开发问题，或贴一段代码…"
         }
-        disabled={!session || busy || !modelAvailable}
+        disabled={busy}
         rows={2}
         maxLength={4000}
         onKeyDown={(event) => {
@@ -30,22 +36,23 @@ export function Composer({ question, setQuestion, questionInput, session, busy, 
             !event.nativeEvent.isComposing
           ) {
             event.preventDefault();
-            if (!busy && question.trim() && session && modelAvailable)
+            if (!busy && question.trim() && modelAvailable)
               ask(event);
           }
         }}
       />
       <div className="composer-bottom">
         {modelSelector}
-        <span className="composer-keyboard-hint">
+        {projectAction}
+        {!inEditor && <span className="composer-keyboard-hint">
           <CornerHint />
           Enter 发送 · Shift + Enter 换行
-        </span>
+        </span>}
         <button
           className="send-button"
           type="submit"
           disabled={
-            !session || busy || !modelAvailable || !question.trim()
+            busy || !modelAvailable || !question.trim()
           }
           aria-label="发送问题"
         >
@@ -56,6 +63,7 @@ export function Composer({ question, setQuestion, questionInput, session, busy, 
           )}
         </button>
       </div>
+      {providerNotice && <p className="composer-provider-notice">{providerNotice}</p>}
     </form>
   );
 }
